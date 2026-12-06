@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House of Grants</title>
+<script>try{const t=localStorage.getItem('hog-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, quick, confident; a reference tool founders open daily.
+   IDEA: a well-set index, like a stock exchange listing: rows, rules and big figures, no tiles.
+   PICTURE: the amount column, set large in Space Grotesk; cobalt marks what is actionable.
+   COLOUR: paper white or deep ink night; cobalt for action; red only for "closing soon".
+   LAYOUT: open bands, hairline rules, sticky text tabs; rows instead of cards. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0A0D18); --bg2:light-dark(#F4F6FB,#10142280); --ink:light-dark(#0B1020,#E9ECF6); --muted:light-dark(#5A6178,#8E95AE);
+  --line:light-dark(#E3E6EF,#1D2337); --cobalt:light-dark(#1E3FE6,#7B8FFF); --cobalt-ink:light-dark(#FFFFFF,#0A0D18); --wash:light-dark(#EEF1FF,#151B36);
+  --red:light-dark(#D92D3A,#FF7079); --hover:light-dark(#F6F7FB,#121729)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .25s ease,color .25s ease}
+.d{font-family:'Space Grotesk',sans-serif;letter-spacing:-.025em}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+:focus-visible{outline:2.5px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top a.nav,.top button.nav{font-weight:500;color:var(--muted);font-size:.95rem}
+.top a.nav:hover,.top button.nav:hover{color:var(--ink)}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:999px;color:var(--ink);transition:background-color .15s ease}
+.icon-btn:hover{background:var(--hover)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;border-radius:999px;padding:.6rem 1.2rem;font-weight:600;transition:background-color .15s ease,transform .15s ease,color .15s ease}
+.btn-primary{background:var(--cobalt);color:var(--cobalt-ink)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.theme-ico .sun{display:none}
+:root[data-theme=dark] .theme-ico .sun{display:block}:root[data-theme=dark] .theme-ico .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme-ico .sun{display:block}:root:not([data-theme=light]) .theme-ico .moon{display:none}}
+</style>
+<header class="top">
+  <div class="wrap flex items-center justify-between gap-4 h-16">
+    <a href="#" class="flex items-center gap-2.5 no-underline" aria-label="House of Grants home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 13v16H3V13Z" fill="var(--cobalt)"/><path d="M12 29v-7a4 4 0 0 1 8 0v7" fill="var(--bg)"/></svg>
+      <span class="d font-bold text-lg">House of Grants</span>
+    </a>
+    <nav class="flex items-center gap-1 sm:gap-5">
+      <button class="nav hidden md:inline" data-gotab="grants">Grants</button>
+      <button class="nav hidden md:inline" data-gotab="directory">Directory</button>
+      <button class="nav hidden md:inline" data-gotab="foryou">For founders</button>
+      <button id="themeBtn" class="icon-btn theme-ico" aria-label="Switch between light and dark mode">
+        <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button id="acctBtn" class="btn btn-primary !min-h-[40px] !py-1.5 !px-4 text-sm">Sign in</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<style>
+.h1{font-size:clamp(2.6rem,6.2vw,5.2rem);line-height:.98;font-weight:700;margin:0;text-wrap:balance}
+.search{display:flex;align-items:center;gap:.75rem;border-bottom:2px solid var(--ink);padding:.4rem 0}
+.search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ink);padding:.6rem 0}
+.search input::placeholder{color:var(--muted)}
+.search:focus-within{border-color:var(--cobalt)}
+.region{display:inline-flex;gap:1.4rem}
+.region button{font-weight:600;color:var(--muted);padding:.35rem 0;border-bottom:2px solid transparent;min-height:40px}
+.region button[aria-pressed=true]{color:var(--ink);border-color:var(--cobalt)}
+.who{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}
+.who button{display:flex;align-items:baseline;gap:.5rem;font-weight:600;padding:.3rem 0;min-height:40px;color:var(--ink)}
+.who button:hover span{color:var(--cobalt)}
+.who b{font-family:'Space Grotesk';font-weight:700;color:var(--cobalt);font-size:1.05rem}
+.next li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:1rem;align-items:center;padding:.85rem 0;border-top:1px solid var(--line)}
+.next li:last-child{border-bottom:1px solid var(--line)}
+.next .n{font-family:'Space Grotesk';font-weight:700;font-size:2.1rem;line-height:1;color:var(--cobalt)}
+.next .n.urgent{color:var(--red)}
+.next .n small{display:block;font-family:'IBM Plex Sans';font-size:.72rem;font-weight:500;color:var(--muted);margin-top:.3rem}
+.next button{text-align:left}
+.next button:hover .t{text-decoration:underline;text-decoration-color:var(--cobalt);text-underline-offset:4px}
+.reveal{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+<section class="wrap pt-14 md:pt-20 pb-12">
+  <div class="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.85fr)] gap-12 lg:gap-16 items-end">
+    <div class="reveal">
+      <h1 class="d h1">Find money you don’t have to pay back.</h1>
+      <p class="mt-6 text-lg muted max-w-[32rem]">Grants, fellowships, prizes and credits, in India and worldwide. Sign in to see the ones that fit your startup.</p>
+      <form id="heroSearch" class="search mt-9 max-w-2xl" role="search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="q" class="sr">Search everything</label>
+        <input id="q" type="search" placeholder="Search agritech, Kerala, PhD, climate fund…" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <div class="region" role="group" aria-label="Region">
+          <button type="button" data-region="India" aria-pressed="true">India</button>
+          <button type="button" data-region="Global" aria-pressed="false">Global</button>
+          <button type="button" data-region="All" aria-pressed="false">Everywhere</button>
+        </div>
+      </div>
+      <div class="mt-8">
+        <p class="text-sm muted mb-1">I’m applying as</p>
+        <div class="who" id="who"></div>
+      </div>
+    </div>
+    <aside class="reveal" style="animation-delay:.1s" aria-labelledby="nextT">
+      <div class="flex items-baseline justify-between mb-2"><h2 id="nextT" class="d font-semibold text-lg m-0">Closing next</h2><span class="text-sm muted" id="todayLabel"></span></div>
+      <ol class="next list-none p-0 m-0" id="next"></ol>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ TABS ============ -->
+<style>
+.tabs{position:sticky;top:64px;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs .trow{display:flex;gap:1.6rem;overflow-x:auto;scrollbar-width:none}
+.tabs .trow::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:baseline;gap:.45rem;padding:.95rem 0 .8rem;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;min-height:50px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--cobalt)}
+.tab .n{font-family:'Space Grotesk';font-size:.85rem;color:var(--muted)}
+.tab[aria-selected=true] .n{color:var(--cobalt)}
+</style>
+<div class="tabs">
+  <div class="wrap trow" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="t-foryou" aria-controls="p-foryou" data-tab="foryou" aria-selected="false">For you <span class="n" id="nYou"></span></button>
+    <button class="tab" role="tab" id="t-grants" aria-controls="p-grants" data-tab="grants" aria-selected="true">Checked grants <span class="n" id="nGrants"></span></button>
+    <button class="tab" role="tab" id="t-directory" aria-controls="p-directory" data-tab="directory" aria-selected="false">Directory <span class="n" id="nDir"></span></button>
+    <button class="tab" role="tab" id="t-saved" aria-controls="p-saved" data-tab="saved" aria-selected="false">Saved <span class="n" id="nSaved"></span></button>
+  </div>
+</div>
+
+<!-- ============ SHARED LIST STYLES ============ -->
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.3rem .8rem;font-size:.9rem;font-weight:500;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);min-height:36px;transition:background-color .15s ease,box-shadow .15s ease,color .15s ease}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.chip .n{opacity:.55;font-size:.8rem}
+.lbl{font-size:.85rem;font-weight:600;color:var(--muted)}
+.seg{display:inline-flex;gap:1.1rem}
+.seg button{font-weight:600;font-size:.95rem;color:var(--muted);border-bottom:2px solid transparent;padding:.2rem 0;min-height:36px}
+.seg button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.sel{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238E95AE' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right .2rem center;border:0;border-bottom:1.5px solid var(--line);padding:.4rem 1.6rem .4rem 0;font:inherit;font-weight:600;color:var(--ink);min-height:40px}
+.sel option{background:var(--bg);color:var(--ink)}
+.group{scroll-margin-top:130px}
+.group+.group{margin-top:3.5rem}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;margin-bottom:.4rem}
+.gh h3{font-family:'Space Grotesk';font-weight:700;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.025em;line-height:1.1;margin:0}
+.gh .c{font-family:'Space Grotesk';color:var(--cobalt);font-weight:600}
+.gh p{margin:0;color:var(--muted);flex-basis:100%;font-size:.95rem}
+.rows{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr) 40px;gap:1.25rem;align-items:center;padding:1.05rem .5rem;border-bottom:1px solid var(--line);cursor:pointer;transition:background-color .15s ease}
+.row:hover{background:var(--hover)}
+.row .nm{font-weight:600;font-size:1.04rem;line-height:1.35}
+.row .pv{font-size:.88rem;color:var(--muted)}
+.row .amt{font-family:'Space Grotesk';font-weight:700;font-size:1.25rem;line-height:1.2;letter-spacing:-.015em}
+.row .when{font-size:.9rem}
+.st{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-open{color:var(--cobalt)}.s-soon{color:var(--red)}.s-rolling{color:var(--ink)}.s-upcoming{color:var(--muted)}
+.tags{font-size:.82rem;color:var(--muted)}
+.save{width:40px;height:40px;display:grid;place-items:center;border-radius:999px;color:var(--muted);transition:background-color .15s ease,color .15s ease}
+.save:hover{background:var(--bg2);color:var(--ink)}
+.save[aria-pressed=true]{color:var(--cobalt)}
+.save[aria-pressed=true] svg{fill:currentColor}
+@media (max-width:760px){.row{grid-template-columns:minmax(0,1fr) 40px;gap:.3rem .8rem;padding:1rem .25rem}.row .c2,.row .c3{grid-column:1}.row .c4{grid-row:1;grid-column:2}}
+.jump{display:flex;gap:1.2rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.2rem}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:none;font-size:.9rem;font-weight:500;color:var(--muted)}
+.jump button:hover{color:var(--ink)}
+.jump b{font-family:'Space Grotesk';color:var(--cobalt);font-weight:600;margin-left:.25rem}
+.empty{padding:3rem 0;text-align:left;border-top:1.5px solid var(--ink)}
+.why{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.35rem}
+.why span{font-size:.75rem;font-weight:600;color:var(--cobalt);background:var(--wash);border-radius:999px;padding:.08rem .55rem}
+.go{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.go-p{color:var(--cobalt)}.go-o{color:var(--ink);text-decoration-color:var(--line)}.go-s{color:var(--muted);text-decoration-style:dotted}
+.go:hover{text-decoration-color:currentColor}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.9rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.menu{position:relative}
+.menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.4rem .9rem;font-size:.92rem;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);min-height:40px;user-select:none;transition:box-shadow .15s ease}
+.menu>summary::-webkit-details-marker{display:none}
+.menu>summary:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.menu>summary b{font-weight:600}
+.menu>summary.on{background:var(--wash);color:var(--cobalt);box-shadow:none}
+.menu>summary svg{opacity:.6;transition:transform .2s ease}
+.menu[open]>summary svg{transform:rotate(180deg)}
+.pop{position:absolute;z-index:25;top:calc(100% + 8px);left:0;min-width:240px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.35rem;box-shadow:0 24px 48px -24px rgba(5,8,20,.45)}
+.pop.right{left:auto;right:0}
+.pop button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;text-align:left;padding:.55rem .75rem;border-radius:9px;font-size:.93rem}
+.pop button:hover{background:var(--hover)}
+.pop button[aria-pressed=true]{color:var(--cobalt);font-weight:600}
+.pop button .k{font-size:.8rem;color:var(--muted);font-weight:400}
+.pop button[aria-pressed=true] .k::before{content:"✓ ";color:var(--cobalt)}
+.clear{font-size:.88rem;color:var(--muted);text-decoration:underline;text-underline-offset:4px;padding:.4rem .2rem}
+.more{display:inline-flex;align-items:center;gap:.4rem;margin-top:.9rem;font-weight:600;font-size:.93rem;color:var(--cobalt)}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+details.acc{border-bottom:1px solid var(--line)}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:.8rem;padding:1.05rem .25rem}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary:hover .an{color:var(--cobalt)}
+details.acc .an{font-family:'Space Grotesk';font-weight:600;font-size:1.2rem;letter-spacing:-.015em}
+details.acc .ac{font-family:'Space Grotesk';color:var(--cobalt);font-weight:600}
+details.acc .ad{color:var(--muted);font-size:.9rem;margin-left:auto;text-align:right}
+details.acc .chev{flex:none;align-self:center;transition:transform .2s ease;color:var(--muted)}
+details.acc[open] .chev{transform:rotate(180deg)}
+details.acc .body{padding:0 0 1.2rem}
+details.acc .body .lrow:last-child{border-bottom:0}
+@media (max-width:760px){details.acc .ad{display:none}}
+.accs{border-top:1.5px solid var(--ink)}
+.note{border-left:3px solid var(--cobalt);padding:.4rem 0 .4rem 1rem;color:var(--muted);font-size:.92rem;margin:0 0 2rem}
+</style>
+
+<main>
+<!-- ============ FOR YOU ============ -->
+<section id="p-foryou" role="tabpanel" aria-labelledby="t-foryou" class="wrap py-12 md:py-16" hidden>
+  <div id="youBody"></div>
+</section>
+
+<!-- ============ GRANTS ============ -->
+<section id="p-grants" role="tabpanel" aria-labelledby="t-grants" class="wrap py-12 md:py-16">
+  <div class="mb-7"><h2 class="d font-bold text-4xl md:text-5xl m-0" id="resultsTitle">Grants in India</h2><p class="muted mt-2 mb-0" id="resultsMeta"></p></div>
+  <div class="fbar mb-8" id="fbar">
+    <details class="menu" id="m-aud"></details>
+    <details class="menu" id="m-type"></details>
+    <details class="menu" id="m-status"></details>
+    <button class="clear hidden" id="clearAll" data-clear>Clear</button>
+    <span class="flex-1"></span>
+    <details class="menu" id="m-group"></details>
+    <details class="menu" id="m-sort"></details>
+  </div>
+  <p id="investorNote" class="note hidden">Investors like SoftBank or Y Combinator buy equity, so they aren’t listed. Programmes that take equity say so.</p>
+  <nav class="jump mb-8" id="jump" aria-label="Jump to a group"></nav>
+  <div id="grid"></div>
+  <div id="empty" class="empty hidden"><p class="d font-bold text-2xl m-0">No grants match these filters</p><p class="muted mt-2">Remove a filter, or switch the region to Everywhere.</p><button class="btn btn-ghost mt-3" data-clear>Clear filters</button></div>
+</section>
+
+<!-- ============ DIRECTORY ============ -->
+<style>
+.lvl{display:flex;flex-wrap:wrap;gap:.6rem 2rem;border-bottom:1px solid var(--line)}
+.lvl button{display:flex;align-items:baseline;gap:.45rem;padding:.6rem 0;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.lvl button[aria-pressed=true]{color:var(--ink);border-color:var(--cobalt)}
+.lvl b{font-family:'Space Grotesk';color:var(--cobalt);font-weight:600}
+.lrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:.3rem 1.5rem;align-items:center;padding:.85rem .5rem;border-bottom:1px solid var(--line)}
+.lrow p{margin:0}
+@media (max-width:760px){.lrow{grid-template-columns:minmax(0,1fr)}.lrow .go{justify-self:start}}
+</style>
+<section id="p-directory" role="tabpanel" aria-labelledby="t-directory" class="wrap py-12 md:py-16" hidden>
+  <h2 class="d font-bold text-4xl md:text-5xl m-0">Funding directory</h2>
+  <p class="muted mt-3 mb-8 max-w-2xl">Every other programme and funder worth knowing, with a link to each. Not yet verified, so check details on the official site.</p>
+  <div class="lvl mb-6" id="lvl" role="group" aria-label="Who runs it"></div>
+  <div class="flex flex-wrap items-center gap-4 mb-8">
+    <div id="stateWrap" class="items-center gap-3" style="display:none"><label for="stateSel" class="lbl">State</label><select id="stateSel" class="sel"></select></div>
+    <p class="lbl m-0 sm:ml-auto" id="dirMeta"></p>
+  </div>
+  <div id="leads"></div>
+</section>
+
+<!-- ============ SAVED ============ -->
+<section id="p-saved" role="tabpanel" aria-labelledby="t-saved" class="wrap py-12 md:py-16" hidden>
+  <h2 class="d font-bold text-4xl md:text-5xl m-0">Saved grants</h2>
+  <p class="muted mt-3 mb-8" id="savedNote">Use the bookmark on any checked grant to keep it here.</p>
+  <div id="savedGrid"></div>
+</section>
+</main>
+
+<footer class="border-t border-[var(--line)] mt-8">
+  <div class="wrap py-10 grid md:grid-cols-[minmax(0,1fr)_auto] gap-6 items-start">
+    <p class="muted max-w-2xl text-sm m-0">Checked grants link to their official source and were last checked on 7 December 2026. The directory is unverified. Amounts, dates and rules change, so read the official page before you apply. Government schemes never charge a fee to apply.</p>
+    <p class="d font-bold m-0">House of Grants</p>
+  </div>
+</footer>
+
+<!-- ============ PANELS ============ -->
+<style>
+.scrim{position:fixed;inset:0;background:rgba(5,8,20,.5);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50}
+.scrim.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(580px,100%);background:var(--bg);z-index:60;transform:translateX(100%);visibility:hidden;overflow-y:auto;transition:transform .3s cubic-bezier(.3,.9,.3,1),visibility 0s linear .3s;border-left:1px solid var(--line)}
+.panel.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.3,.9,.3,1)}
+.detail ul{list-style:none;padding:0;margin:0}
+.detail ul li{padding-left:1.1rem;position:relative;margin:.35rem 0}
+.detail ul li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--cobalt)}
+.detail h4{font-weight:600;margin:1.6rem 0 .4rem;font-size:.85rem;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.facts div{padding:.8rem 0;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){padding-right:1rem}
+.facts dt{font-size:.8rem;color:var(--muted)}.facts dd{margin:0;font-weight:600}
+.field{margin-top:1.6rem}
+.field>label,.field>legend{display:block;font-weight:600;margin-bottom:.5rem}
+.field input[type=text],.field select{width:100%;border:0;border-bottom:1.5px solid var(--line);background:transparent;padding:.55rem 0;font:inherit;color:var(--ink);min-height:44px}
+.field input[type=text]:focus,.field select:focus{outline:0;border-color:var(--cobalt)}
+.pick{display:flex;flex-wrap:wrap;gap:.45rem}
+.pick label{cursor:pointer}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:inline-flex;align-items:center;border-radius:999px;padding:.35rem .85rem;font-size:.92rem;font-weight:500;box-shadow:inset 0 0 0 1px var(--line);min-height:38px;transition:background-color .15s ease,color .15s ease}
+.pick input:checked+span{background:var(--cobalt);color:var(--cobalt-ink);box-shadow:none}
+.pick input:focus-visible+span{outline:2.5px solid var(--cobalt);outline-offset:2px}
+.err{color:var(--red);font-size:.9rem;font-weight:500}
+</style>
+<div id="scrim" class="scrim"></div>
+<aside id="drawer" class="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1"><div id="drawerBody"></div></aside>
+<aside id="profile" class="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle" tabindex="-1">
+  <form id="pForm" class="px-7 py-7" novalidate>
+    <div class="flex items-center justify-between"><p class="lbl m-0" id="pMode"></p><button type="button" class="icon-btn" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <h2 id="pTitle" class="d font-bold text-3xl mt-3 mb-1">Tell us about your startup</h2>
+    <p class="muted m-0">We use this to rank every grant and scheme for you. It takes under a minute.</p>
+    <div class="field"><label for="pName">Startup name</label><input type="text" id="pName" maxlength="60" autocomplete="organization" placeholder="e.g. GreenRows"></div>
+    <fieldset class="field border-0 p-0 m-0"><legend>What domain are you in? <span class="muted font-normal">Pick up to three</span></legend><div class="pick" id="pDomains"></div><p class="err hidden" id="domErr">Pick at least one domain.</p></fieldset>
+    <fieldset class="field border-0 p-0 m-0"><legend>Stage</legend><div class="pick" id="pStage"></div></fieldset>
+    <div class="field"><label for="pState">Where is the startup registered?</label><select id="pState"></select></div>
+    <fieldset class="field border-0 p-0 m-0"><legend>Anything else that applies?</legend><div class="pick" id="pFlags"></div></fieldset>
+    <fieldset class="field border-0 p-0 m-0"><legend>Include programmes abroad?</legend><div class="pick" id="pAbroad"></div></fieldset>
+    <div class="flex flex-wrap items-center gap-3 mt-9"><button class="btn btn-primary" type="submit">Show my matches</button><button type="button" class="btn btn-ghost" data-close>Cancel</button></div>
+    <p class="text-sm muted mt-5 mb-0" id="pStore"></p>
+    <button type="button" id="pClear" class="text-sm underline underline-offset-4 muted mt-3 hidden">Remove my profile</button>
+  </form>
+</aside>
+
+<script>
+{
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const CHECKED = '7 Dec 2026';
+const AUD = { startup:'Startups & founders', farmer:'MSMEs & farmers', student:'Students & researchers', ngo:'NGOs & nonprofits' };
+const AUD_SHORT = { startup:'Founder', farmer:'Farmer or MSME', student:'Student or researcher', ngo:'NGO' };
+const TYPES = ['Grant','Subsidy','Fellowship','Scholarship','Prize','Credits','Loan support','Income support'];
+const STATUS = { open:'Open now', rolling:'Apply any time', upcoming:'Opens later' };
+
+const GRANTS = [
+  { id:'sisfs', name:'Startup India Seed Fund Scheme', provider:'DPIIT, Government of India', region:'India', where:'India',
+    aud:['startup'], type:'Grant', amount:'Up to ₹20 lakh grant', amountNote:'plus up to ₹50 lakh as debt for market entry', inr:2000000,
+    status:'rolling', deadline:null, when:'Rolling, through approved incubators',
+    summary:'Early money for proof of concept, prototypes, product trials and market entry, paid out through incubators across India.',
+    elig:['DPIIT-recognised startup','Business idea with a product or service that is market-fit and scalable','Grant and debt can each be taken only once'],
+    how:['Get DPIIT recognition on the Startup India portal','Apply on the Seed Fund portal and choose your incubators','The incubator’s seed committee decides the amount and milestones'],
+    url:'https://seedfund.startupindia.gov.in/', tags:['seed','prototype','incubator','proof of concept'] },
+
+  { id:'big', name:'Biotechnology Ignition Grant (BIG)', provider:'BIRAC, Department of Biotechnology', region:'India', where:'India',
+    aud:['startup','student'], type:'Grant', amount:'Up to ₹50 lakh', amountNote:'grant-in-aid over 18 months', inr:5000000,
+    status:'upcoming', deadline:null, when:'Calls usually announced on 1 January and 1 July',
+    summary:'BIRAC’s flagship grant that takes a biotech idea from ideation to proof of concept.',
+    elig:['Indian company or LLP, or an Indian citizen as project lead','Life sciences, biotech, medtech, diagnostics, agri-biotech','Not for basic or exploratory research'],
+    how:['Watch the BIRAC BIG page for the next call','Choose a BIG Partner incubator listed in the call','Submit online; shortlisted applicants pitch to a committee'],
+    url:'https://birac.nic.in/big.php', tags:['biotech','medtech','healthcare','research','agritech'] },
+
+  { id:'prayas', name:'NIDHI-PRAYAS', provider:'Department of Science & Technology', region:'India', where:'India',
+    aud:['startup','student'], type:'Grant', amount:'Up to ₹10 lakh', amountNote:'to turn an idea into a working prototype', inr:1000000,
+    status:'rolling', deadline:null, when:'Each PRAYAS centre runs its own calls',
+    summary:'Prototype funding for young innovators, with workshop access and mentoring at a technology business incubator.',
+    elig:['Students, researchers, innovators or early startups','Idea has not yet crossed the prototype stage','Only once, and not alongside NIDHI-EIR'],
+    how:['Pick a PRAYAS centre from the DST list','Apply in that centre’s open call','Build the prototype within 12–18 months'],
+    url:'https://nidhi.dst.gov.in/', tags:['prototype','hardware','manufacturing','robotics','students'] },
+
+  { id:'pmegp', name:'PMEGP margin money subsidy', provider:'Ministry of MSME, through KVIC', region:'India', where:'India',
+    aud:['farmer'], type:'Subsidy', amount:'15–35% of project cost', amountNote:'on projects up to ₹50 lakh (manufacturing) or ₹20 lakh (service)', inr:1750000,
+    status:'rolling', deadline:null, when:'Apply any time on the PMEGP portal',
+    summary:'A bank loan for a new micro-enterprise, with part of the cost covered by a government subsidy.',
+    elig:['New non-farm micro-enterprise','You put in 5–10% of the project cost','Class VIII pass for projects above ₹10 lakh (manufacturing) or ₹5 lakh (service)'],
+    how:['Prepare a project report','Apply on the PMEGP e-portal and pick a bank','Subsidy is held for 3 years, then adjusted against the loan'],
+    url:'https://www.kviconline.gov.in/pmegpeportal/', tags:['msme','manufacturing','rural','women','loan'] },
+
+  { id:'pmkisan', name:'PM-KISAN', provider:'Ministry of Agriculture & Farmers Welfare', region:'India', where:'India',
+    aud:['farmer'], type:'Income support', amount:'₹6,000 a year', amountNote:'in three instalments of ₹2,000', inr:6000,
+    status:'rolling', deadline:null, when:'Register any time',
+    summary:'Direct income support paid into the bank accounts of landholding farmer families.',
+    elig:['Landholding farmer family','Aadhaar-linked bank account and e-KYC'],
+    how:['Register on the PM-KISAN portal or at a Common Service Centre','Complete e-KYC'],
+    url:'https://pmkisan.gov.in/', tags:['farmers','income','dbt'] },
+
+  { id:'smam', name:'Sub-Mission on Agricultural Mechanization', provider:'Ministry of Agriculture & Farmers Welfare', region:'India', where:'India',
+    aud:['farmer'], type:'Subsidy', amount:'40–50% off farm machinery', amountNote:'higher for some categories; custom hiring centres get 40%', inr:250000,
+    status:'rolling', deadline:null, when:'Through your state’s farm machinery portal',
+    summary:'Subsidy on tractors, implements, drones and custom hiring centres so small farmers can mechanise.',
+    elig:['Individual farmers, FPOs, SHGs and cooperatives','Rural entrepreneurs setting up custom hiring centres'],
+    how:['Register on the farm machinery DBT portal','Choose the machine and an approved dealer','Subsidy is paid after purchase is verified'],
+    url:'https://agrimachinery.nic.in/', tags:['tractor','drone','machinery','fpo','robotics','agritech'] },
+
+  { id:'kusum', name:'PM-KUSUM solar pumps', provider:'Ministry of New & Renewable Energy', region:'India', where:'India',
+    aud:['farmer'], type:'Subsidy', amount:'About 60% off a solar pump', amountNote:'30% centre + 30% state; banks can lend 30% more', inr:200000,
+    status:'open', deadline:'2027-03-31', when:'Reported scheme period ends 31 March 2027; state portals open in windows',
+    summary:'Replace diesel or grid pumps with solar. In most states the farmer pays about 10% upfront.',
+    elig:['Individual farmers, groups, FPOs, water user associations','Component B for off-grid farms; Component C for grid-connected pumps'],
+    how:['Apply on your state’s PM-KUSUM portal','Pay your share and pick an empanelled vendor'],
+    url:'https://pmkusum.mnre.gov.in/', tags:['solar','irrigation','pump','energy'] },
+
+  { id:'aif', name:'Agriculture Infrastructure Fund', provider:'Ministry of Agriculture & Farmers Welfare', region:'India', where:'India',
+    aud:['farmer','startup'], type:'Loan support', amount:'3% off interest', amountNote:'on loans up to ₹2 crore for 7 years, with a credit guarantee', inr:600000,
+    status:'rolling', deadline:null, when:'Runs until 2032–33',
+    summary:'Cheaper loans for warehouses, cold storage, processing units and other farm-gate infrastructure.',
+    elig:['Farmers, FPOs, cooperatives, agri-entrepreneurs and startups','Post-harvest or community farming assets'],
+    how:['Apply on the AIF portal','Your bank appraises and sanctions the loan'],
+    url:'https://agriinfra.dac.gov.in/', tags:['cold storage','warehouse','fpo','agritech','loan'] },
+
+  { id:'pmrf', name:'Prime Minister’s Research Fellowship', provider:'Ministry of Education', region:'India', where:'India',
+    aud:['student'], type:'Fellowship', amount:'₹70,000–80,000 a month', amountNote:'plus ₹2 lakh a year research grant, for 5 years', inr:5200000,
+    status:'upcoming', deadline:null, when:'Two selection cycles a year, usually May and December',
+    summary:'India’s highest-paying PhD fellowship, at IITs, IISc, IISERs and other granting institutes.',
+    elig:['PhD at a PMRF granting institute','Strong academic record in science or engineering'],
+    how:['Join a PhD at a granting institute','Apply on pmrf.in when your cycle opens'],
+    url:'https://www.pmrf.in/', tags:['phd','research','iit','engineering','science'] },
+
+  { id:'inspire', name:'INSPIRE Scholarship (SHE)', provider:'Department of Science & Technology', region:'India', where:'India',
+    aud:['student'], type:'Scholarship', amount:'₹80,000 a year', amountNote:'₹60,000 scholarship + ₹20,000 summer research grant', inr:400000,
+    status:'upcoming', deadline:null, when:'Window opens once each academic year',
+    summary:'For top students studying natural and basic sciences at bachelor’s and master’s level.',
+    elig:['Aged 17–22','B.Sc, BS or integrated M.Sc/MS in natural or basic sciences','Top academic rank in Class 12 or entrance exams'],
+    how:['Apply on the online INSPIRE portal when it opens'],
+    url:'https://online-inspire.gov.in/', tags:['bsc','msc','science','undergraduate'] },
+
+  { id:'apf-ss', name:'Social Startups Programme', provider:'Azim Premji Foundation', region:'India', where:'India',
+    aud:['ngo'], type:'Grant', amount:'₹1.7–1.9 crore', amountNote:'across the programme, for about 100 first-time founders', inr:18000000,
+    status:'open', deadline:'2026-12-31', when:'Applications close 31 December 2026',
+    summary:'Backs development-sector professionals who want to start their own grassroots organisation in an underserved area.',
+    elig:['Development-sector professional founding a new civil society organisation','Work focused on underserved communities in India'],
+    how:['Read the programme page on the Foundation’s site','Apply online; then interviews and a panel discussion'],
+    url:'https://azimpremjifoundation.org/', tags:['ngo','grassroots','founder','civil society'] },
+
+  { id:'apf-grants', name:'Grants for nonprofits', provider:'Azim Premji Foundation', region:'India', where:'India',
+    aud:['ngo'], type:'Grant', amount:'Multi-year funding', amountNote:'amount set by the project', inr:5000000,
+    status:'rolling', deadline:null, when:'Open calls vary by theme and state',
+    summary:'Funding for registered not-for-profits working with the most vulnerable people in India.',
+    elig:['Registered not-for-profit in India','Not a social enterprise or a current partner'],
+    how:['Check the Foundation’s grants page for open calls'],
+    url:'https://azimpremjifoundation.org/', tags:['ngo','education','health','livelihoods'] },
+
+  { id:'eic-acc', name:'EIC Accelerator', provider:'European Innovation Council', region:'Global', where:'EU & associated countries',
+    aud:['startup'], type:'Grant', amount:'Up to €2.5M grant', amountNote:'plus €0.5–10M equity', inr:235000000,
+    status:'upcoming', deadline:null, when:'Several cut-offs a year; 2027 dates to be confirmed',
+    summary:'Grant and equity for deep-tech startups and SMEs scaling a breakthrough innovation.',
+    elig:['Startup or SME based in the EU or an associated country','Founders from elsewhere must relocate before step 2','Technology at TRL 6 or above'],
+    how:['Submit a short proposal with a pitch video','Full proposal, then an in-person interview with the jury'],
+    url:'https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en', tags:['deep tech','europe','equity','scale-up'] },
+
+  { id:'eic-tr', name:'EIC Transition', provider:'European Innovation Council', region:'Global', where:'EU & associated countries',
+    aud:['student','startup'], type:'Grant', amount:'Up to €2.5M', amountNote:'to take lab results toward market', inr:235000000,
+    status:'upcoming', deadline:null, when:'Annual call; check the EIC page',
+    summary:'Turns research results from EIC Pathfinder, ERC Proof of Concept and similar projects into innovations.',
+    elig:['Builds on results from an eligible EU-funded project','Single organisation or a small consortium'],
+    how:['Check the current work programme','Apply on the EU Funding & Tenders portal'],
+    url:'https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en', tags:['research','europe','university','spin-off'] },
+
+  { id:'sbir', name:'SBIR / STTR', provider:'US federal agencies (NSF, NIH, DoD and more)', region:'Global', where:'United States',
+    aud:['startup'], type:'Grant', amount:'Phase I: about $150k–305k', amountNote:'larger Phase II awards follow', inr:20000000,
+    status:'rolling', deadline:null, when:'Agencies publish solicitations through the year; reauthorised to 2031',
+    summary:'Non-dilutive US government funding for small businesses doing R&D with commercial potential.',
+    elig:['US small business, majority US-owned','R&D that fits an agency topic'],
+    how:['Register on SAM.gov and SBIR.gov','Answer an agency solicitation (NSF starts with a project pitch)'],
+    url:'https://www.sbir.gov/', tags:['usa','r&d','deep tech','non-dilutive'] },
+
+  { id:'solve', name:'MIT Solve Global Challenges', provider:'MIT Solve', region:'Global', where:'Worldwide',
+    aud:['startup','ngo'], type:'Prize', amount:'About $40,000 per team', amountNote:'from a $1M+ prize pool, plus a 9-month programme', inr:3500000,
+    status:'upcoming', deadline:null, when:'2027 round closed 2 Nov 2026; new round opens each September',
+    summary:'For tech-based solutions in climate, health, learning and economic prosperity, from anyone anywhere.',
+    elig:['Any stage, any country','Solution uses technology to address a Solve challenge'],
+    how:['Apply online when the next round opens','Finalists pitch at Solve Challenge Finals'],
+    url:'https://solve.mit.edu/', tags:['climate','health','education','social impact','prize'] },
+
+  { id:'echoing', name:'Echoing Green Fellowship', provider:'Echoing Green', region:'Global', where:'Worldwide',
+    aud:['ngo','startup'], type:'Fellowship', amount:'$100,000', amountNote:'stipend over 18 months', inr:8800000,
+    status:'upcoming', deadline:null, when:'Applications usually open September to October',
+    summary:'Seed funding and support for early-stage social entrepreneurs tackling systemic problems.',
+    elig:['18 or older, working full time on the idea','The primary decision maker of the organisation','Comfortable working in English'],
+    how:['Apply online during the open window'],
+    url:'https://echoinggreen.org/apply', tags:['social enterprise','fellowship','nonprofit','founder'] },
+
+  { id:'chevening', name:'Chevening Scholarships', provider:'UK Government (FCDO)', region:'Global', where:'United Kingdom',
+    aud:['student'], type:'Scholarship', amount:'Fully funded UK master’s', amountNote:'tuition, living allowance, flights and visa', inr:4500000,
+    status:'upcoming', deadline:null, when:'2027–28 closed 6 Oct 2026; next round expected to open in August 2027',
+    summary:'One-year master’s at any UK university for emerging leaders, including Indian citizens.',
+    elig:['At least 2 years’ work experience after your degree','Return home for 2 years after the award'],
+    how:['Pick three eligible UK courses','Apply on chevening.org; interviews in March–April'],
+    url:'https://www.chevening.org/', tags:['uk','masters','study abroad','leadership'] },
+
+  { id:'daad', name:'DAAD EPOS scholarships', provider:'DAAD (German Academic Exchange Service)', region:'Global', where:'Germany',
+    aud:['student','ngo'], type:'Scholarship', amount:'€992 a month', amountNote:'for development-related master’s courses', inr:2200000,
+    status:'upcoming', deadline:null, when:'Deadlines set by each course, many between August and October',
+    summary:'Master’s and PhD funding in Germany for professionals from developing countries working in development fields.',
+    elig:['Bachelor’s degree and relevant work experience','From an eligible developing country, including India'],
+    how:['Choose an EPOS course','Apply directly to the course by its deadline'],
+    url:'https://www.daad.de/', tags:['germany','masters','development','study abroad'] },
+
+  { id:'csc', name:'Commonwealth Master’s Scholarships', provider:'Commonwealth Scholarship Commission', region:'Global', where:'United Kingdom',
+    aud:['student'], type:'Scholarship', amount:'Tuition, stipend and flights', amountNote:'for a UK master’s', inr:4000000,
+    status:'upcoming', deadline:null, when:'2027–28 dates not yet confirmed',
+    summary:'Full funding for a UK master’s for students from Commonwealth countries.',
+    elig:['Citizen of an eligible Commonwealth country','Indian applicants are nominated through the Ministry of Education'],
+    how:['Apply to your national nominating agency first','Then complete the CSC application'],
+    url:'https://cscuk.fcdo.gov.uk/', tags:['uk','masters','commonwealth','study abroad'] },,
+  { id:'thiel', name:'Thiel Fellowship', provider:'Thiel Foundation', region:'Global', where:'Worldwide',
+    aud:['startup','student'], type:'Fellowship', amount:'$250,000', amountNote:'over two years, no equity taken', inr:22000000,
+    status:'rolling', deadline:null, when:'Applications accepted year-round',
+    summary:'Money and mentorship for young people who skip or leave college to build something new.',
+    elig:['Aged 22 or under','Working full time on a company, technology or research idea','Open to applicants from any country'],
+    how:['Apply online at any time','Shortlisted applicants interview with the Foundation'],
+    url:'https://thielfellowship.org/', tags:['founder','dropout','young founders','no equity'] },
+
+  { id:'hult', name:'EF Hult Prize', provider:'Hult Prize Foundation', region:'Global', where:'Worldwide',
+    aud:['student','startup'], type:'Prize', amount:'$1 million', amountNote:'seed investment for one winning team; reported to take about 10% equity', inr:88000000,
+    status:'open', deadline:null, when:'2026–27 round open; qualifier deadlines vary by university, with a reported general cut-off of 28 Feb 2027',
+    summary:'The largest student startup competition, for for-profit ventures that support a UN Sustainable Development Goal.',
+    elig:['Teams of 2–4 university or college students','Every member 18 or older by 28 Feb 2027','Venture must back at least one SDG'],
+    how:['Register through your campus qualifier or the open pathway','Top teams go to nationals, then the global accelerator and finals'],
+    url:'https://www.hultprize.org/', tags:['students','social enterprise','competition','sdg'] },
+
+  { id:'unicef', name:'UNICEF Venture Fund', provider:'UNICEF Office of Innovation', region:'Global', where:'Emerging markets',
+    aud:['startup'], type:'Grant', amount:'Up to $100,000', amountNote:'equity-free, in fiat or crypto, plus 12–18 months of mentoring', inr:8800000,
+    status:'upcoming', deadline:null, when:'Themed calls through the year (climate, femtech, blockchain and more)',
+    summary:'Equity-free investment for open-source frontier tech that improves life for children.',
+    elig:['Early-stage for-profit startup registered in an eligible emerging market, including India','Open-source product using AI, blockchain or other frontier tech'],
+    how:['Watch the Venture Fund calls page','Apply to the call that fits your product'],
+    url:'https://www.unicefventurefund.org/', tags:['open source','ai','blockchain','children','emerging markets'] },
+
+  { id:'earthshot', name:'The Earthshot Prize', provider:'The Earthshot Prize Trust', region:'Global', where:'Worldwide',
+    aud:['startup','ngo'], type:'Prize', amount:'£1 million', amountNote:'to each of five winners a year, plus a fellowship for 15 finalists', inr:105000000,
+    status:'upcoming', deadline:null, when:'Entry is by nomination; 2027 nominations are being gathered now',
+    summary:'The biggest environmental prize, for proven solutions ready to scale.',
+    elig:['A working, tested environmental solution','Must be put forward by an official nominator (universities, accelerators, NGOs)'],
+    how:['Find an official nominator in your field or region','Submit your solution to them for nomination'],
+    url:'https://earthshotprize.org/', tags:['climate','environment','nature','prize'] },
+
+  { id:'gif', name:'Global Innovation Fund', provider:'Global Innovation Fund', region:'Global', where:'Developing countries',
+    aud:['startup','ngo','student'], type:'Grant', amount:'$50,000 to $15 million', amountNote:'grants, loans or equity; pilots up to $230,000', inr:20000000,
+    status:'rolling', deadline:null, when:'Application windows open several times a year',
+    summary:'Funds evidence-backed innovations that help people living on less than $5 a day.',
+    elig:['Any organisation type: startup, nonprofit, researcher or government','Work that benefits low-income people in developing countries'],
+    how:['Submit a short initial application online','Fewer than 1 in 10 are invited to send a full proposal'],
+    url:'https://www.globalinnovation.fund/', tags:['development','poverty','scale','evidence'] },
+
+  { id:'gates-gc', name:'Grand Challenges', provider:'Gates Foundation (with BIRAC in India)', region:'Global', where:'Worldwide',
+    aud:['student','startup','ngo'], type:'Grant', amount:'Varies by call', amountNote:'grant size set in each request for proposals', inr:10000000,
+    status:'upcoming', deadline:null, when:'New calls through the year; India calls run via Grand Challenges India',
+    summary:'Grants for global health and development problems, with India-specific calls through BIRAC.',
+    elig:['Researchers, startups and organisations worldwide','Proposals led from low- and middle-income countries are encouraged'],
+    how:['Browse open calls on the Grand Challenges site','Apply to a call that matches your work'],
+    url:'https://gcgh.grandchallenges.org/', tags:['global health','diagnostics','research','india'] },
+
+  { id:'xprize', name:'XPRIZE competitions', provider:'XPRIZE Foundation', region:'Global', where:'Worldwide',
+    aud:['startup','student','ngo'], type:'Prize', amount:'$2M to $100M+ purses', amountNote:'each competition sets its own prize money', inr:170000000,
+    status:'upcoming', deadline:null, when:'Each competition has its own registration window',
+    summary:'Large prize competitions in health, climate, water, AI, education and space.',
+    elig:['Open to startups, nonprofits, universities and individuals','Team rules set by each competition'],
+    how:['Check the competitions page for open registration','Register a team and meet each round’s milestones'],
+    url:'https://www.xprize.org/', tags:['competition','deep tech','climate','ai'] },
+
+  { id:'aws', name:'AWS Activate credits', provider:'Amazon Web Services', region:'Global', where:'Worldwide',
+    aud:['startup'], type:'Credits', amount:'Up to $200,000 in credits', amountNote:'$1,000 for self-funded founders; bigger tiers need a VC or accelerator partner', inr:17600000,
+    status:'rolling', deadline:null, when:'Apply any time',
+    summary:'Cloud credits that cut your AWS bill, including AI models on Bedrock.',
+    elig:['Pre-Series B, founded in the last 10 years','Company website and a paid-tier AWS account','Portfolio tier needs an Activate Provider org ID'],
+    how:['Create an AWS Activate account','Apply for the tier you qualify for'],
+    url:'https://aws.amazon.com/startups/credits', tags:['cloud','credits','ai','saas'] },
+
+  { id:'gcloud', name:'Google for Startups Cloud Program', provider:'Google Cloud', region:'Global', where:'Worldwide',
+    aud:['startup'], type:'Credits', amount:'Up to $350,000 in credits', amountNote:'$200,000 standard, $350,000 for AI-first startups, over two years', inr:30800000,
+    status:'rolling', deadline:null, when:'Apply any time',
+    summary:'Google Cloud credits, Gemini model access and technical support for funded startups.',
+    elig:['Funded tiers need verifiable pre-seed to Series A funding','A $2,000 starter tier exists for unfunded teams'],
+    how:['Apply on the Google for Startups Cloud page'],
+    url:'https://cloud.google.com/startup', tags:['cloud','credits','ai','gemini'] },
+
+  { id:'gates-cam', name:'Gates Cambridge Scholarship', provider:'Gates Cambridge Trust', region:'Global', where:'United Kingdom',
+    aud:['student'], type:'Scholarship', amount:'Full cost of study', amountNote:'tuition, living allowance and flights for a Cambridge master’s or PhD', inr:9000000,
+    status:'open', deadline:'2026-12-08', when:'Funding deadline 8 Dec 2026 for many courses, 6 Jan 2027 for others',
+    summary:'About 55 full scholarships a year for international students at the University of Cambridge.',
+    elig:['Citizen of any country outside the UK','Applying to an eligible full-time postgraduate course'],
+    how:['Apply to your Cambridge course and tick the Gates box','Meet your course’s funding deadline'],
+    url:'https://www.gatescambridge.org/', tags:['uk','phd','masters','cambridge'] },
+
+  { id:'erasmus', name:'Erasmus Mundus Joint Masters', provider:'European Union (Erasmus+)', region:'Global', where:'Europe',
+    aud:['student'], type:'Scholarship', amount:'€1,400 a month', amountNote:'for up to 24 months, plus tuition, travel and insurance', inr:3500000,
+    status:'open', deadline:null, when:'Each programme sets its own deadline, mostly Oct 2026 to Jan 2027',
+    summary:'Full scholarships for joint master’s degrees taught across universities in several countries.',
+    elig:['Bachelor’s degree, from any country','Apply to up to three programmes per cycle'],
+    how:['Pick programmes from the Erasmus Mundus catalogue','Apply directly on each programme’s site'],
+    url:'https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en', tags:['europe','masters','study abroad'] },
+
+  { id:'rhodes', name:'Rhodes Scholarship (India)', provider:'Rhodes Trust', region:'Global', where:'United Kingdom',
+    aud:['student'], type:'Scholarship', amount:'Fully funded Oxford degree', amountNote:'five places a year for Indian citizens', inr:6400000,
+    status:'upcoming', deadline:null, when:'2027 round closed 23 Jul 2026; next opens around June 2027',
+    summary:'Postgraduate study at the University of Oxford for young Indians with leadership promise.',
+    elig:['Indian citizen, roughly 18–23 years old','Strong academic record and public-service ambition'],
+    how:['Apply on the Rhodes Trust portal for the India constituency','Interviews run September to November'],
+    url:'https://www.rhodeshouse.ox.ac.uk/scholarships/apply/india', tags:['uk','oxford','postgraduate','india'] },
+
+  { id:'fulbright', name:'Fulbright-Nehru Master’s Fellowships', provider:'USIEF', region:'Global', where:'United States',
+    aud:['student'], type:'Fellowship', amount:'US master’s funding', amountNote:'tuition, living costs and travel; may not cover everything', inr:5000000,
+    status:'upcoming', deadline:null, when:'2027–28 round has closed; next round expected around early 2027',
+    summary:'Funds Indian professionals to study for a master’s degree in the US in selected fields.',
+    elig:['Indian citizen with a 4-year degree or a master’s, at least 55%','Work experience in an eligible field'],
+    how:['Apply online through USIEF when the round opens'],
+    url:'https://www.usief.org.in/', tags:['usa','masters','fellowship','india'] },
+
+  { id:'knight', name:'Knight-Hennessy Scholars', provider:'Stanford University', region:'Global', where:'United States',
+    aud:['student'], type:'Scholarship', amount:'Full Stanford funding', amountNote:'tuition and living costs for any Stanford graduate degree', inr:12000000,
+    status:'upcoming', deadline:null, when:'2027 cohort closed 6 Oct 2026; next round expected in autumn 2027',
+    summary:'Funds graduate study at Stanford, from PhD and MBA to law and medicine, for any nationality.',
+    elig:['Bachelor’s degree earned in or after 2020','Admission to a full-time Stanford graduate programme'],
+    how:['Apply to Knight-Hennessy and to your Stanford programme separately'],
+    url:'https://knight-hennessy.stanford.edu/', tags:['usa','stanford','phd','mba'] },
+
+  { id:'mext', name:'MEXT Scholarship (Japan)', provider:'Government of Japan', region:'Global', where:'Japan',
+    aud:['student'], type:'Scholarship', amount:'Tuition, stipend and flights', amountNote:'monthly allowance set by MEXT for each level', inr:3000000,
+    status:'upcoming', deadline:null, when:'India’s 2027 rounds closed; next window expected around April 2027',
+    summary:'Japanese government scholarships for undergraduate, master’s and research study in Japan.',
+    elig:['Indian citizen meeting the age and academic rules for each category','Written test and interview at the Embassy'],
+    how:['Download the guidelines from the Embassy of Japan in India','Submit by post when the round opens'],
+    url:'https://www.in.emb-japan.go.jp/Education/Research_Student.html', tags:['japan','research','undergraduate'] },
+
+  { id:'inlaks', name:'Inlaks Shivdasani Scholarship', provider:'Inlaks Shivdasani Foundation', region:'Global', where:'UK, Europe, USA',
+    aud:['student'], type:'Scholarship', amount:'Up to $120,000', amountNote:'total, toward tuition, living costs and travel', inr:10500000,
+    status:'upcoming', deadline:null, when:'Usually opens mid-February and closes 31 March',
+    summary:'Funds young Indian graduates for a master’s, MPhil or PhD at a top university abroad.',
+    elig:['Indian graduate living in India','An admission offer from an eligible university'],
+    how:['Apply online during the February–March window'],
+    url:'https://inlaksfoundation.org/opportunities/scholarship/', tags:['study abroad','phd','masters','india'] }
+];
+
+
+const EXTRA = {
+  sisfs:['Any sector','Rolling, via incubators'], big:['Biotech & health','Calls on 1 Jan and 1 Jul'], prayas:['Deep tech & hardware','Via PRAYAS centres'],
+  pmegp:['Small business','Rolling'], pmkisan:['Agriculture','Rolling'], smam:['Agriculture','Rolling, state portals'], kusum:['Energy & climate',''],
+  aif:['Agriculture','Rolling until 2033'], pmrf:['Education & research','Cycles in May and Dec'], inspire:['Education & research','Once a year'],
+  'apf-ss':['Social impact',''], 'apf-grants':['Social impact','Calls vary'], 'eic-acc':['Deep tech & hardware','2027 dates not out yet'],
+  'eic-tr':['Deep tech & hardware','2027 call not out yet'], sbir:['Deep tech & hardware','Rolling solicitations'], solve:['Social impact','Next round Sept 2027'],
+  echoing:['Social impact','Usually Sept–Oct'], chevening:['Education & research','Next round Aug 2027'], daad:['Education & research','Per course, Aug–Oct'],
+  csc:['Education & research','2027 dates not out yet'],
+  thiel:['Any sector','Year-round'], hult:['Social impact','Campus rounds to Feb 2027'], unicef:['Social impact','Themed calls'],
+  earthshot:['Energy & climate','By nomination'], gif:['Social impact','Windows through the year'], 'gates-gc':['Biotech & health','Calls through the year'],
+  xprize:['Deep tech & hardware','Per competition'], aws:['Any sector','Rolling'], gcloud:['Any sector','Rolling'], 'gates-cam':['Education & research',''],
+  erasmus:['Education & research','Per programme, Oct–Jan'], rhodes:['Education & research','Opens June 2027'], fulbright:['Education & research','Opens early 2027'],
+  knight:['Education & research','Opens autumn 2027'], mext:['Education & research','Opens around April 2027'], inlaks:['Education & research','Feb–Mar window'],
+};
+GRANTS.forEach(g => { [g.sector, g.short] = EXTRA[g.id]; if (g.deadline) g.short = 'Closes ' + new Date(g.deadline+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); });
+
+const LEADS = [["central", "NIDHI Seed Support Programme", "DST", "Seed support", "https://nidhi.dst.gov.in/", "o"], ["central", "NIDHI Entrepreneur-in-Residence (EIR)", "DST", "", "https://nidhi.dst.gov.in/", "o"], ["central", "NIDHI iTBI Startup Ignition Grant", "DST", "Grant", "https://nidhi.dst.gov.in/", "o"], ["central", "NIDHI Centres of Excellence", "DST", "", "https://nidhi.dst.gov.in/", "o"], ["central", "NIDHI Accelerator", "DST", "Incubation", "https://nidhi.dst.gov.in/", "o"], ["central", "NIDHI Grand Challenges and Competitions", "DST", "Challenge or prize", "https://nidhi.dst.gov.in/", "o"], ["central", "Small Business Innovation Research Initiative (SBIRI)", "BIRAC", "", "https://birac.nic.in/cfp.php", "p"], ["central", "Biotechnology Industry Partnership Programme (BIPP)", "BIRAC", "", "https://birac.nic.in/cfp.php", "p"], ["central", "Promoting Academic Research Conversion to Enterprise (PACE)", "BIRAC", "", "https://birac.nic.in/cfp.php", "p"], ["central", "SITARE-GYTI", "BIRAC", "", "https://birac.nic.in/", "o"], ["central", "SITARE Appreciation Grant", "BIRAC", "Grant", "https://birac.nic.in/", "o"], ["central", "E-YUVA", "BIRAC", "", "https://birac.nic.in/e_yuva.php", "p"], ["central", "BIRAC SEED Fund", "BIRAC", "Seed support", "https://birac.nic.in/", "o"], ["central", "BIRAC LEAP Fund", "BIRAC", "", "https://birac.nic.in/", "o"], ["central", "BIRAC Patent Assistance Funding Scheme", "BIRAC", "", "https://birac.nic.in/", "o"], ["central", "BIRAC Grand Challenges India", "BIRAC", "Challenge or prize", "https://birac.nic.in/", "o"], ["central", "BIRAC D.E.S.I.G.N for BioE3 Challenge", "BIRAC / DBT", "Challenge or prize", "https://birac.nic.in/", "o"], ["central", "Social Innovation Programme for Products (SIPP)", "BIRAC", "", "https://birac.nic.in/", "o"], ["central", "MeitY GENESIS", "MeitY", "", "https://www.meity.gov.in/", "o"], ["central", "TIDE 2.0", "MeitY", "", "https://www.meity.gov.in/", "o"], ["central", "SAMRIDH Accelerator Programme", "MeitY", "Incubation", "https://www.meity.gov.in/", "o"], ["central", "IndiaAI Startup Funding Initiatives", "IndiaAI", "", "https://indiaai.gov.in/", "o"], ["central", "IndiaAI Mission Startup Support", "MeitY", "", "https://www.meity.gov.in/", "o"], ["central", "iDEX Open Challenge", "Defence Innovation Organisation", "Challenge or prize", "https://idex.gov.in/", "o"], ["central", "Defence India Startup Challenge (DISC)", "iDEX", "Challenge or prize", "https://idex.gov.in/", "o"], ["central", "iDEX PRIME", "iDEX", "", "https://idex.gov.in/", "o"], ["central", "ADITI Scheme", "Ministry of Defence", "", "https://idex.gov.in/node/1788", "p"], ["central", "Support for Prototype and Research Kickstart in Defence", "iDEX", "", "https://idex.gov.in/", "o"], ["central", "Mehar Baba Competition", "Indian Air Force", "Challenge or prize", "", "s"], ["central", "Atal New India Challenge", "Atal Innovation Mission", "Challenge or prize", "https://aim.gov.in/", "o"], ["central", "Atal Innovation Mission Grant Programmes", "NITI Aayog", "Grant", "https://aim.gov.in/", "o"], ["central", "National Startup Awards", "DPIIT", "Challenge or prize", "https://www.startupindia.gov.in/", "o"], ["central", "Innovation and Agri-entrepreneurship Programme", "RKVY", "", "https://agristartup.gov.in/", "p"], ["central", "RKVY-RAFTAAR Agribusiness Incubation", "Ministry of Agriculture", "Incubation", "https://agristartup.gov.in/", "p"], ["central", "PMFME Seed Capital Support", "MoFPI", "Seed support", "https://pmfme.mofpi.gov.in/", "p"], ["central", "National Livestock Mission Entrepreneurship Development Programme", "DAHD", "", "https://nlm.udyamimitra.in/", "o"], ["central", "MSME Innovative Scheme", "Ministry of MSME", "", "https://innovative.msme.gov.in/", "p"], ["central", "MSME Champions Scheme", "Ministry of MSME", "", "https://champions.gov.in/", "p"], ["central", "SFURTI", "Ministry of MSME", "", "https://msme.gov.in/", "o"], ["central", "ASPIRE Scheme", "Ministry of MSME", "", "https://msme.gov.in/", "o"], ["central", "National SC-ST Hub Support", "Ministry of MSME", "", "https://www.scsthub.in/", "o"], ["central", "Design Clinic Scheme for MSMEs", "Ministry of MSME", "", "https://msme.gov.in/", "o"], ["central", "Lean Manufacturing Competitiveness Scheme", "Ministry of MSME", "", "https://msme.gov.in/", "o"], ["central", "ZED Certification Subsidy", "Ministry of MSME", "Subsidy", "https://zed.msme.gov.in/", "p"], ["central", "International Cooperation Scheme", "Ministry of MSME", "", "https://msme.gov.in/", "o"], ["central", "Patent Acquisition and Collaborative Research (PACE)", "DSIR", "", "https://www.dsir.gov.in/", "o"], ["central", "Technology Development Board Funding", "DST / TDB", "", "https://tdb.gov.in/", "o"], ["central", "Technology Development and Demonstration Programme", "DST", "", "https://nidhi.dst.gov.in/", "o"], ["central", "MAHIR", "Ministry of Power / MNRE", "", "https://powermin.gov.in/", "o"], ["central", "IN-SPACe Seed Fund", "IN-SPACe", "Seed support", "https://www.inspace.gov.in/", "o"], ["central", "Indian Railways Rail Tech Policy", "Ministry of Railways", "", "https://innovation.indianrailways.gov.in/", "o"], ["central", "National Biopharma Mission", "BIRAC", "", "https://birac.nic.in/", "o"], ["central", "National Quantum Mission Startup Support", "DST", "", "https://nidhi.dst.gov.in/", "o"], ["central", "National Mission on Interdisciplinary Cyber-Physical Systems", "DST", "", "https://nidhi.dst.gov.in/", "o"], ["central", "National Research Foundation Research Translation Support", "ANRF", "", "https://anrfonline.in/", "o"], ["state", "Maharashtra Startup Week", "Maharashtra", "", "https://msins.in/", "o"], ["state", "Maharashtra State Innovation Society (MSInS) Startup Support", "Maharashtra", "", "https://msins.in/", "o"], ["state", "Maharashtra Innovation and Technological Development Fund", "Maharashtra", "", "https://msins.in/", "o"], ["state", "Maharashtra IPR Support Scheme", "Maharashtra", "", "https://msins.in/", "o"], ["state", "Maharashtra Quality Testing and Certification Reimbursement", "Maharashtra", "Reimbursement", "https://msins.in/", "o"], ["state", "ELEVATE Grant", "Karnataka", "Grant", "https://www.missionstartupkarnataka.org/elevate-karnataka?en", "p"], ["state", "ELEVATE NxT", "Karnataka", "", "https://www.missionstartupkarnataka.org/elevate-karnataka?en", "p"], ["state", "ELEVATE Minorities", "Karnataka", "", "https://eitbt.karnataka.gov.in/en", "o"], ["state", "Karnataka R&D Project Grants", "Karnataka", "Grant", "https://eitbt.karnataka.gov.in/startup/public", "o"], ["state", "Karnataka Startup Policy Incentives", "Karnataka", "", "https://eitbt.karnataka.gov.in/startup/public", "o"], ["state", "KSUM Idea Grant", "Kerala", "Grant", "https://grants.startupmission.in/", "p"], ["state", "KSUM Productisation Grant", "Kerala", "Grant", "https://grants.startupmission.in/", "p"], ["state", "KSUM Market Acceleration Grant", "Kerala", "Grant", "https://grants.startupmission.in/", "p"], ["state", "KSUM Scale-up Grant", "Kerala", "Grant", "https://grants.startupmission.in/", "p"], ["state", "KSUM R&D Grant", "Kerala", "Grant", "https://grants.startupmission.in/", "p"], ["state", "KSUM Early Stage Funding", "Kerala", "", "https://startupmission.kerala.gov.in/", "o"], ["state", "KSUM Seed Support Scheme", "Kerala", "Seed support", "https://startupmission.kerala.gov.in/", "o"], ["state", "KSUM Young Innovators Programme", "Kerala", "", "https://startupmission.kerala.gov.in/", "o"], ["state", "Gujarat Startup Seed Support", "Gujarat", "Seed support", "https://startup.gujarat.gov.in/", "o"], ["state", "Gujarat Sustenance Allowance", "Gujarat", "Allowance", "https://startup.gujarat.gov.in/", "o"], ["state", "SSIP 2.0 Student Startup Grant", "Gujarat", "Grant", "https://ssipgujarat.in/", "p"], ["state", "Financial Assistance for Piloting Innovative Products", "Gujarat", "", "https://startup.gujarat.gov.in/", "o"], ["state", "Financial Assistance for Testing and Validation", "Gujarat", "", "https://startup.gujarat.gov.in/", "o"], ["state", "Gujarat IPR Assistance Scheme", "Gujarat", "", "https://startup.gujarat.gov.in/", "o"], ["state", "iCreate Pro-Fund Gateway", "Gujarat", "", "https://icreate.org.in/", "o"], ["state", "iStart Rajasthan Seed Funding", "Rajasthan", "Seed support", "https://istart.rajasthan.gov.in/", "o"], ["state", "Rajasthan Viability Grant", "Rajasthan", "Grant", "https://istart.rajasthan.gov.in/", "o"], ["state", "Rajasthan Startup Sustenance Allowance", "Rajasthan", "Allowance", "https://istart.rajasthan.gov.in/", "o"], ["state", "Rajasthan Dalit Adivasi Udyam Protsahan Yojana", "Rajasthan", "", "https://istart.rajasthan.gov.in/", "o"], ["state", "Rajasthan Atal Innovation Studio and Accelerator", "Rajasthan", "Incubation", "https://istart.rajasthan.gov.in/", "o"], ["state", "T-Fund", "Telangana", "", "", "s"], ["state", "Telangana Startup Innovation Support", "Telangana", "", "", "s"], ["state", "Telangana MSME Incentives", "Telangana", "", "", "s"], ["state", "Telangana SC/ST Entrepreneur Incentives", "Telangana", "", "", "s"], ["state", "Telangana Startup Policy Funding Support", "Telangana", "", "", "s"], ["state", "AP Startup Grant", "Andhra Pradesh", "Grant", "https://apis.ap.gov.in/", "o"], ["state", "AP Need-Based Seed Funding", "Andhra Pradesh", "Seed support", "https://apis.ap.gov.in/", "o"], ["state", "AP Seed Funding with Equity", "Andhra Pradesh", "Seed support", "https://apis.ap.gov.in/", "o"], ["state", "AP Go-to-Market Support", "Andhra Pradesh", "", "https://apis.ap.gov.in/", "o"], ["state", "AP Technology Upgradation Subsidy", "Andhra Pradesh", "Subsidy", "https://apis.ap.gov.in/", "o"], ["state", "Startup Odisha Seed Funding", "Odisha", "Seed support", "https://startupodisha.gov.in/", "o"], ["state", "Startup Odisha Monthly Allowance", "Odisha", "Allowance", "https://startupodisha.gov.in/", "o"], ["state", "Product Development and Marketing Assistance", "Odisha", "", "https://startupodisha.gov.in/", "o"], ["state", "Startup Odisha Incubator Support", "Odisha", "Incubation", "https://startupodisha.gov.in/", "o"], ["state", "Odisha MSME Capital Investment Subsidy", "Odisha", "Subsidy", "https://startupodisha.gov.in/", "o"], ["state", "Haryana Startup Seed Grant", "Haryana", "Seed support", "https://startupharyana.gov.in/", "o"], ["state", "Haryana Cloud Storage Reimbursement", "Haryana", "Reimbursement", "https://startupharyana.gov.in/", "o"], ["state", "Haryana Patent Cost Reimbursement", "Haryana", "Reimbursement", "https://startupharyana.gov.in/", "o"], ["state", "UP Startup Mission Seed Funding", "Uttar Pradesh", "Seed support", "https://startupmission.up.gov.in/pages/state-schemes", "o"], ["state", "UP Startup Mission Sustenance Allowance", "Uttar Pradesh", "Allowance", "https://startupmission.up.gov.in/pages/state-schemes", "o"], ["state", "UP Startup Policy Grant", "Uttar Pradesh", "Grant", "https://startupmission.up.gov.in/pages/state-schemes", "o"], ["state", "UP ODOP Financing Assistance", "Uttar Pradesh", "", "https://startupmission.up.gov.in/pages/state-schemes", "o"], ["state", "PRIME InnoVenture Grant", "Meghalaya", "Grant", "https://www.primemeghalaya.com/", "o"], ["state", "PRIME Kick Start Grant", "Meghalaya", "Grant", "https://www.primemeghalaya.com/", "o"], ["state", "PRIME Small Support Grant", "Meghalaya", "Grant", "https://www.primemeghalaya.com/", "o"], ["state", "PRIME Scale-up Innovation Loan", "Meghalaya", "Loan", "https://www.primemeghalaya.com/", "o"], ["state", "Mizoram Rahbi Seed Grant", "Mizoram", "Seed support", "", "s"], ["state", "MSUM Kailawn", "Mizoram", "", "", "s"], ["state", "R&D and Marketing Support Fund", "Mizoram", "", "", "s"], ["state", "Manipur Startup Scheme 2.0 Idea Stage", "Manipur", "", "https://startupmanipur.in/", "o"], ["state", "Manipur Startup Scheme 2.0 Revenue Stage", "Manipur", "", "https://startupmanipur.in/", "o"], ["state", "Goa Seed Capital Scheme", "Goa", "Seed support", "https://msme.goa.gov.in/home/Scheme-Details/Seed-Capital-Scheme", "p"], ["state", "Goa Women Entrepreneur Vitality Scheme", "Goa", "", "https://www.startup.goa.gov.in/StartupIncentives", "o"], ["state", "Goa R&D Reimbursement Scheme", "Goa", "Reimbursement", "https://www.startup.goa.gov.in/StartupIncentives", "o"], ["state", "Goa IPR Reimbursement Scheme", "Goa", "Reimbursement", "https://www.startup.goa.gov.in/StartupIncentives", "o"], ["state", "Goa Salary Reimbursement Scheme", "Goa", "Reimbursement", "https://www.startup.goa.gov.in/StartupIncentives", "o"], ["state", "Tri-Seed Funding", "Tripura", "Seed support", "https://startup.tripura.gov.in/", "o"], ["state", "Tripura Patent Filing Reimbursement", "Tripura", "Reimbursement", "https://startup.tripura.gov.in/", "o"], ["state", "Startup Tripura Support", "Tripura", "", "https://startup.tripura.gov.in/", "o"], ["state", "Arunachal Pradesh Idea Support Seed", "Arunachal Pradesh", "Seed support", "https://apstartup.in/", "o"], ["state", "Arunachal Pradesh Proof of Concept Support", "Arunachal Pradesh", "", "https://apstartup.in/", "o"], ["state", "Startup Bihar", "Bihar", "", "https://startup.bihar.gov.in/", "o"], ["state", "Startup Bihar Seed Grant", "Bihar", "Seed support", "https://startup.bihar.gov.in/", "o"], ["state", "HIMSUP Yojana", "Himachal Pradesh", "", "https://emerginghimachal.hp.gov.in/startup/", "o"], ["state", "Chief Minister's Startup/Innovation Projects Scheme", "Himachal Pradesh", "", "https://emerginghimachal.hp.gov.in/startup/", "o"], ["state", "Assam Prototype Development Grant", "Assam", "Grant", "https://startup.assam.gov.in/", "o"], ["state", "Assam Ideation Grant", "Assam", "Grant", "https://startup.assam.gov.in/", "o"], ["state", "Assam Patent and IPR Cost Reimbursement", "Assam", "Reimbursement", "https://startup.assam.gov.in/", "o"], ["state", "Chhattisgarh Seed Fund Assistance", "Chhattisgarh", "Seed support", "https://industries.cg.gov.in/startupcg/", "o"], ["state", "Chhattisgarh Successful Fundraising Incentive", "Chhattisgarh", "", "https://industries.cg.gov.in/startupcg/", "o"], ["state", "Karnataka Beyond Bengaluru Cluster Seed Fund", "Karnataka", "Seed support", "https://eitbt.karnataka.gov.in/startup/public", "o"], ["state", "Karnataka Foreign Patent Reimbursement", "Karnataka", "Reimbursement", "https://eitbt.karnataka.gov.in/startup/public", "o"], ["state", "Madhya Pradesh State Innovation Challenge", "Madhya Pradesh", "Challenge or prize", "https://startup.mp.gov.in/", "o"], ["state", "MP Startup Patent Assistance", "Madhya Pradesh", "", "https://startup.mp.gov.in/", "o"], ["state", "Punyashlok Ahilyadevi Holkar Women Startup Scheme", "Maharashtra", "", "https://msins.in/", "o"], ["state", "Nagaland Innovation Catalyst Grant", "Nagaland", "Grant", "https://industry.nagaland.gov.in/", "o"], ["state", "Nagaland Women-led Startup Seed Funding", "Nagaland", "Seed support", "https://industry.nagaland.gov.in/", "o"], ["state", "Nagaland Startup Seed Grant", "Nagaland", "Seed support", "https://industry.nagaland.gov.in/", "o"], ["state", "UP Startup Mission PoC Support", "Uttar Pradesh", "", "https://startupmission.up.gov.in/pages/state-schemes", "o"], ["state", "iStart Rajasthan Ideation Grant", "Rajasthan", "Grant", "https://istart.rajasthan.gov.in/", "o"], ["state", "i-Hub Startup Srujan Seed Support", "Gujarat", "Seed support", "https://startup.gujarat.gov.in/", "o"], ["state", "Manipur Idea Stage Grant", "Manipur", "Grant", "https://startupmanipur.in/", "o"], ["inst", "T-Hub Student Launchpad", "T-Hub", "", "https://t-hub.co/", "o"], ["inst", "C-CAMP Wadhwani Innovation Network CoE", "C-CAMP", "", "https://www.ccamp.res.in/", "o"], ["inst", "Bharat Inclusion Initiative", "IIMA Ventures", "", "https://www.iimaventures.com/", "o"], ["inst", "Akash Acceleration Programme", "AIC-IIITH", "Incubation", "", "s"], ["inst", "TATA Social Enterprise Challenge", "Tata / IIM Calcutta", "Challenge or prize", "https://www.tatasechallenge.org/", "p"], ["inst", "Pfizer INDovation Programme", "Pfizer / Social Alpha", "", "https://www.socialalpha.org/", "o"], ["inst", "Boeing University Innovation Leadership Development (BUILD)", "Boeing / IITM Incubation Cell", "", "", "s"], ["inst", "ACT Grants", "ACT", "Grant", "", "s"], ["inst", "Clean Energy International Incubation Centre", "Social Alpha", "Incubation", "https://www.socialalpha.org/", "o"], ["inst", "NSRCEL Women Startup Programme", "IIM Bangalore", "", "https://nsrcel.org/", "o"], ["inst", "India Health Fund", "Tata Trusts / Global Fund", "", "https://www.indiahealthfund.org/", "o"], ["inst", "Northeast Growth Labs", "SAP / IIMA Ventures", "", "https://www.iimaventures.com/", "o"], ["inst", "Villgro Incubation Programme", "Villgro", "Incubation", "https://villgro.org/", "o"], ["inst", "Zero Prize", "School of Policy and Governance", "Challenge or prize", "", "s"], ["inst", "Infosys Foundation Aarohan Social Innovation Awards", "Infosys Foundation", "Challenge or prize", "https://www.infosys.org/infosys-foundation/aarohan-social-innovation-awards.html", "p"], ["inst", "Qualcomm Design in India Challenge", "Qualcomm", "Challenge or prize", "", "s"], ["inst", "Climate Pitch", "Climate Collective", "Challenge or prize", "", "s"], ["inst", "Cummins Venture Center CSR Grant", "Cummins / Venture Center", "Grant", "https://www.venturecenter.co.in/", "o"], ["inst", "KonguTBI × KVB CSR Grant", "KonguTBI", "Grant", "", "s"], ["inst", "SPARKS 2.0", "PI-RAHI, IIT Ropar", "", "", "s"], ["inst", "Climate Tech Incubator", "Villgro", "Incubation", "https://villgro.org/", "o"], ["inst", "Grand Startup Challenge", "CARS24 / Startup India", "Challenge or prize", "", "s"], ["inst", "Techtonic Innovations in Clean Energy", "Social Alpha", "", "https://www.socialalpha.org/", "o"], ["inst", "The Liveability Challenge", "Temasek Foundation", "Challenge or prize", "", "s"], ["inst", "Fund for Innovation in Development", "AFD / FID", "", "https://fundinnovation.dev/", "p"], ["intl", "Restack", "NLnet Foundation", "", "https://nlnet.nl/", "o"], ["intl", "Cartier Women's Initiative", "Cartier", "", "https://www.cartierwomensinitiative.com/", "p"], ["intl", "Human-Scale AI Incubator", "Mozilla Foundation", "Incubation", "https://www.mozillafoundation.org/en/what-we-do/grantmaking/incubator/human-scale-ai/call-for-proposals/", "p"], ["intl", "Emergent Ventures", "Mercatus Center", "", "https://www.mercatus.org/emergent-ventures", "p"], ["intl", "SLINGSHOT", "Enterprise Singapore", "", "", "s"], ["intl", "The DIV Fund", "Development Innovation Ventures", "", "", "s"]];
+const INST = [["mdb", "World Bank Group", "Global", "Government programmes, project procurement and trust funds; private sector via IFC", "https://www.worldbank.org/", "o", ""], ["mdb", "International Finance Corporation (IFC)", "Global", "Equity, debt and fund investments in private companies, plus advisory", "https://www.ifc.org/", "o", ""], ["mdb", "Asian Development Bank (ADB)", "Asia-Pacific", "Private-sector finance, technical assistance and project opportunities", "https://www.adb.org/", "o", "climate"], ["mdb", "ADB Ventures", "Asia-Pacific", "Venture investment for climate-tech startups in ADB member countries", "https://ventures.adb.org/", "o", "climate"], ["mdb", "Asian Infrastructure Investment Bank (AIIB)", "Asia and beyond", "Infrastructure, climate and private-capital mobilisation", "https://www.aiib.org/", "o", "climate"], ["mdb", "New Development Bank (NDB)", "BRICS members", "Infrastructure and sustainable-development finance", "https://www.ndb.int/", "o", ""], ["mdb", "European Bank for Reconstruction and Development (EBRD)", "Europe, Central Asia and nearby", "Private-sector investment and advisory; country eligibility is restrictive", "https://www.ebrd.com/", "o", ""], ["mdb", "African Development Bank (AfDB)", "Africa", "Private-sector investment, innovation programmes and projects", "https://www.afdb.org/", "o", ""], ["mdb", "IDB Invest", "Latin America and Caribbean", "Private-sector financing arm of the Inter-American Development Bank", "https://www.idbinvest.org/", "o", ""], ["mdb", "Islamic Development Bank (IsDB)", "Member countries", "Development finance, entrepreneurship and innovation partnerships", "https://www.isdb.org/", "o", ""], ["mdb", "European Investment Bank (EIB)", "Europe and international", "Venture debt, intermediated finance and climate investment", "https://www.eib.org/", "o", "climate"], ["mdb", "Development Bank of Latin America and the Caribbean (CAF)", "Latin America and Caribbean", "Private-sector, infrastructure and development finance", "https://www.caf.com/", "o", ""], ["mdb", "Caribbean Development Bank (CDB)", "Caribbean", "Development projects and private-sector support", "https://www.caribank.org/", "o", ""], ["mdb", "Central American Bank for Economic Integration (CABEI)", "Central America", "Business, infrastructure and development finance", "https://www.bcie.org/", "o", ""], ["mdb", "OPEC Fund for International Development", "Developing countries", "Private-sector operations and development projects", "https://opecfund.org/", "o", ""], ["dfi", "British International Investment (BII)", "United Kingdom", "Invests in emerging-market businesses and funds, including in India", "https://www.bii.co.uk/", "o", ""], ["dfi", "U.S. International Development Finance Corporation (DFC)", "United States", "Loans, guarantees, political-risk insurance and equity", "https://www.dfc.gov/", "o", ""], ["dfi", "Proparco", "France", "Equity, loans and guarantees for private companies", "https://www.proparco.fr/", "o", ""], ["dfi", "FMO", "Netherlands", "Financial institutions, energy and agribusiness", "https://www.fmo.nl/", "o", "agri,climate"], ["dfi", "DEG", "Germany", "Financing and advisory for private companies in developing markets", "https://www.deginvest.de/", "o", ""], ["dfi", "KfW Development Bank", "Germany", "Project finance, usually through partner institutions", "https://www.kfw-entwicklungsbank.de/", "o", ""], ["dfi", "FinDev Canada", "Canada", "Private-sector development finance and impact investment", "https://www.findevcanada.ca/", "o", ""], ["dfi", "Norfund", "Norway", "Invests in businesses and funds in developing countries", "https://www.norfund.no/", "o", "climate"], ["dfi", "Swedfund", "Sweden", "Development-focused private-sector investments", "https://www.swedfund.se/", "o", ""], ["dfi", "Finnfund", "Finland", "Impact investments, including agribusiness and digital", "https://www.finnfund.fi/", "o", "agri"], ["dfi", "IFU (Investment Fund for Developing Countries)", "Denmark", "Private-sector project investment; also manages Impact Fund Denmark", "https://www.ifu.dk/", "o", ""], ["dfi", "OeEB", "Austria", "Development finance and private-sector investment", "https://www.oe-eb.at/", "o", ""], ["dfi", "SIFEM", "Switzerland", "Invests through private-equity and other funds", "https://www.sifem.ch/", "o", ""], ["dfi", "JICA", "Japan", "Development cooperation, private-sector partnerships and challenge programmes", "https://www.jica.go.jp/english/", "o", ""], ["dfi", "JBIC", "Japan", "International project and corporate finance", "https://www.jbic.go.jp/en/", "o", ""], ["dfi", "Agence Française de Développement (AFD)", "France", "Development projects, climate finance and private-sector channels", "https://www.afd.fr/en", "o", "climate"], ["dfi", "Development Bank of Southern Africa (DBSA)", "South Africa", "Infrastructure and development project finance", "https://www.dbsa.org/", "o", ""], ["dfi", "TDB Group", "Eastern and Southern Africa", "Trade and development finance", "https://www.tdbgroup.org/", "o", ""], ["swf", "Public Investment Fund (PIF)", "Saudi Arabia", "Technology, strategic sectors and venture-ecosystem investments", "https://www.pif.gov.sa/", "o", ""], ["swf", "Mubadala Investment Company", "Abu Dhabi, UAE", "Technology, life sciences and venture investments", "https://www.mubadala.com/", "o", ""], ["swf", "Abu Dhabi Investment Authority (ADIA)", "Abu Dhabi, UAE", "Global investments through external managers", "https://www.adia.ae/", "o", ""], ["swf", "Qatar Investment Authority (QIA)", "Qatar", "Strategic and private-market investments", "https://www.qia.qa/", "o", ""], ["swf", "Temasek", "Singapore", "Technology, healthcare and sustainability investments", "https://www.temasek.com.sg/", "o", ""], ["swf", "GIC", "Singapore", "Global institutional and private-market investing", "https://www.gic.com.sg/", "o", ""], ["swf", "China Investment Corporation (CIC)", "China", "Global portfolio and external managers", "", "s", ""], ["swf", "Kuwait Investment Authority (KIA)", "Kuwait", "Global sovereign portfolio", "https://www.kia.gov.kw/", "o", ""], ["swf", "Khazanah Nasional", "Malaysia", "Strategic national investments, technology and innovation", "https://www.khazanah.com.my/", "o", ""], ["swf", "Indonesia Investment Authority (INA)", "Indonesia", "Strategic co-investments and national projects", "https://www.ina.go.id/", "o", ""], ["swf", "Türkiye Wealth Fund", "Türkiye", "Strategic investments and national-sector development", "https://www.tvf.com.tr/", "o", ""], ["swf", "Ireland Strategic Investment Fund (ISIF)", "Ireland", "Investment with economic impact in Ireland", "https://isif.ie/", "o", ""], ["swf", "Future Fund", "Australia", "National portfolio; not a startup grant route", "https://www.futurefund.gov.au/", "o", ""], ["swf", "New Zealand Super Fund", "New Zealand", "Long-term institutional portfolio", "https://www.nzsuperfund.nz/", "o", ""], ["swf", "Norges Bank Investment Management", "Norway", "Global investment manager; not a direct startup route", "https://www.nbim.no/", "o", ""], ["swf", "Samruk-Kazyna", "Kazakhstan", "National investment and operating companies", "https://www.sk.kz/", "o", ""], ["swf", "Bahrain Mumtalakat", "Bahrain", "Strategic investment holding company", "https://www.mumtalakat.bh/", "o", ""], ["swf", "Oman Investment Authority", "Oman", "National portfolio and strategic sectors", "https://www.oia.gov.om/", "o", ""], ["swf", "Public Investment Corporation (PIC)", "South Africa", "Institutional and development portfolios", "https://www.pic.gov.za/", "o", ""], ["climate", "Green Climate Fund (GCF)", "Climate mitigation and adaptation", "Grants, loans, equity and guarantees through accredited entities", "https://www.greenclimate.fund/", "o", "climate"], ["climate", "Global Environment Facility (GEF)", "Biodiversity, climate, land, water", "Grants and project finance through agencies and partners", "https://www.thegef.org/", "o", "climate"], ["climate", "Climate Investment Funds (CIF)", "Clean energy and resilience", "Concessional finance through development banks", "https://www.cif.org/", "o", "climate"], ["climate", "Adaptation Fund", "Climate adaptation", "Grants through accredited implementing entities", "https://www.adaptation-fund.org/", "o", "climate"], ["climate", "IFAD", "Agriculture and rural development", "Country programmes, grants, loans and private-sector partnerships", "https://www.ifad.org/", "o", "agri"], ["climate", "CGIAR", "Agricultural research and food systems", "Research grants, innovation challenges and partnerships", "https://www.cgiar.org/", "o", "agri"], ["climate", "Global Agriculture and Food Security Program (GAFSP)", "Food security", "Project grants and private-sector windows", "https://www.gafspfund.org/", "o", "agri"], ["climate", "Global Energy Alliance for People and Planet (GEAPP)", "Energy access and transition", "Grants, blended finance and partnerships", "https://energyalliance.org/", "o", "climate"], ["climate", "The Pandemic Fund", "Pandemic preparedness", "Project grants through eligible applicants", "https://www.thepandemicfund.org/", "o", "bio"], ["climate", "The Global Fund", "HIV, TB and malaria", "Country grants and implementation partners", "https://www.theglobalfund.org/", "o", "bio"], ["climate", "Wellcome", "Health and science research", "Research grants; applicant rules vary", "https://wellcome.org/", "o", "bio"], ["bilateral", "USAID (now US State Department)", "United States", "USAID stopped implementing aid on 1 July 2025; remaining programmes moved to the State Department", "https://www.state.gov/", "o", ""], ["bilateral", "FCDO", "United Kingdom", "Development programmes, challenge funds and procurement", "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office", "o", ""], ["bilateral", "GIZ", "Germany", "Technical cooperation and implementation contracts", "https://www.giz.de/en/", "o", ""], ["bilateral", "KOICA", "South Korea", "Development innovation, startup challenges and partnerships", "https://www.koica.go.kr/", "o", ""], ["bilateral", "DFAT", "Australia", "Development partnerships, grants and regional programmes", "https://www.dfat.gov.au/", "o", ""], ["bilateral", "Global Affairs Canada", "Canada", "Development grants and partnerships", "https://www.international.gc.ca/", "o", ""], ["bilateral", "RVO", "Netherlands", "Enterprise support, innovation and subsidy programmes", "https://english.rvo.nl/", "o", ""], ["bilateral", "Sida", "Sweden", "Development grants, often through eligible partners", "https://www.sida.se/en", "o", ""], ["bilateral", "Norad", "Norway", "Development grants and climate programmes", "https://www.norad.no/en/", "o", "climate"], ["bilateral", "Swiss Agency for Development and Cooperation (SDC)", "Switzerland", "Development cooperation and innovation partnerships", "https://www.eda.admin.ch/sdc", "o", ""], ["bilateral", "Danida", "Denmark", "Development cooperation", "https://um.dk/en/danida", "o", ""], ["bilateral", "Finnpartnership", "Finland", "Business partnership support for developing-country ventures", "https://finnpartnership.fi/", "o", ""], ["bilateral", "MFAT", "New Zealand", "Development partnerships and regional programmes", "https://www.mfat.govt.nz/", "o", ""], ["bilateral", "AECID", "Spain", "Development grants and project calls", "https://www.aecid.es/", "o", ""], ["bilateral", "AICS", "Italy", "Development cooperation programmes and calls", "https://www.aics.gov.it/", "o", ""], ["bilateral", "Enabel", "Belgium", "Development programmes, tenders and partnerships", "https://www.enabel.be/", "o", ""], ["bilateral", "LuxDev", "Luxembourg", "Development cooperation and implementation contracts", "https://luxdev.lu/", "o", ""], ["bilateral", "Saudi Fund for Development", "Saudi Arabia", "Project finance through partner countries", "https://www.sfd.gov.sa/", "o", ""], ["bilateral", "CIDCA", "China", "Government-to-government development cooperation", "", "s", ""], ["un", "UNDP", "UN system", "Innovation challenges, programmes, procurement and country-office partnerships", "https://www.undp.org/", "o", "social"], ["un", "UNIDO", "UN system", "Industrial development, clean tech and SME programmes", "https://www.unido.org/", "o", "mfg,climate"], ["un", "FAO", "UN system", "Agriculture, food systems and agritech partnerships", "https://www.fao.org/", "o", "agri"], ["un", "UN Women", "UN system", "Women's economic empowerment programmes", "https://www.unwomen.org/", "o", "social"], ["un", "UNEP", "UN system", "Environment and sustainable-production programmes", "https://www.unep.org/", "o", "climate"], ["un", "UNOPS", "UN system", "Procurement and infrastructure implementation", "https://www.unops.org/", "o", ""], ["un", "UNFPA", "UN system", "Health and social-impact programmes", "https://www.unfpa.org/", "o", "bio"], ["foundation", "Gates Foundation", "Global", "Global health, agriculture, nutrition and sanitation", "https://www.gatesfoundation.org/", "o", "bio,agri"], ["foundation", "Rockefeller Foundation", "Global", "Climate, food systems, health and resilience", "https://www.rockefellerfoundation.org/", "o", "climate,agri"], ["foundation", "Ford Foundation", "Global", "Equity, livelihoods and social impact; mostly partner-led", "https://www.fordfoundation.org/", "o", "social"], ["foundation", "MacArthur Foundation", "Global", "Climate, conservation, justice and selected innovation", "https://www.macfound.org/", "o", "climate,social"], ["foundation", "Mastercard Foundation", "Global, mainly Africa", "Youth employment, education and entrepreneurship", "https://mastercardfdn.org/", "o", "edu,social"], ["foundation", "IKEA Foundation", "Global", "Climate, livelihoods and refugee support", "https://ikeafoundation.org/", "o", "climate"], ["foundation", "Laudes Foundation", "Global", "Climate and social change in industries and supply chains", "https://www.laudesfoundation.org/", "o", "climate"], ["foundation", "Lemelson Foundation", "Global", "Invention and inclusive innovation", "https://www.lemelson.org/", "o", "robotics"], ["foundation", "Omidyar Network", "Global", "Technology, governance and inclusion", "https://omidyar.com/", "o", "ai"], ["foundation", "Patrick J. McGovern Foundation", "Global", "AI and data science for social impact", "https://www.mcgovern.org/", "o", "ai"], ["foundation", "Mozilla Foundation", "Global", "Open internet, trustworthy AI and digital rights", "https://www.mozillafoundation.org/", "o", "ai"], ["foundation", "Internet Society Foundation", "Global", "Internet access and digital inclusion", "https://www.isocfoundation.org/", "o", "ai"], ["foundation", "National Geographic Society", "Global", "Exploration, conservation and science grants", "https://www.nationalgeographic.org/", "o", "climate"], ["foundation", "Roddenberry Foundation", "Global", "Social innovation and systems change", "https://roddenberryfoundation.org/", "o", "social"], ["impact", "Grand Challenges Canada", "Global", "Global health and development innovation funding", "https://www.grandchallenges.ca/", "o", "bio"], ["impact", "Grand Challenges Africa", "Africa", "African-led innovation grants; Africa only", "https://scienceforafrica.foundation/grand-challenges-africa", "o", "bio"], ["impact", "D-Prize", "Global", "Distribution-focused social-venture competition", "https://www.d-prize.org/", "o", "social"], ["impact", "Seeding The Future Foundation", "Global", "Food-system innovation prizes", "", "s", ""], ["impact", "Acumen", "Global", "Patient capital, fellowships and impact investing", "https://acumen.org/", "o", "social"], ["impact", "Draper Richards Kaplan Foundation", "Global", "Venture philanthropy for scalable social organisations", "https://www.drkfoundation.org/", "o", "social"], ["impact", "Mulago Foundation", "Global", "Funding for organisations tackling poverty", "https://www.mulagofoundation.org/", "o", "social"], ["impact", "Skoll Foundation", "Global", "Social entrepreneurship awards", "https://skoll.org/", "o", "social"], ["impact", "Halcyon", "Global", "Fellowships and accelerators for impact ventures", "https://halcyonhouse.org/", "o", "social"]];
+
+const SECTORS = ['Agriculture','Energy & climate','Biotech & health','Deep tech & hardware','Small business','Education & research','Social impact','Any sector'];
+const AUD_BLURB = { startup:'Seed grants, prototype money, R&D funding and credits.', farmer:'Subsidies, income support and cheaper loans for farms and small units.', student:'Scholarships and fellowships for degrees and PhDs.', ngo:'Grants and fellowships for nonprofits and social founders.' };
+const daysLeft = g => g.deadline ? Math.ceil((new Date(g.deadline+'T00:00:00') - TODAY)/86400000) : null;
+const DL = [
+  ['soon','Closing within 30 days','Apply before these close.', g => g.status==='open' && daysLeft(g)!==null && daysLeft(g)<=30],
+  ['open','Open now','Open, with a fixed end date or a live round.', g => g.status==='open'],
+  ['rolling','Apply any time','No deadline. Apply when you are ready.', g => g.status==='rolling'],
+  ['upcoming','Opens later','Closed for now. Save them to plan ahead.', g => g.status==='upcoming'],
+];
+const INST_CATS = { mdb:'Multilateral development banks', dfi:'Development finance institutions', swf:'Sovereign wealth funds', climate:'Climate, agriculture and health funds', bilateral:'Bilateral government agencies', un:'UN agencies', foundation:'Foundations', impact:'Challenges and impact investors' };
+const INST_NOTE = { mdb:'Usually lend to governments or invest through private-sector arms, funds and banks.', dfi:'Mostly invest through funds, banks and larger deals rather than small grants.', swf:'Invest through fund managers and large deals; not grant providers.', climate:'Often fund through accredited agencies; check if companies can apply or partner.', bilateral:'Calls may target NGOs, universities, consortia or companies; look for India calls and tenders.', un:'Challenges, procurement and country-office partnerships.', foundation:'Many fund by invitation or through partners; watch for open calls.', impact:'Prizes, fellowships and patient capital for impact ventures.' };
+
+/* ---------- founder domains + matching ---------- */
+const DOMAINS = { agri:'Agritech & food', robotics:'Robotics & hardware', bio:'Biotech & health', ai:'AI & software', climate:'Climate & energy', fin:'Fintech', edu:'Edtech', social:'Social impact', mfg:'Manufacturing', space:'Space & defence' };
+const STAGES = { idea:'Idea', proto:'Prototype', revenue:'Early revenue', scale:'Scaling' };
+const FLAGS = { women:'Women-led', dpiit:'DPIIT recognised', student:'Founders are students', young:'A founder is 22 or under' };
+const GD = { sisfs:['*'], big:['bio','agri'], prayas:['robotics','mfg','agri','bio'], pmegp:['mfg'], pmkisan:['agri'], smam:['agri','robotics'], kusum:['climate','agri'], aif:['agri'],
+  'apf-ss':['social'], 'apf-grants':['social'], 'eic-acc':['robotics','ai','bio','climate','space'], 'eic-tr':['robotics','ai','bio','climate'], sbir:['robotics','ai','bio','climate','space'],
+  solve:['social','climate','edu','bio'], echoing:['social'], thiel:['*'], hult:['social'], unicef:['ai','climate','bio','edu','social'], earthshot:['climate'],
+  gif:['social','agri','bio','climate','edu','fin'], 'gates-gc':['bio','agri'], xprize:['robotics','ai','bio','climate','space'], aws:['ai','fin','edu','*'], gcloud:['ai','fin','edu','*'] };
+const AGENCY_D = { 'BIRAC':['bio'], 'BIRAC / DBT':['bio'], 'MeitY':['ai'], 'IndiaAI':['ai'], 'Defence Innovation Organisation':['space','robotics'], 'iDEX':['space','robotics'], 'Ministry of Defence':['space','robotics'], 'Indian Air Force':['space','robotics'],
+  'IN-SPACe':['space'], 'Atal Innovation Mission':['*'], 'NITI Aayog':['*'], 'DPIIT':['*'], 'DST':['*'], 'RKVY':['agri'], 'Ministry of Agriculture':['agri'], 'MoFPI':['agri'], 'DAHD':['agri'],
+  'Ministry of MSME':['mfg'], 'DSIR':['robotics','ai','bio'], 'DST / TDB':['robotics','ai','bio','climate'], 'ANRF':['robotics','ai','bio'], 'Ministry of Power / MNRE':['climate'], 'Ministry of Railways':['robotics','mfg'],
+  'T-Hub':['*'], 'C-CAMP':['bio'], 'IIMA Ventures':['social','fin'], 'AIC-IIITH':['ai'], 'Tata / IIM Calcutta':['social'], 'Pfizer / Social Alpha':['bio'], 'Boeing / IITM Incubation Cell':['space','robotics'], 'ACT':['social','edu','climate','bio'],
+  'Social Alpha':['climate'], 'IIM Bangalore':['*'], 'Tata Trusts / Global Fund':['bio'], 'SAP / IIMA Ventures':['*'], 'Villgro':['social','bio','agri','climate'], 'School of Policy and Governance':['social'], 'Infosys Foundation':['social'],
+  'Qualcomm':['robotics','ai'], 'Climate Collective':['climate'], 'Cummins / Venture Center':['climate','mfg'], 'KonguTBI':['*'], 'PI-RAHI, IIT Ropar':['ai','robotics'], 'CARS24 / Startup India':['*'], 'Temasek Foundation':['climate'], 'AFD / FID':['social'],
+  'NLnet Foundation':['ai'], 'Cartier':['*'], 'Mozilla Foundation':['ai'], 'Mercatus Center':['*'], 'Enterprise Singapore':['*'], 'Development Innovation Ventures':['social'] };
+const leadDomains = r => { if (r[0]==='state') return ['*']; if (/Quantum|Cyber-Physical/.test(r[1])) return ['ai','robotics']; if (/Biopharma/.test(r[1])) return ['bio']; return AGENCY_D[r[2]] || ['*']; };
+const womenOnly = name => /Women|Cartier/i.test(name);
+
+let PROFILE = null, STORE = 'none';
+function scoreItem(o){
+  const p = PROFILE; if (!p) return null;
+  let s = 0; const why = [];
+  const doms = o.domains; const hit = doms.filter(d => p.domains.includes(d));
+  if (hit.length){ s += 5 + hit.length; why.push(...hit.map(d=>DOMAINS[d])); }
+  else if (doms.includes('*')){ s += 2; why.push('Any sector'); }
+  else return null;
+  if (o.kind==='grant'){
+    const g = o.g;
+    if (!g.aud.includes('startup') && !g.aud.includes('ngo')){
+      if (g.aud.includes('farmer') && p.domains.includes('agri') && hit.length){ s -= 1; why.push('Helps your farmer customers'); } else return null;
+    }
+    if (g.aud.includes('ngo') && !g.aud.includes('startup') && !p.domains.includes('social')) return null;
+    if (g.type==='Income support') return null;
+    if (g.region==='Global'){ if (!p.abroad) return null; if (/EU & associated|United States/.test(g.where) && p.state!=='Outside India') return null; s -= 1; } else s += 2;
+    if (g.id==='thiel' && !p.flags.includes('young')) return null;
+    if (g.id==='hult' && !p.flags.includes('student')) return null;
+    if (g.id==='sisfs' && p.flags.includes('dpiit')) { s += 2; why.push('DPIIT recognised'); }
+    if (g.status==='open'){ s += 2; if (daysLeft(g)!==null && daysLeft(g)<=30) why.push('Closing soon'); } else if (g.status==='rolling'){ s += 1; }
+    if (['idea','proto'].includes(p.stage) && /prototype|proof|seed|idea/i.test(g.summary+g.amountNote+g.name)) { s += 1; why.push('Fits your stage'); }
+    if (['revenue','scale'].includes(p.stage) && /scale|equity|growth|revenue/i.test(g.summary+g.amountNote)) { s += 1; why.push('Fits your stage'); }
+  } else if (o.kind==='lead'){
+    const r = o.r;
+    if (r[0]==='state'){ if (r[2]!==p.state) return null; s += 4; why.push('Your state'); }
+    if (r[0]==='intl' && !p.abroad) return null;
+    if (womenOnly(r[1])){ if (!p.flags.includes('women')) return null; s += 3; why.push('Women-led'); }
+    if (/Student|SSIP|Young Innovators|E-YUVA|SITARE/i.test(r[1]) && !p.flags.includes('student')) return null;
+    if (/Seed|Idea|Prototype|PoC|Proof of Concept|Ignition|Sustenance|Allowance/i.test(r[1]) && ['idea','proto'].includes(p.stage)) { s += 1; why.push('Fits your stage'); }
+    if (/Scale|Market|Go-to-Market|Revenue|Fundraising|Acceleration/i.test(r[1]) && ['revenue','scale'].includes(p.stage)) { s += 1; why.push('Fits your stage'); }
+  } else {
+    if (!p.abroad) return null;
+    s -= 2;
+  }
+  return { s, why:[...new Set(why)].slice(0,4) };
+}
+
+/* ---------- state ---------- */
+const S = { region:'India', q:'', aud:new Set(), type:new Set(), status:new Set(), sort:'deadline', group:'audience', tab:'grants' };
+const L = { level:'central', state:'' };
+let saved = new Set();
+try { saved = new Set(JSON.parse(localStorage.getItem('hog-saved')||'[]')); } catch(e) {}
+try { const v=localStorage.getItem('hog-group'); if (v) S.group=v; } catch(e) {}
+const persist = () => { try { localStorage.setItem('hog-saved', JSON.stringify([...saved])); } catch(e) {} };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words = () => S.q.toLowerCase().split(/\s+/).filter(Boolean);
+const statusOf = g => { const d=daysLeft(g);
+  if (g.status==='open' && d!==null && d<=30) return {cls:'s-soon', label:`Closes in ${d} day${d===1?'':'s'}`};
+  if (g.status==='open') return {cls:'s-open', label:'Open now'};
+  if (g.status==='rolling') return {cls:'s-rolling', label:'Apply any time'};
+  return {cls:'s-upcoming', label:'Opens later'}; };
+const inRegion = g => S.region==='All' || g.region===S.region;
+const textHit = hay => { const w=words(); if (!w.length) return true; hay=hay.toLowerCase(); return w.every(x=>hay.includes(x)); };
+const grantHay = g => [g.name,g.provider,g.summary,g.where,g.type,g.amount,g.sector,...g.tags,...g.aud.map(a=>AUD[a])].join(' ');
+function matches(g, skip){
+  if (!inRegion(g)) return false;
+  if (skip!=='aud' && S.aud.size && !g.aud.some(a=>S.aud.has(a))) return false;
+  if (skip!=='type' && S.type.size && !S.type.has(g.type)) return false;
+  if (skip!=='status' && S.status.size && !S.status.has(g.status)) return false;
+  return textHit(grantHay(g));
+}
+const leadVisible = r => S.region!=='Global' || r[0]==='intl';
+
+const bm = `<svg width="15" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 2h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg>`;
+const ext = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>`;
+const saveBtn = g => { const on=saved.has(g.id); return `<button class="save" data-save="${g.id}" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save'} ${esc(g.name)}">${bm}</button>`; };
+
+function grantRow(g, why){
+  const st = statusOf(g);
+  return `<div class="row" data-open="${g.id}">
+    <div class="c1"><button class="nm text-left" data-open="${g.id}">${esc(g.name)}</button><div class="pv">${esc(g.provider)}</div>${why?`<div class="why">${why.slice(0,3).map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}</div>
+    <div class="c2"><div class="amt">${esc(g.amount)}</div><div class="tags">${esc(g.type)}</div></div>
+    <div class="c3"><span class="st ${st.cls}">${st.label}</span><div class="when muted">${esc(g.short)}</div></div>
+    <div class="c4">${saveBtn(g)}</div>
+  </div>`;
+}
+const linkFor = (url, t, name, agency) => t==='p' ? `<a class="go go-p" href="${esc(url)}" target="_blank" rel="noopener">Programme page ${ext}<span class="sr"> for ${esc(name)}</span></a>`
+  : t==='o' ? `<a class="go go-o" href="${esc(url)}" target="_blank" rel="noopener">Official site ${ext}<span class="sr"> for ${esc(name)}</span></a>`
+  : `<a class="go go-s" href="https://www.google.com/search?q=${encodeURIComponent(name+' '+(agency||''))}" target="_blank" rel="noopener">Search<span class="sr"> for ${esc(name)}</span></a>`;
+const leadRow = (r, showAgency, why) => `<div class="lrow"><div><p class="font-semibold leading-snug">${esc(r[1])}</p>${why?`<div class="why">${why.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}</div><p class="text-sm muted">${esc([showAgency?r[2]:'', r[3]].filter(Boolean).join(', '))}</p>${linkFor(r[4],r[5],r[1],r[2])}</div>`;
+const instRow = (x, why) => `<div class="lrow"><div><p class="font-semibold leading-snug">${esc(x[1])}</p><p class="text-sm muted">${esc(x[2])}</p>${why?`<div class="why">${why.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}</div><p class="text-sm muted">${esc(x[3])}</p>${linkFor(x[4],x[5],x[1],'')}</div>`;
+
+function sortList(list){
+  const key = g => { const d=daysLeft(g); return g.status==='open'&&d!==null ? d : g.status==='open' ? 9000 : g.status==='rolling' ? 10000 : 20000; };
+  if (S.sort==='amount') return list.sort((a,b)=>b.inr-a.inr);
+  if (S.sort==='name') return list.sort((a,b)=>a.name.localeCompare(b.name));
+  return list.sort((a,b)=>key(a)-key(b) || b.inr-a.inr);
+}
+function groups(list){
+  if (S.group==='audience') return Object.keys(AUD).map(k => [k, AUD[k], AUD_BLURB[k], list.filter(g=>g.aud.find(x=>!S.aud.size||S.aud.has(x))===k)]);
+  if (S.group==='sector') return SECTORS.map(k => [k.replace(/\W+/g,'-').toLowerCase(), k, '', list.filter(g=>g.sector===k)]);
+  const used = new Set();
+  return DL.map(([k,l,b,test]) => [k,l,b, list.filter(g => !used.has(g.id) && test(g) && used.add(g.id))]);
+}
+const chev = `<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>`;
+const openMenus = new Set();
+function menu(id, label, items, isOn, summaryVal, onPick, right){
+  const el = document.getElementById(id);
+  el.innerHTML = `<summary class="${summaryVal.on?'on':''}">${esc(label)}: <b>${esc(summaryVal.text)}</b>${chev}</summary><div class="pop ${right?'right':''}" role="group" aria-label="${esc(label)}">${items.map(([v,t,k]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${isOn(v)}"><span>${esc(t)}</span>${k!==undefined?`<span class="k">${esc(k)}</span>`:''}</button>`).join('')}</div>`;
+  el.open = openMenus.has(id);
+  el.ontoggle = () => { if (el.open){ document.querySelectorAll('details.menu').forEach(d=>{ if (d!==el){ d.open=false; openMenus.delete(d.id);} }); openMenus.add(id); } else openMenus.delete(id); };
+  el.querySelectorAll('.pop button').forEach(b => b.onclick = () => onPick(b.dataset.v));
+}
+function filterMenu(id, label, entries, set, key){
+  const items = entries.map(([val,lab]) => [val, lab, GRANTS.filter(g => matches(g,key) && (key==='aud'? g.aud.includes(val) : key==='type'? g.type===val : g.status===val)).length]).filter(x => x[2] || set.has(x[0]));
+  const sv = !set.size ? {text:'All', on:false} : set.size===1 ? {text:entries.find(e=>e[0]===[...set][0])[1], on:true} : {text:`${set.size} picked`, on:true};
+  menu(id, label, items, v=>set.has(v), sv, v => { set.has(v)?set.delete(v):set.add(v); render(); });
+}
+const expanded = new Set();
+function preview(key, items, n, rowFn){
+  const open = expanded.has(key) || items.length <= n + 1;
+  const shown = open ? items : items.slice(0, n);
+  return `${shown.map(rowFn).join('')}</div>${items.length > n + 1 ? `<button class="more" data-more="${esc(key)}">${open ? 'Show fewer' : `Show all ${items.length}`}</button>` : ''}`;
+}
+function renderChips(el, entries, set, key){
+  el.innerHTML = entries.map(([val,label]) => {
+    const n = GRANTS.filter(g => matches(g,key) && (key==='aud'? g.aud.includes(val) : key==='type'? g.type===val : g.status===val)).length;
+    if (!n && !set.has(val)) return '';
+    return `<button class="chip" data-val="${esc(val)}" aria-pressed="${set.has(val)}">${esc(label)} <span class="n">${n}</span></button>`;
+  }).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { const v=b.dataset.val; set.has(v)?set.delete(v):set.add(v); render(); });
+}
+
+/* ---------- render ---------- */
+function render(){
+  filterMenu('m-aud', 'Who', Object.entries(AUD), S.aud, 'aud');
+  filterMenu('m-type', 'Kind', TYPES.map(t=>[t,t]), S.type, 'type');
+  filterMenu('m-status', 'Status', Object.entries(STATUS), S.status, 'status');
+  const GL = {audience:'Who it’s for', sector:'Sector', deadline:'Deadline'}, SL = {deadline:'Closing soonest', amount:'Largest amount', name:'Name A–Z'};
+  menu('m-group', 'Group', Object.entries(GL), v=>S.group===v, {text:GL[S.group], on:false}, v => { S.group=v; try{localStorage.setItem('hog-group',v)}catch(e){} openMenus.clear(); render(); }, true);
+  menu('m-sort', 'Sort', Object.entries(SL), v=>S.sort===v, {text:SL[S.sort], on:false}, v => { S.sort=v; openMenus.clear(); render(); }, true);
+  $('#clearAll').classList.toggle('hidden', !(S.aud.size||S.type.size||S.status.size));
+  document.querySelectorAll('.region button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.region===S.region));
+
+  const list = sortList(GRANTS.filter(g=>matches(g)));
+  const gs = groups(list).filter(x => x[3].length);
+  $('#grid').innerHTML = gs.map(([k,label,blurb,items]) => `<section class="group" id="g-${k}">
+      <div class="gh"><h3>${esc(label)}</h3><span class="c">${items.length}</span>${blurb?`<p>${esc(blurb)}</p>`:''}</div>
+      <div class="rows">${preview('g-'+k, items, 3, g=>grantRow(g))}</section>`).join('');
+  $('#jump').innerHTML = gs.length>1 ? gs.map(([k,label,,items]) => `<button data-jump="g-${k}">${esc(label)}<b>${items.length}</b></button>`).join('') : '';
+  $('#jump').classList.toggle('hidden', gs.length<2);
+  $('#empty').classList.toggle('hidden', list.length>0);
+  $('#investorNote').classList.toggle('hidden', S.region==='India');
+  $('#resultsTitle').textContent = `Grants ${({India:'in India',Global:'around the world',All:'everywhere'})[S.region]}`;
+  $('#resultsMeta').textContent = `${list.length} checked, ${list.filter(g=>g.status!=='upcoming').length} you can apply to now`;
+
+  const dirCount = LEADS.filter(r=>leadVisible(r)&&textHit(r[1]+' '+r[2]+' '+r[3])).length + (S.region==='India'?0:INST.filter(x=>textHit(x.join(' '))).length);
+  $('#nGrants').textContent = list.length; $('#nDir').textContent = dirCount; $('#nSaved').textContent = saved.size || '';
+  $('#savedGrid').innerHTML = saved.size ? `<div class="rows">${GRANTS.filter(g=>saved.has(g.id)).map(g=>grantRow(g)).join('')}</div>`
+    : `<div class="empty"><p class="d font-bold text-2xl m-0">Nothing saved yet</p><p class="muted mt-2">Tap the bookmark on a grant to keep it here.</p><button class="btn btn-ghost mt-3" data-gotab="grants">Browse checked grants</button></div>`;
+  renderWho(); renderNext(); renderLeads(); renderYou(); renderAcct(); wire();
+}
+function renderWho(){
+  $('#who').innerHTML = Object.keys(AUD).map(k => { const n = GRANTS.filter(g=>inRegion(g)&&g.aud.includes(k)).length;
+    return `<button data-who="${k}"><span>${esc(AUD_SHORT[k])}</span><b>${n}</b></button>`; }).join('');
+}
+function renderNext(){
+  const pool = GRANTS.filter(inRegion);
+  const dated = pool.filter(g=>g.status==='open' && daysLeft(g)!==null && daysLeft(g)>=0).sort((a,b)=>daysLeft(a)-daysLeft(b));
+  const rolling = pool.filter(g=>g.status==='rolling').sort((a,b)=>b.inr-a.inr);
+  const rows = [...dated, ...rolling].slice(0,3);
+  $('#next').innerHTML = rows.map(g => { const d=daysLeft(g);
+    return `<li><span class="n ${d!==null&&d<=30?'urgent':''}">${d!==null?d:'Any'}<small>${d!==null?(d===1?'day left':'days left'):'time'}</small></span><button data-open="${g.id}"><span class="t block font-semibold leading-snug">${esc(g.name)}</span><span class="block text-sm muted">${esc(g.amount)}</span></button></li>`; }).join('');
+}
+function renderLeads(){
+  const LV = [['central','Central government',LEADS.filter(r=>r[0]==='central')],['state','State governments',LEADS.filter(r=>r[0]==='state')],['inst','Incubators & companies',LEADS.filter(r=>r[0]==='inst')],['intl','International programmes',LEADS.filter(r=>r[0]==='intl')],['institutions','Global institutions',INST]];
+  const levels = S.region==='Global' ? LV.filter(l=>['intl','institutions'].includes(l[0])) : S.region==='India' ? LV.filter(l=>l[0]!=='institutions') : LV;
+  if (!levels.some(l=>l[0]===L.level)) L.level = levels[0][0];
+  const hitR = r => textHit(r.join(' '));
+  $('#lvl').innerHTML = levels.map(([k,label,arr]) => `<button data-level="${k}" aria-pressed="${L.level===k}">${label}<b>${arr.filter(hitR).length}</b></button>`).join('');
+  const isState = L.level==='state';
+  $('#stateWrap').style.display = isState ? 'flex' : 'none';
+  let html = '', shown = 0, linked = 0;
+  const acc = (key, title, count, desc, inner) => `<details class="acc" data-acc="${esc(key)}" ${openAcc.has(key)?'open':''}><summary><span class="an">${esc(title)}</span><span class="ac">${count}</span>${desc?`<span class="ad">${esc(desc)}</span>`:''}${chev}</summary><div class="body">${inner}</div></details>`;
+  if (L.level==='institutions'){
+    const rows = INST.filter(hitR); shown = rows.length; linked = rows.filter(x=>x[5]!=='s').length;
+    html = `<div class="accs">${Object.keys(INST_CATS).map(c => { const it = rows.filter(x=>x[0]===c); if (!it.length) return '';
+      return acc('i-'+c, INST_CATS[c], it.length, INST_NOTE[c], it.map(x=>instRow(x)).join('')); }).join('')}</div>`;
+  } else {
+    let rows = LEADS.filter(r=>r[0]===L.level && hitR(r));
+    if (isState){
+      const states = [...new Set(LEADS.filter(r=>r[0]==='state').map(r=>r[2]))].sort();
+      $('#stateSel').innerHTML = `<option value="">All states</option>` + states.map(x=>`<option ${x===L.state?'selected':''}>${esc(x)}</option>`).join('');
+      if (L.state) rows = rows.filter(r=>r[2]===L.state);
+    }
+    shown = rows.length; linked = rows.filter(r=>r[5]!=='s').length;
+    const flat = L.level==='inst' || L.level==='intl';
+    if (flat) html = `<div class="rows">${preview('d-'+L.level, rows, 8, r=>leadRow(r,true))}`;
+    else { const by={}; rows.forEach(r => (by[r[2]]=by[r[2]]||[]).push(r));
+      const keys = Object.keys(by).sort((a,b)=>by[b].length-by[a].length||a.localeCompare(b));
+      const auto = keys.length===1 || S.q;
+      html = `<div class="accs">${keys.map(k => { const key='a-'+L.level+'-'+k; if (auto) openAcc.add(key); const kinds=[...new Set(by[k].map(r=>r[3]).filter(Boolean))].slice(0,3).join(', ');
+        return acc(key, k, by[k].length, kinds, by[k].map(r=>leadRow(r,false)).join('')); }).join('')}</div>`; }
+  }
+  $('#dirMeta').textContent = `${shown} shown, ${linked} with an official link`;
+  $('#leads').innerHTML = shown ? html : `<div class="empty"><p class="muted m-0">Nothing here matches your search. Try another word or tab.</p></div>`;
+}
+
+/* ---------- for you ---------- */
+function renderYou(){
+  const el = $('#youBody');
+  if (!PROFILE){
+    $('#nYou').textContent = '';
+    el.innerHTML = `<div class="max-w-2xl"><h2 class="d font-bold text-4xl md:text-5xl m-0">Your startup, matched.</h2>
+      <p class="muted mt-4 text-lg">Tell us your domain, stage and state once. We rank all ${GRANTS.length} checked grants, ${LEADS.length} Indian programmes and ${INST.length} global institutions for you, and say why each one fits.</p>
+      <button class="btn btn-primary mt-4" data-signin>${STORE==='account'?'Set up my profile':'Sign in and set up'}</button>
+      <p class="text-sm muted mt-4">${STORE==='account'?'Your profile is saved to your account and stays private to you.':'Your profile is saved in this browser only.'}</p></div>`;
+    return;
+  }
+  const p = PROFILE;
+  const g = GRANTS.filter(x=>textHit(grantHay(x))).map(x=>({kind:'grant', g:x, domains:GD[x.id]||[]})).map(o=>({o, m:scoreItem(o)})).filter(x=>x.m).sort((a,b)=>b.m.s-a.m.s);
+  const l = LEADS.filter(r=>textHit(r.join(' '))).map(r=>({kind:'lead', r, domains:leadDomains(r)})).map(o=>({o, m:scoreItem(o)})).filter(x=>x.m).sort((a,b)=>b.m.s-a.m.s);
+  const inst = INST.filter(x=>x[6] && textHit(x.join(' '))).map(x=>({kind:'inst', x, domains:x[6].split(',')})).map(o=>({o, m:scoreItem(o)})).filter(x=>x.m).sort((a,b)=>b.m.s-a.m.s);
+  $('#nYou').textContent = g.length + l.length + inst.length;
+  const dom = p.domains.map(d=>DOMAINS[d]).join(', ');
+  el.innerHTML = `
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+      <div><p class="lbl m-0">Matched for</p><h2 class="d font-bold text-4xl md:text-5xl m-0 mt-1">${esc(p.name||'Your startup')}</h2>
+      <p class="muted mt-2 mb-0">${esc(dom)}, ${esc(STAGES[p.stage])}, ${esc(p.state)}${p.abroad?', open to programmes abroad':''}</p></div>
+      <button class="btn btn-ghost" data-signin>Edit profile</button>
+    </div>
+    <nav class="jump mb-8" aria-label="Jump to a section"><button data-jump="y-g">Checked grants<b>${g.length}</b></button><button data-jump="y-l">Indian programmes<b>${l.length}</b></button>${inst.length?`<button data-jump="y-i">Global institutions<b>${inst.length}</b></button>`:''}</nav>
+    <section class="group" id="y-g"><div class="gh"><h3>Best matches from checked grants</h3><span class="c">${g.length}</span><p>Verified, ranked by fit.</p></div>
+      ${g.length?`<div class="rows">${preview('y-g', g, 5, x=>grantRow(x.o.g, x.m.why))}`:`<div class="empty"><p class="muted m-0">No checked grants fit yet. Try adding a domain or allowing programmes abroad.</p></div>`}</section>
+    <section class="group" id="y-l"><div class="gh"><h3>Indian programmes to check</h3><span class="c">${l.length}</span><p>Your state’s schemes and central schemes in your domain.</p></div>
+      ${l.length?`<div class="rows">${preview('y-l', l, 5, x=>leadRow(x.o.r,true,x.m.why))}`:`<div class="empty"><p class="muted m-0">Nothing matched.</p></div>`}</section>
+    ${inst.length?`<section class="group" id="y-i"><div class="gh"><h3>Global institutions worth mapping</h3><span class="c">${inst.length}</span><p>Funders active in your domain.</p></div><div class="rows">${preview('y-i', inst, 5, x=>instRow(x.o.x, x.m.why))}</section>`:''}`;
+}
+
+/* ---------- account / profile ---------- */
+let db = null, uid = null, userApi = null;
+const openAcc = new Set();
+function renderAcct(){ $('#acctBtn').textContent = PROFILE ? (PROFILE.name || 'My startup') : 'Sign in'; }
+const STATES = ['Andaman and Nicobar','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Outside India'];
+function pickHtml(name, obj, type, sel){ return Object.entries(obj).map(([k,v]) => `<label><input type="${type}" name="${name}" value="${k}" ${sel.includes(k)?'checked':''}><span>${esc(v)}</span></label>`).join(''); }
+function openProfile(){
+  lastFocus = document.activeElement;
+  const p = PROFILE || {name:'', domains:[], stage:'proto', state:'Maharashtra', flags:[], abroad:true};
+  $('#pName').value = p.name || '';
+  $('#pDomains').innerHTML = pickHtml('dom', DOMAINS, 'checkbox', p.domains);
+  $('#pStage').innerHTML = pickHtml('stage', STAGES, 'radio', [p.stage]);
+  $('#pFlags').innerHTML = pickHtml('flag', FLAGS, 'checkbox', p.flags);
+  $('#pAbroad').innerHTML = pickHtml('abroad', {yes:'Yes, show global programmes', no:'India only'}, 'radio', [p.abroad?'yes':'no']);
+  $('#pState').innerHTML = STATES.map(s=>`<option ${s===p.state?'selected':''}>${esc(s)}</option>`).join('');
+  $('#pMode').textContent = STORE==='account' ? 'Signed in with your Claude account' : 'Saved in this browser';
+  $('#pStore').textContent = STORE==='account' ? 'Only you can see this profile.' : 'Your profile stays on this device. Clearing browser data removes it.';
+  $('#pClear').classList.toggle('hidden', !PROFILE);
+  $('#domErr').classList.add('hidden');
+  $('#pDomains').querySelectorAll('input').forEach(i => i.onchange = () => { const on=[...$('#pDomains').querySelectorAll('input:checked')]; if (on.length>3) i.checked=false; });
+  $('#profile').classList.add('on'); $('#scrim').classList.add('on'); $('#pName').focus();
+}
+async function saveProfile(p){
+  PROFILE = p;
+  if (STORE==='account' && db){ try { await db.collection('data/users/'+uid).doc('profile').set(p); } catch(e) { STORE='local'; } }
+  if (STORE!=='account'){ try { localStorage.setItem('hog-profile', JSON.stringify(p)); } catch(e) {} }
+}
+$('#pForm').onsubmit = async e => {
+  e.preventDefault();
+  const v = n => [...document.querySelectorAll(`#pForm input[name=${n}]:checked`)].map(i=>i.value);
+  const domains = v('dom');
+  if (!domains.length){ $('#domErr').classList.remove('hidden'); $('#pDomains input').focus(); return; }
+  await saveProfile({ name:$('#pName').value.trim().slice(0,60), domains, stage:v('stage')[0]||'proto', state:$('#pState').value, flags:v('flag'), abroad:(v('abroad')[0]||'yes')==='yes' });
+  closeAll(); setTab('foryou', true); render();
+};
+$('#pClear').onclick = async () => {
+  PROFILE = null;
+  if (STORE==='account' && db){ try { await db.collection('data/users/'+uid).doc('profile').delete(); } catch(e) {} }
+  try { localStorage.removeItem('hog-profile'); } catch(e) {}
+  closeAll(); render();
+};
+async function initAccount(){
+  try { const lp = localStorage.getItem('hog-profile'); if (lp){ PROFILE = JSON.parse(lp); STORE='local'; } } catch(e) {}
+  if (STORE==='none') STORE = 'local';
+  render();
+  try {
+    if (!window.claude || !claude.use) return;
+    const [d, u] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; userApi = u; uid = id; STORE = 'account';
+    const snap = await db.collection('data/users/'+uid).doc('profile').get();
+    const data = snap && (typeof snap.data==='function' ? snap.data() : snap);
+    if (data && data.domains) PROFILE = data;
+    else if (PROFILE) await saveProfile(PROFILE);
+    render();
+  } catch(e) {}
+}
+
+/* ---------- interactions ---------- */
+let lastFocus = null;
+function wire(){
+  document.querySelectorAll('[data-save]').forEach(b => b.onclick = e => { e.stopPropagation(); toggleSave(b.dataset.save); });
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = e => { e.stopPropagation(); openDrawer(b.dataset.open); });
+  document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => document.getElementById(b.dataset.jump).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  document.querySelectorAll('[data-gotab]').forEach(b => b.onclick = () => setTab(b.dataset.gotab, true));
+  document.querySelectorAll('[data-clear]').forEach(b => b.onclick = clear);
+  document.querySelectorAll('[data-signin]').forEach(b => b.onclick = openProfile);
+  document.querySelectorAll('[data-who]').forEach(b => b.onclick = () => { S.aud = new Set([b.dataset.who]); S.group='audience'; setTab('grants', true); render(); });
+  document.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { L.level=b.dataset.level; L.state=''; renderLeads(); wire(); });
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeAll);
+  document.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { const k=b.dataset.more; expanded.has(k)?expanded.delete(k):expanded.add(k); render(); });
+  document.querySelectorAll('details.acc').forEach(d => d.ontoggle = () => { d.open ? openAcc.add(d.dataset.acc) : openAcc.delete(d.dataset.acc); });
+}
+document.addEventListener('click', e => { if (!e.target.closest('details.menu')) document.querySelectorAll('details.menu[open]').forEach(d => { d.open=false; openMenus.delete(d.id); }); });
+function toggleSave(id){ saved.has(id)?saved.delete(id):saved.add(id); persist(); render(); if ($('#drawer').classList.contains('on')) openDrawer(id, true); }
+function setTab(t, scroll){
+  S.tab = t;
+  ['foryou','grants','directory','saved'].forEach(k => { $('#p-'+k).hidden = k!==t; $('#t-'+k).setAttribute('aria-selected', k===t); });
+  if (scroll) document.querySelector('.tabs').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+document.querySelectorAll('[role=tab]').forEach(b => {
+  b.onclick = () => setTab(b.dataset.tab, false);
+  b.onkeydown = e => { if (!['ArrowRight','ArrowLeft'].includes(e.key)) return; const tabs=[...document.querySelectorAll('[role=tab]')]; const i=tabs.indexOf(b); const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; n.focus(); n.click(); };
+});
+function openDrawer(id, keep){
+  const g = GRANTS.find(x=>x.id===id); const st = statusOf(g); const on = saved.has(id);
+  if (!keep) lastFocus = document.activeElement;
+  $('#drawerBody').innerHTML = `<div class="detail px-7 py-7">
+    <div class="flex justify-between items-center"><span class="st ${st.cls}">${st.label}</span><button class="icon-btn" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <h2 id="dTitle" class="d font-bold text-3xl mt-4 mb-0 leading-tight">${esc(g.name)}</h2>
+    <p class="muted mt-1 mb-0">${esc(g.provider)}</p>
+    <p class="d font-bold text-[2.4rem] mt-6 mb-0 leading-none" style="color:var(--cobalt)">${esc(g.amount)}</p>
+    <p class="muted mt-2">${esc(g.amountNote)}</p>
+    <p class="text-lg mt-6">${esc(g.summary)}</p>
+    <dl class="facts mt-6"><div><dt>Where</dt><dd>${esc(g.where)}</dd></div><div><dt>Kind of money</dt><dd>${esc(g.type)}</dd></div><div style="grid-column:1/-1;padding-right:0"><dt>When to apply</dt><dd>${esc(g.when)}</dd></div></dl>
+    <h4>Who can apply</h4><ul>${g.elig.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
+    <h4>How to apply</h4><ol class="list-decimal pl-5 space-y-1 m-0">${g.how.map(e=>`<li>${esc(e)}</li>`).join('')}</ol>
+    <p class="text-sm muted mt-6">Last checked ${CHECKED}. Confirm amounts and dates on the official page.</p>
+    <div class="flex flex-wrap gap-3 mt-5 pb-4"><a href="${esc(g.url)}" target="_blank" rel="noopener" class="btn btn-primary">Open official page ${ext}</a><button id="dSave" class="btn btn-ghost">${on?'Saved':'Save grant'}</button></div>
+  </div>`;
+  $('#drawer').classList.add('on'); $('#scrim').classList.add('on');
+  $('#drawerBody [data-close]').onclick = closeAll; $('#dSave').onclick = () => toggleSave(id);
+  if (!keep) $('#drawerBody [data-close]').focus();
+}
+function closeAll(){ $('#drawer').classList.remove('on'); $('#profile').classList.remove('on'); $('#scrim').classList.remove('on'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+function clear(){ S.aud.clear(); S.type.clear(); S.status.clear(); S.q=''; $('#q').value=''; render(); }
+function setTheme(t){ document.documentElement.dataset.theme = t; try { localStorage.setItem('hog-theme', t); } catch(e) {} }
+$('#themeBtn').onclick = () => { const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); setTheme(cur==='dark' ? 'light' : 'dark'); };
+$('#acctBtn').onclick = () => PROFILE ? setTab('foryou', true) : openProfile();
+document.querySelectorAll('.region button').forEach(b=>b.onclick=()=>{ S.region=b.dataset.region; render(); });
+$('#scrim').onclick = closeAll;
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeAll(); });
+$('#heroSearch').onsubmit = e => { e.preventDefault(); S.q=$('#q').value.trim(); render(); const g=GRANTS.filter(x=>matches(x)).length; setTab(PROFILE ? 'foryou' : (g||!S.q ? 'grants' : 'directory'), true); };
+$('#q').oninput = e => { S.q=e.target.value.trim(); render(); };
+
+$('#stateSel').onchange = e => { L.state=e.target.value; renderLeads(); wire(); };
+$('#todayLabel').textContent = TODAY.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+initAccount();
+}
+</script>
+</body>
+</html>
