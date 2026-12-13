@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>House of Grants</title>
-<meta name="description" content="Find grants, scholarships, prizes and credits in India and abroad. Answer two questions and see what fits you.">
+<meta name="description" content="Sign up, tell us about yourself once, and get grants, schemes and programmes in India and abroad ranked for you.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,174 +18,279 @@
   --sh3:0 2px 4px rgba(21,23,28,.06),0 12px 28px -8px rgba(21,23,28,.14),0 40px 80px -30px rgba(21,23,28,.28);
   --r:18px; color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,.disp{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 a{color:inherit}
+input,select{font:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
 .tnum{font-variant-numeric:tabular-nums}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:700;font-size:1.15rem;letter-spacing:-.02em;white-space:nowrap}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--ink);display:grid;place-items:center;font-style:normal;color:var(--gold);font-size:1rem;font-weight:800;flex:none}
 
-/* top bar */
-.bar{position:sticky;top:0;z-index:40;background:rgba(246,247,249,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s ease}
-.bar.lined{border-bottom-color:var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
-.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
-.logo i{width:32px;height:32px;border-radius:10px;background:var(--ink);display:grid;place-items:center;font-style:normal;color:var(--gold);font-size:1rem;font-weight:800}
-.barnav{display:flex;align-items:center;gap:.4rem}
-.pill{display:inline-flex;align-items:center;gap:.5rem;height:42px;padding:0 1rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:background-color .15s ease,box-shadow .15s ease}
-.pill:hover{background:#EBEDF1}
-.pill .n{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font-size:.78rem;display:grid;place-items:center}
-.pill .n.z{background:var(--line);color:var(--muted)}
-
-/* finder */
-.finder{padding:clamp(2.5rem,6vh,4.5rem) 0 2.2rem}
-.finder h1{font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:1.02;font-weight:800;margin:0;max-width:16ch;letter-spacing:-.035em}
-.finder h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--gold-soft) 62%,var(--gold-soft) 92%,transparent 92%)}
-.lede{color:var(--muted);font-size:1.12rem;max-width:40rem;margin:1rem 0 0}
-.q{margin-top:2.2rem}
-.q-l{display:flex;align-items:center;gap:.7rem;font-weight:600;font-size:1.05rem;margin:0 0 .9rem}
-.q-n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center;flex:none}
-.q-n.done{background:var(--gold);color:var(--ink)}
-.intents{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem}
-.intent{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;text-align:left;padding:1.05rem 1.05rem 1rem;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
-.intent:hover{transform:translateY(-2px);box-shadow:var(--sh2),inset 0 0 0 1px #D5D8DF}
-.intent .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--paper);color:var(--ink);transition:background-color .18s ease}
-.intent b{font-weight:600;font-size:1rem;line-height:1.25}
-.intent small{color:var(--muted);font-size:.86rem}
-.intent[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:var(--sh2)}
-.intent[aria-pressed=true] .ic{background:var(--gold);color:var(--ink)}
-.intent[aria-pressed=true] small{color:#B9BEC8}
-.intent .tick{position:absolute;top:.8rem;right:.8rem;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);display:none;place-items:center}
-.intent[aria-pressed=true] .tick{display:grid}
-.row2{display:flex;flex-wrap:wrap;gap:1.6rem 3rem;align-items:flex-start}
-.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:999px;background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line)}
-.seg button{height:40px;padding:0 1.1rem;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--muted);transition:background-color .15s ease,color .15s ease}
-.seg button:hover{color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:46px;padding:0 1.3rem;border-radius:999px;font-weight:600;white-space:nowrap;text-decoration:none;transition:box-shadow .15s ease,background-color .15s ease,opacity .15s ease}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:var(--sh1)}
+.btn-ink:hover:not(:disabled){background:#000;box-shadow:var(--sh2)}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1),0 8px 20px -10px rgba(242,160,7,.8)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-line{box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-sm{height:38px;padding:0 1rem;font-size:.9rem}
+.btn-danger{background:var(--hot);color:#fff}
+.lnk{display:inline-flex;align-items:center;gap:.3rem;font-weight:600;font-size:.9rem;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+.lnk.dim{text-decoration-color:var(--line);color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem}
-.chip{height:38px;padding:0 .95rem;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:.92rem;display:inline-flex;align-items:center;gap:.4rem;transition:box-shadow .15s ease,background-color .15s ease}
+.chip{min-height:38px;padding:.3rem .95rem;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:.92rem;display:inline-flex;align-items:center;gap:.4rem;transition:box-shadow .15s ease,background-color .15s ease;text-align:left}
 .chip:hover{box-shadow:inset 0 0 0 1px #C9CDD5}
 .chip[aria-pressed=true]{background:var(--gold-soft);box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold-ink);font-weight:600}
 .chip .c{font-size:.78rem;color:var(--faint)}
 .chip[aria-pressed=true] .c{color:var(--gold-ink)}
-.sel{appearance:none;height:42px;padding:0 2.2rem 0 1rem;border-radius:999px;border:0;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235F6672' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 1rem center;box-shadow:var(--sh1),inset 0 0 0 1px var(--line);font:inherit;font-weight:600;font-size:.93rem;color:var(--ink);cursor:pointer}
-.sub{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;margin-top:1.4rem;padding:1.3rem 1.4rem;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);animation:drop .35s cubic-bezier(.2,.8,.2,1)}
-.sub[hidden]{display:none}
-@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.sub .lab{font-size:.88rem;font-weight:600;color:var(--muted);margin:0 0 .5rem}
-.search{display:flex;align-items:center;gap:.6rem;height:54px;padding:0 .5rem 0 1.1rem;margin-top:2rem;max-width:620px;border-radius:999px;background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);transition:box-shadow .15s ease}
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:999px;background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line)}
+.seg button{height:38px;padding:0 1.05rem;border-radius:999px;font-weight:600;font-size:.93rem;color:var(--muted);white-space:nowrap;flex:none;transition:background-color .15s ease,color .15s ease}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button .c{font-weight:500;opacity:.7;margin-left:.25rem;font-size:.85rem}
+.sel{appearance:none;height:42px;max-width:100%;padding:0 2.2rem 0 1rem;border-radius:999px;border:0;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235F6672' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 1rem center;box-shadow:var(--sh1),inset 0 0 0 1px var(--line);font-weight:600;font-size:.93rem;color:var(--ink);cursor:pointer}
+.ssel{height:36px;font-size:.85rem;padding:0 2rem 0 .8rem;box-shadow:inset 0 0 0 1px var(--line)}
+.field{display:grid;gap:.35rem}
+.field label{font-size:.88rem;font-weight:600;color:var(--ink2)}
+.inp{height:48px;padding:0 1rem;border-radius:14px;border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-size:1rem;color:var(--ink);outline:0;transition:box-shadow .15s ease;width:100%}
+.inp:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.err{color:var(--hot);font-weight:600;font-size:.9rem;margin:0}
+.search{display:flex;align-items:center;gap:.6rem;height:48px;padding:0 .5rem 0 1rem;border-radius:999px;background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);transition:box-shadow .15s ease}
 .search:focus-within{box-shadow:var(--sh2),inset 0 0 0 1.5px var(--ink)}
-.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:1rem;color:var(--ink)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:.98rem;color:var(--ink)}
 .search input::placeholder{color:var(--faint)}
+.search input::-webkit-search-cancel-button{display:none}
 .search .x{width:34px;height:34px;border-radius:50%;display:none;place-items:center;color:var(--muted)}
 .search .x:hover{background:var(--paper)}
 .search.has .x{display:grid}
 
-/* results */
-.results{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2.2rem;align-items:start;padding:1rem 0 4rem}
-.res-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
-.res-head h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700;margin:0;line-height:1.15}
-.res-head h2 .n{color:var(--gold-ink)}
-.res-head p{margin:.25rem 0 0;color:var(--muted);font-size:.95rem}
-.filters{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:1.2rem}
-.toggle{display:inline-flex;align-items:center;gap:.55rem;height:38px;padding:0 .9rem 0 .5rem;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:.92rem}
-.toggle i{width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;transition:background-color .2s ease}
-.toggle i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s ease}
-.toggle[aria-pressed=true] i{background:var(--ok)}
-.toggle[aria-pressed=true] i::after{transform:translateX(14px)}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:.65rem}
-.item{display:grid;grid-template-columns:minmax(0,1fr) 190px 150px 44px;gap:1.2rem;align-items:center;padding:1.15rem 1rem 1.15rem 1.3rem;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line2);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;animation:fade .3s ease both}
-.item:hover{transform:translateY(-2px);box-shadow:var(--sh2),inset 0 0 0 1px var(--line)}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.item .nm{font-family:'Bricolage Grotesque';font-weight:600;font-size:1.12rem;line-height:1.25;letter-spacing:-.01em;text-align:left}
-.item .by{color:var(--muted);font-size:.9rem;margin-top:.15rem}
-.item .who{display:flex;gap:.4rem;align-items:baseline;color:var(--ink2);font-size:.9rem;margin-top:.55rem}
-.item .who svg{flex:none;color:var(--faint);transform:translateY(2px)}
-.fit{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:.12rem .55rem;margin-left:.5rem;vertical-align:3px}
-.amt{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.22rem;line-height:1.2;letter-spacing:-.015em}
-.amt small{display:block;font-family:'Figtree';font-weight:500;font-size:.84rem;color:var(--muted);letter-spacing:0;margin-top:.15rem}
-.st{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:600;padding:.25rem .65rem;border-radius:999px;white-space:nowrap}
+/* landing */
+.land{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,440px);gap:clamp(2rem,5vw,5rem);align-items:center;max-width:1180px;margin:0 auto;padding:2rem clamp(18px,4vw,40px)}
+.land-l .logo{margin-bottom:clamp(2rem,8vh,4.5rem)}
+.land h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.02;font-weight:800;margin:0;max-width:14ch;letter-spacing:-.035em}
+.land .lede{color:var(--muted);font-size:1.12rem;max-width:34rem;margin:1.1rem 0 0}
+.how{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:.9rem;max-width:34rem;counter-reset:h}
+.how li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:.9rem;align-items:start;counter-increment:h}
+.how li::before{content:counter(h);width:30px;height:30px;border-radius:50%;background:var(--gold-soft);color:var(--gold-ink);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.how b{display:block;font-weight:600}
+.how span{color:var(--muted);font-size:.95rem}
+.peek{margin-top:2.2rem;max-width:34rem;display:grid;gap:.5rem}
+.peek div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.75rem 1rem;border-radius:14px;background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line2)}
+.peek b{font-weight:600;font-size:.95rem}
+.peek small{display:block;color:var(--muted);font-size:.82rem}
+.peek em{font-style:normal;font-family:'Bricolage Grotesque';font-weight:700}
+.auth{padding:1.6rem;border-radius:24px;background:var(--surface);box-shadow:var(--sh3),inset 0 0 0 1px var(--line2)}
+.auth h2{margin:1.3rem 0 .2rem;font-size:1.6rem;font-weight:700}
+.auth .sub{color:var(--muted);margin:0 0 1.2rem;font-size:.95rem}
+.auth form{display:grid;gap:.9rem}
+.auth .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}
+.auth .alt{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--line2);text-align:center;color:var(--muted);font-size:.92rem}
+.note{padding:.8rem 1rem;border-radius:14px;background:var(--gold-soft);color:var(--gold-ink);font-size:.9rem;font-weight:500}
+.pw{position:relative}
+.pw button{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);height:34px;padding:0 .7rem;border-radius:10px;font-size:.84rem;font-weight:600;color:var(--muted)}
+.pw button:hover{background:var(--paper)}
+
+/* onboarding */
+.onb{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:1.4rem clamp(18px,4vw,40px) 3rem}
+.onb-top{width:100%;max-width:760px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.prog{width:100%;max-width:760px;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:2rem 0 0}
+.prog i{height:5px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--ink)}
+.onb-c{width:100%;max-width:760px;margin-top:2rem}
+.onb-c .k{color:var(--muted);font-weight:600;font-size:.92rem;margin:0}
+.onb-c h1{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;line-height:1.06;margin:.3rem 0 .5rem;letter-spacing:-.03em}
+.onb-c .h{color:var(--muted);margin:0 0 1.6rem;font-size:1.02rem}
+.onb-c .blk{margin-top:1.6rem}
+.onb-c .blk>p{font-weight:600;margin:0 0 .6rem}
+.onb-c .blk>p small{font-weight:400;color:var(--muted)}
+.onb-foot{position:sticky;bottom:0;width:100%;max-width:760px;margin-top:2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;background:linear-gradient(transparent,var(--paper) 30%)}
+.live{color:var(--muted);font-size:.95rem}
+.live b{color:var(--ink);font-family:'Bricolage Grotesque';font-size:1.15rem}
+.intents{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem}
+.intent{position:relative;display:flex;gap:.85rem;align-items:center;text-align:left;padding:1rem 1.05rem;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);transition:box-shadow .18s ease,background-color .18s ease}
+.intent:hover{box-shadow:var(--sh2),inset 0 0 0 1px #D5D8DF}
+.intent .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--paper);flex:none}
+.intent b{font-weight:600;line-height:1.25;display:block}
+.intent small{color:var(--muted);font-size:.86rem;line-height:1.35;display:block}
+.intent[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:var(--sh2)}
+.intent[aria-pressed=true] .ic{background:var(--gold);color:var(--ink)}
+.intent[aria-pressed=true] small{color:#B9BEC8}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.where .intent{flex-direction:column;align-items:flex-start}
+
+/* app shell */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:1.25rem .9rem 1rem;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.side .logo{padding:0 .5rem;margin-bottom:1.6rem}
+.nav{display:grid;gap:.2rem}
+.nav a{display:flex;align-items:center;gap:.75rem;height:44px;padding:0 .8rem;border-radius:12px;font-weight:600;color:var(--ink2);text-decoration:none;transition:background-color .15s ease}
+.nav a:hover{background:#EBEDF1}
+.nav a svg{flex:none;color:var(--faint)}
+.nav a .c{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--faint)}
+.nav a[aria-current=page]{background:var(--ink);color:#fff}
+.nav a[aria-current=page] svg{color:var(--gold)}
+.nav a[aria-current=page] .c{color:#B9BEC8}
+.me{margin-top:auto;padding:.9rem .8rem;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line2);font-size:.88rem}
+.me b{display:block;font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me span{color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sync{display:flex;align-items:center;gap:.4rem;margin-top:.5rem;color:var(--muted);font-size:.8rem}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.sync.busy i{background:var(--gold)}.sync.bad i{background:var(--hot)}
+.mainc{min-width:0}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:1rem;height:72px;padding:0 clamp(18px,3vw,40px);background:rgba(246,247,249,.88);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s ease}
+.top.lined{border-bottom-color:var(--line)}
+.top .search{flex:1;max-width:560px;height:46px}
+.top .mlogo{display:none}
+.top .tr{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+.view{max-width:1180px;padding:1.4rem clamp(18px,3vw,40px) 5rem;outline:0}
+.vh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
+.vh h1{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;margin:0;line-height:1.05;letter-spacing:-.03em}
+.vh p{margin:.4rem 0 0;color:var(--muted);max-width:44rem}
+.vh p .lnk{font-size:inherit}
+.tabbar{display:none}
+
+/* home */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-bottom:2rem}
+.tile{display:block;text-decoration:none;padding:1rem 1.1rem;border-radius:16px;background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line2);transition:box-shadow .15s ease}
+.tile:hover{box-shadow:var(--sh2),inset 0 0 0 1px var(--line)}
+.tile b{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.9rem;line-height:1.05;letter-spacing:-.02em}
+.tile span{color:var(--muted);font-size:.9rem;font-weight:500}
+.tile.hot b{color:var(--hot)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;align-items:start}
+.h2{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 0 .8rem}
+.h2 h2{font-size:1.35rem;font-weight:700;margin:0}
+.h2 .lnk{font-size:.9rem}
+.rail{position:sticky;top:90px;display:grid;gap:1rem}
+.card{padding:1.2rem 1.25rem;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line2)}
+.card h3{margin:0 0 .7rem;font-size:1.05rem;font-weight:700}
+.trust{font-size:.88rem;color:var(--muted);line-height:1.5}
+.trust b{color:var(--ink)}
+.soon{list-style:none;margin:0;padding:0}
+.soon li+li{border-top:1px solid var(--line2)}
+.soon button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:.8rem;align-items:center;width:100%;text-align:left;padding:.65rem 0}
+.soon .d{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.5rem;line-height:1;text-align:center}
+.soon .d small{display:block;font-family:'Figtree';font-size:.68rem;font-weight:600;color:var(--muted);margin-top:.2rem}
+.soon .d.hot{color:var(--hot)}
+.soon .t{display:block;font-weight:600;font-size:.94rem;line-height:1.3}
+.soon .s{font-size:.84rem;color:var(--muted)}
+.soon button:hover .t{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.pipe{display:grid;gap:.45rem}
+.pipe a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:center;text-decoration:none;font-size:.92rem}
+.pipe a span{color:var(--ink2)}
+.pipe a b{font-weight:700}
+.pipe .bar{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line2);overflow:hidden}
+.pipe .bar i{display:block;height:100%;background:var(--gold);border-radius:9px}
+
+/* rows */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.op{display:grid;grid-template-columns:minmax(0,1fr) 180px 44px;gap:1.1rem;align-items:center;padding:1rem .9rem 1rem 1.2rem;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line2);cursor:pointer;transition:box-shadow .18s ease}
+.op:hover{box-shadow:var(--sh2),inset 0 0 0 1px var(--line)}
+.op .nm{font-family:'Bricolage Grotesque';font-weight:600;font-size:1.08rem;line-height:1.25;letter-spacing:-.01em;text-align:left}
+.op .by{color:var(--muted);font-size:.88rem;margin:.1rem 0 0}
+.op .sp{color:var(--ink2);font-size:.9rem;margin:.4rem 0 0;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.op .r{display:grid;gap:.35rem;justify-items:start}
+.amt{font-family:'Bricolage Grotesque';font-weight:700;font-size:1.1rem;line-height:1.2;letter-spacing:-.015em}
+.amt small{display:block;font-family:'Figtree';font-weight:500;font-size:.82rem;color:var(--muted);letter-spacing:0;margin-top:.1rem}
+.fit{display:inline-flex;align-items:center;font-size:.76rem;font-weight:700;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:.1rem .55rem;margin-left:.45rem;vertical-align:2px;white-space:nowrap}
+.fit.strong{background:var(--gold);color:var(--ink)}
+.tg{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.tg span{font-size:.76rem;font-weight:600;padding:.12rem .5rem;border-radius:999px;background:var(--paper);color:var(--muted)}
+.tg .ok,.tg .oi-yes{background:var(--ok-soft);color:var(--ok)}
+.tg .oi-relocate,.tg .oi-partner,.tg .oi-partly{background:var(--gold-soft);color:var(--gold-ink)}
+.tg .oi-no{background:var(--hot-soft);color:var(--hot)}
+.st{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;padding:.22rem .6rem;border-radius:999px;white-space:nowrap}
 .st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .st-open{color:var(--ok);background:var(--ok-soft)}.st-soon{color:var(--hot);background:var(--hot-soft)}.st-roll{color:var(--ink2);background:var(--paper)}.st-later{color:var(--muted);background:var(--paper)}
-.when{display:block;font-size:.82rem;color:var(--muted);margin-top:.35rem}
 .save{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--faint);transition:background-color .15s ease,color .15s ease}
 .save:hover{background:var(--paper);color:var(--ink)}
 .save[aria-pressed=true]{color:var(--gold)}
 .save[aria-pressed=true] svg{fill:currentColor}
 .more{margin-top:1rem;height:46px;padding:0 1.4rem;border-radius:999px;background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line);font-weight:600}
 .more:hover{box-shadow:var(--sh2),inset 0 0 0 1px #C9CDD5}
-.empty{padding:2rem;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
-.empty h3{margin:0;font-size:1.3rem}
+.empty{padding:1.8rem;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.empty h3{margin:0;font-size:1.25rem}
 .empty p{color:var(--muted);margin:.4rem 0 1rem}
-.also{margin-top:2.2rem;display:block;padding:1.4rem 1.5rem;border-radius:var(--r);background:var(--ink);color:#fff;box-shadow:var(--sh2)}
-.also h3{margin:0;font-size:1.25rem;font-weight:700}
-.also-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
-.also-l{list-style:none;margin:1.1rem 0 0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
-.also-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.also-l li:last-child{border-bottom:0;padding-bottom:0}
-.also-l .pn{margin:0;font-weight:600}
-.also-l .k{margin:.1rem 0 0;color:#9AA0AB;font-size:.85rem}
-.also-l .sp{margin:.2rem 0 0;color:#D5D9E0;font-size:.9rem}
-.also .lnk{color:#fff}.also .lnk.dim{color:#B9BEC8;text-decoration-color:rgba(255,255,255,.3)}
-.grp .pn{margin:0;font-weight:600;line-height:1.3}
-.grp .sp{margin:.25rem 0 0;font-size:.9rem;color:var(--ink2);line-height:1.45}
-.tg{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.45rem}
-.tg span{font-size:.76rem;font-weight:600;padding:.12rem .5rem;border-radius:999px;background:var(--paper);color:var(--muted)}
-.tg .oi-yes{background:var(--ok-soft);color:var(--ok)}.tg .oi-relocate,.tg .oi-partner,.tg .oi-partly{background:var(--gold-soft);color:var(--gold-ink)}.tg .oi-no{background:var(--hot-soft);color:var(--hot)}
-.grp li{align-items:start}.grp .ln{padding-top:.15rem}
-.dfil{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
-.also p{margin:.25rem 0 0;color:#B9BEC8;font-size:.95rem;max-width:36rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:46px;padding:0 1.3rem;border-radius:999px;font-weight:600;white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
-.btn-ink{background:var(--ink);color:#fff;box-shadow:var(--sh1)}
-.btn-ink:hover{background:#000;box-shadow:var(--sh2)}
-.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1),0 8px 20px -10px rgba(242,160,7,.8)}
-.btn-gold:hover{filter:brightness(1.05)}
-.btn-line{box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface)}
-.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 
-/* rail */
-.rail{position:sticky;top:90px;display:grid;gap:1rem}
-.card{padding:1.2rem 1.25rem;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line2)}
-.card h3{margin:0 0 .7rem;font-size:1.05rem;font-weight:700}
-.soon{list-style:none;margin:0;padding:0}
-.soon li+li{border-top:1px solid var(--line2)}
-.soon button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:.8rem;align-items:center;width:100%;text-align:left;padding:.65rem 0}
-.soon .d{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.55rem;line-height:1;text-align:center}
-.soon .d small{display:block;font-family:'Figtree';font-size:.68rem;font-weight:600;color:var(--muted);margin-top:.2rem}
-.soon .d.hot{color:var(--hot)}
-.soon .t{font-weight:600;font-size:.95rem;line-height:1.3}
-.soon .s{font-size:.84rem;color:var(--muted)}
-.soon button:hover .t{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
-.trust{font-size:.88rem;color:var(--muted);line-height:1.5}
-.trust b{color:var(--ink)}
+/* browse */
+.tools{display:grid;gap:.8rem;margin-bottom:1.2rem}
+.tools .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.tools .search{flex:1;min-width:220px;max-width:460px;height:46px}
+.count{color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
+.grp{margin-top:1rem}
+.grp>button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:.9rem 1.1rem;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line2);font-weight:600;text-align:left}
+.grp>button:hover{box-shadow:inset 0 0 0 1px var(--line)}
+.grp>button .c{color:var(--muted);font-weight:500;font-size:.9rem;margin-left:.4rem}
+.grp>button svg{transition:transform .2s ease;color:var(--muted);flex:none}
+.grp.open>button svg{transform:rotate(180deg)}
+.grp .list{margin-top:.6rem}
+.grp .gnote{color:var(--muted);font-size:.86rem;margin:.6rem .2rem 0}
+.fl{list-style:none;margin:.6rem 0 0;padding:0;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line2)}
+.fl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start;padding:.9rem 1.1rem;border-bottom:1px solid var(--line2)}
+.fl li:last-child{border-bottom:0}
+.fl p{margin:0}.fl .pn{font-weight:600}.fl .k{font-size:.85rem;color:var(--muted)}.fl .sp{font-size:.9rem;color:var(--ink2);margin-top:.2rem}
+
+/* saved */
+.stages{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin-bottom:1.4rem;padding-bottom:2px}
+.stg{margin-top:1.6rem}
+.stg h2{font-size:1.1rem;font-weight:700;margin:0 0 .7rem;display:flex;gap:.5rem;align-items:baseline}
+.stg h2 span{color:var(--muted);font-weight:500;font-size:.95rem}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem 1rem;align-items:center;padding:1rem 1.1rem;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line2)}
+.sv .nm{font-family:'Bricolage Grotesque';font-weight:600;font-size:1.05rem;text-align:left;line-height:1.25}
+.sv .by{color:var(--muted);font-size:.86rem;margin:.1rem 0 0}
+.sv .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+
+/* profile */
+.pcols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2rem;align-items:start}
+.pcard{padding:1.5rem;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh1),inset 0 0 0 1px var(--line2)}
+.pcard h2{margin:0 0 .2rem;font-size:1.3rem;font-weight:700}
+.pcard>p{color:var(--muted);margin:0 0 .5rem;font-size:.93rem}
+.pblk{padding:1.2rem 0;border-bottom:1px solid var(--line2)}
+.pblk:last-child{border-bottom:0;padding-bottom:0}
+.pblk>p{font-weight:600;margin:0 0 .6rem}
+.pblk>p small{font-weight:400;color:var(--muted)}
+.pcard .intents{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.pcard .intent{padding:.75rem .85rem}
+.pcard .intent .ic{width:36px;height:36px}
+.kv{display:grid;gap:.8rem;margin:1rem 0}
+.kv div{display:grid;gap:.1rem}
+.kv dt{font-size:.8rem;font-weight:600;color:var(--muted)}
+.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(21,23,28,.38);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:60}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;top:0;right:0;height:100%;width:min(680px,100%);background:var(--surface);z-index:70;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:var(--sh3);display:flex;flex-direction:column}
-.sheet.on{transform:none}
+.sheet{position:fixed;top:0;right:0;height:100%;width:min(680px,100%);background:var(--surface);z-index:70;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:var(--sh3);display:flex;flex-direction:column;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
 .sh-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.6rem;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
-.x-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper)}
+.sh-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper);flex:none}
 .x-btn:hover{background:var(--line)}
 .sh-body{padding:1.6rem 1.6rem 2rem;flex:1}
 .sh-foot{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:.6rem;padding:1rem 1.6rem;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line2)}
 .d-title{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800;line-height:1.08;margin:.6rem 0 .3rem;letter-spacing:-.03em}
 .d-amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin:1.4rem 0 0;padding:1.2rem 1.3rem;border-radius:16px;background:var(--gold-soft)}
-.d-amt b{font-family:'Bricolage Grotesque';font-size:1.8rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.d-amt b{font-family:'Bricolage Grotesque';font-size:1.7rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
 .d-amt span{color:var(--gold-ink);font-weight:500}
+.d-amt.long b{font-size:1.2rem;font-weight:700}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.9rem}
 .fact{padding:.85rem .95rem;border-radius:14px;background:var(--paper)}
 .fact dt{font-size:.78rem;font-weight:600;color:var(--muted)}
 .fact dd{margin:.15rem 0 0;font-weight:600;font-size:.95rem;line-height:1.35}
 .sec{margin-top:2rem}
-.sec h3{font-size:1.25rem;font-weight:700;margin:0 0 .3rem}
+.sec h3{font-size:1.2rem;font-weight:700;margin:0 0 .3rem}
 .sec>p.h{margin:0 0 .9rem;color:var(--muted);font-size:.93rem}
+.why{display:grid;gap:.4rem;margin:0;padding:0;list-style:none}
+.why li{display:flex;gap:.6rem;align-items:center;font-weight:500}
+.why li svg{color:var(--ok);flex:none}
 .qz{display:grid;gap:.5rem}
-.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.8rem .9rem;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s ease,background-color .15s ease}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.8rem .9rem;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
 .qrow.y{background:var(--ok-soft);box-shadow:inset 0 0 0 1px #BFE3CF}
 .qrow.n{background:var(--hot-soft);box-shadow:inset 0 0 0 1px #F4C9B4}
 .yn{display:inline-flex;gap:.3rem}
@@ -195,7 +300,7 @@ a{color:inherit}
 .verdict{display:flex;gap:.8rem;align-items:center;margin-top:.8rem;padding:.9rem 1rem;border-radius:14px;font-weight:600;background:var(--paper)}
 .verdict.y{background:var(--ok);color:#fff}.verdict.n{background:var(--hot-soft);color:var(--hot)}
 .docs{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
-.docs label{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem .2rem;cursor:pointer}
+.docs label{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .2rem;cursor:pointer}
 .docs input{width:18px;height:18px;margin-top:.15rem;accent-color:var(--ink);flex:none}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:.7rem}
 .steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:.8rem;align-items:start}
@@ -205,126 +310,63 @@ a{color:inherit}
 .sim button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .chk{display:inline-flex;align-items:center;gap:.35rem;font-size:.84rem;font-weight:600;color:var(--ok)}
 .src{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:90;padding:.75rem 1.1rem;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:.92rem;box-shadow:var(--sh3);transition:opacity .2s ease,transform .2s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.boot{min-height:100vh;display:grid;place-items:center;color:var(--muted)}
 
-/* directory + saved inside sheet */
-.tabs{display:flex;gap:.4rem;flex-wrap:wrap}
-.dsearch{margin-top:1rem;max-width:none;height:48px}
-.grp{margin-top:1.4rem}
-.grp>button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:.85rem 1rem;border-radius:14px;background:var(--paper);font-weight:600;text-align:left}
-.grp>button .c{color:var(--muted);font-weight:500;font-size:.9rem;margin-left:.4rem}
-.grp>button svg{transition:transform .2s ease;color:var(--muted)}
-.grp.open>button svg{transform:rotate(180deg)}
-.grp ul{list-style:none;margin:.4rem 0 0;padding:0;display:none}
-.grp.open ul{display:block}
-.grp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.75rem .9rem;border-bottom:1px solid var(--line2)}
-.grp li:last-child{border-bottom:0}
-.grp li p{margin:0}
-.grp li .k{font-size:.84rem;color:var(--muted)}
-.lnk{display:inline-flex;align-items:center;gap:.3rem;font-weight:600;font-size:.88rem;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
-.lnk.dim{text-decoration-color:var(--line);color:var(--muted)}
-.svd{display:grid;gap:.6rem}
-.svd .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1rem;align-items:center;padding:1rem;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
-.svd .it .acts{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;grid-column:1/-1}
-.ssel{height:36px;font-size:.85rem;padding:0 2rem 0 .8rem;box-shadow:inset 0 0 0 1px var(--line)}
-
-footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
-
-@media (max-width:1060px){.intents{grid-template-columns:repeat(3,minmax(0,1fr))}.results{grid-template-columns:minmax(0,1fr)}.rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){
-  .intents{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .intent:last-child{grid-column:1/-1;flex-direction:row;align-items:center}
-  .item{grid-template-columns:minmax(0,1fr) 44px;gap:.6rem .8rem;padding:1rem .8rem 1rem 1rem}
-  .item .c2,.item .c3{grid-column:1}.item .c4{grid-row:1;grid-column:2;align-self:start}
-  .item .c3{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.item .c3 .when{margin:0}
+@media (max-width:1100px){.cols,.pcols{grid-template-columns:minmax(0,1fr)}.rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .land{grid-template-columns:minmax(0,1fr);align-items:start;padding-top:1.4rem}
+  .land-l .logo{margin-bottom:1.6rem}
+  .how,.peek{display:none}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .top{height:auto;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem;gap:.6rem}
+  .top .mlogo{display:flex;font-size:1.05rem}
+  .top .search{order:3;flex-basis:100%;max-width:none;height:44px}
+  .view{padding-bottom:7rem}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:.35rem .3rem calc(.35rem + env(safe-area-inset-bottom))}
+  .tabbar a{display:grid;justify-items:center;gap:.15rem;padding:.35rem 0;border-radius:12px;text-decoration:none;font-size:.72rem;font-weight:600;color:var(--muted)}
+  .tabbar a[aria-current=page]{color:var(--ink)}
+  .tabbar a[aria-current=page] svg{color:var(--gold-ink)}
+}
+@media (max-width:700px){
+  .op{grid-template-columns:minmax(0,1fr) 44px;gap:.5rem .6rem;padding:1rem .7rem 1rem 1rem}
+  .op .r{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}
+  .op .save{grid-column:2;grid-row:1;align-self:start}
   .rail{grid-template-columns:minmax(0,1fr)}
   .facts{grid-template-columns:minmax(0,1fr)}
-  .pill .lbl{display:none}
-  .seg button{padding:0 .8rem;flex:none}
-  .row2>div{max-width:100%}
+  .where{grid-template-columns:minmax(0,1fr)}
+  .where .intent{flex-direction:row;align-items:center}
   .sh-body,.sh-top,.sh-foot{padding-inline:1.1rem}
+  .tools .search{min-width:0;flex-basis:100%;max-width:none}
+  .onb-foot .live{font-size:.85rem}
 }
 </style>
 </head>
 <body>
-<header class="bar" id="bar">
-  <div class="wrap">
-    <a href="#" class="logo" aria-label="House of Grants, back to top"><i aria-hidden="true">H</i>House of Grants</a>
-    <nav class="barnav" aria-label="Main">
-      <button class="pill" id="dirBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span class="lbl">All programmes</span></button>
-      <button class="pill" id="savedBtn"><svg width="16" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg><span class="lbl">Saved</span><span class="n z" id="savedN">0</span></button>
-    </nav>
+<div id="v-boot" class="boot">Loading…</div>
+<div id="v-land" class="land" hidden></div>
+<div id="v-onb" class="onb" hidden></div>
+<div id="v-app" class="app" hidden>
+  <aside class="side" aria-label="Sidebar">
+    <a class="logo" href="#/home"><i aria-hidden="true">H</i>House of Grants</a>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <div class="me" id="me"></div>
+  </aside>
+  <div class="mainc">
+    <header class="top" id="top">
+      <a class="logo mlogo" href="#/home"><i aria-hidden="true">H</i>House of Grants</a>
+      <form class="search" id="tsF" role="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--faint)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label for="tq" class="sr">Search everything</label><input id="tq" type="search" placeholder="Search every grant: solar, PhD, Kerala, Germany…" autocomplete="off"><button type="button" class="x" id="tqx" aria-label="Clear search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+      <div class="tr" id="topR"></div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
   </div>
-</header>
-
-<main class="wrap">
-  <section class="finder" aria-labelledby="h1">
-    <h1 id="h1">Find money you <em>don’t pay back.</em></h1>
-    <p class="lede" id="lede"></p>
-
-    <div class="q">
-      <p class="q-l"><span class="q-n" id="n1">1</span>What do you need money for?</p>
-      <div class="intents" id="intents" role="group" aria-label="What you need money for"></div>
-    </div>
-
-    <div class="sub" id="startupQ" hidden>
-      <div>
-        <p class="lab">Your sector <span style="font-weight:400">(pick up to two, so we can rank by fit)</span></p>
-        <div class="chips" id="sectors"></div>
-      </div>
-      <div class="row2">
-        <div><p class="lab">Stage</p><div class="seg" id="stage" role="group" aria-label="Stage"></div></div>
-        <div><p class="lab"><label for="state">Registered in</label></p><select class="sel" id="state"></select></div>
-      </div>
-    </div>
-
-    <div class="q">
-      <p class="q-l"><span class="q-n" id="n2">2</span>Where do you want to use it?</p>
-      <div class="seg" id="where" role="group" aria-label="Where">
-        <button data-w="India" aria-pressed="true">In India</button>
-        <button data-w="Global" aria-pressed="false">Abroad</button>
-        <button data-w="All" aria-pressed="false">Both</button>
-      </div>
-    </div>
-
-    <form class="search" id="searchF" role="search">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--faint)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <label for="q" class="sr">Search by keyword</label>
-      <input id="q" type="search" placeholder="Or search: solar, PhD, Kerala, women founders…" autocomplete="off">
-      <button type="button" class="x" id="qx" aria-label="Clear search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </form>
-  </section>
-
-  <section class="results" id="results" aria-live="polite">
-    <div>
-      <div class="res-head">
-        <div><h2 id="resTitle"></h2><p id="resSub"></p></div>
-      </div>
-      <div class="filters"><div id="filters" class="filters" style="margin:0"></div><span style="flex:1"></span>
-        <label class="sr" for="sort">Sort</label>
-        <select class="sel" id="sort">
-          <option value="fit">Best match</option>
-          <option value="soon">Closing soonest</option>
-          <option value="big">Biggest amount</option>
-        </select>
-      </div>
-      <ol class="list" id="list"></ol>
-      <button class="more" id="moreBtn" hidden></button>
-      <div id="empty"></div>
-      <div class="also" id="also"></div>
-    </div>
-    <aside class="rail" aria-label="At a glance">
-      <div class="card"><h3>Closing soon</h3><ul class="soon" id="soon"></ul></div>
-      <div class="card" id="savedCard"></div>
-      <div class="card trust">Every grant on the main list has been <b>checked against its official page</b> (last on 7 Dec 2026). Amounts and dates change, so confirm before you apply. Government schemes never charge a fee to apply.</div>
-    </aside>
-  </section>
-</main>
-
-<footer><div class="wrap"><span>House of Grants</span><span>Grants, scholarships, prizes and credits in India and worldwide.</span></div></footer>
-
+  <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+</div>
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" tabindex="-1"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
 const TODAY = new Date(); TODAY.setHours(0,0,0,0);
@@ -773,175 +815,479 @@ const PROGS = [["in1","in","A","Startup India Seed Fund Scheme (SISFS)","DPIIT, 
 const PSECS = {"in": {"A": "DPIIT / Startup India (Central)", "B": "Tax Benefits for Startups", "C": "Department of Science & Technology (DST) — NIDHI and more", "D": "DBT / BIRAC (Biotech, Medtech, Healthtech)", "E": "MeitY & Electronics / IT / AI", "F": "Defence, Space, Telecom, Railways & Mobility", "G": "MSME Ministry & Credit", "H": "Banks, DFIs & Inclusive Finance", "I": "Agriculture, Food & Rural", "J": "Health, Pharma, Energy, Textiles & Other Ministries", "K": "NITI Aayog / Atal Innovation Mission & Education", "L": "Regulatory Sandboxes & PSU Startup Funds", "M": "Women-Focused (Additional)", "N": "Incubator-Run Seed & Grant Programmes (calls run through these hosts)", "O": "Corporate, CSR & Private Programmes (India)", "P": "International Grants & Programmes Open to Indian Founders", "Q": "More for Women Founders", "R": "SC/ST, OBC, Minority, Divyang, Transgender & Ex-Servicemen", "S": "North-East Region", "T": "Students & Young Founders", "U": "Sector Programmes — Health, Climate, Agri, Creative & Corporate Challenges", "V": "State & UT Startup Policies and Schemes"}, "gl": {"A": "Global Open Grants, Prizes & Competitions (any sector)", "B": "Global Accelerators & Fellowships", "C": "Women Founders (global)", "D": "Students & Young Founders", "E": "Climate, Energy & Environment", "F": "Health & Life Sciences", "G": "Agriculture, Food & Water", "H": "Development, Social Impact & LMIC Funding", "I": "AI, Deeptech & Space", "J": "Cloud & Tool Credits (global)", "K": "India + Partner-Country Joint Programmes", "L": "USA — National Schemes", "M": "European Union — EU-wide Schemes", "N": "United Kingdom", "O": "Germany, France & Rest of Europe", "P": "Israel, Middle East & Africa", "Q": "Asia-Pacific & Americas"}};
 const STATES = ['Andaman and Nicobar','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Outside India'];
 /* ================= app ================= */
-const S = { q:'' };
-const A = { intent:null, where:'India', sectors:[], stage:'proto', state:'', types:new Set(), openOnly:false, sort:'fit', shown:6 };
-try { const v = JSON.parse(localStorage.getItem('hog2')||'null'); if (v){ Object.assign(A, v, {types:new Set(v.types||[]), shown:6}); } } catch(e) {}
-const keepA = () => { try { localStorage.setItem('hog2', JSON.stringify({...A, types:[...A.types]})); } catch(e) {} };
-let TRACK = {}, ANS = {}, DCHK = {};
-try { TRACK = JSON.parse(localStorage.getItem('hog-track')||'{}') || {}; } catch(e) {}
-try { ANS = JSON.parse(localStorage.getItem('hog-elig')||'{}') || {}; } catch(e) {}
-try { DCHK = JSON.parse(localStorage.getItem('hog-docs')||'{}') || {}; } catch(e) {}
-TRACK = Object.fromEntries(Object.entries(TRACK).filter(([id]) => GRANTS.some(g=>g.id===id)));
-const persist = () => { try { localStorage.setItem('hog-track', JSON.stringify(TRACK)); localStorage.setItem('hog-elig', JSON.stringify(ANS)); localStorage.setItem('hog-docs', JSON.stringify(DCHK)); } catch(e) {} };
-
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const words = () => S.q.toLowerCase().split(/\s+/).filter(Boolean);
-const textHit = hay => { const w = words(); if (!w.length) return true; hay = hay.toLowerCase(); return w.every(x => hay.includes(x)); };
-const grantHay = g => [g.name,g.provider,g.summary,g.where,g.type,g.amount,g.sector,...g.tags,...g.aud.map(a=>AUD[a])].join(' ');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural = (n, a, b) => `${n.toLocaleString('en-IN')} ${n===1 ? a : (b || a+'s')}`;
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const plural = (n, a, b) => `${n} ${n===1 ? a : (b || a+'s')}`;
-const ext = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>`;
+const svg = (d, w=18, sw=2) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ext = svg('<path d="M14 4h6v6M20 4 10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>', 12, 2.6);
 const bm = `<svg width="16" height="19" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 2h12v16l-6-4-6 4z" stroke-linejoin="round"/></svg>`;
-const person = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`;
-const chev = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
-const check = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>`;
+const chev = svg('<path d="m6 9 6 6 6-6"/>', 16, 2.2);
+const check = svg('<path d="m5 12 5 5L20 7"/>', 14, 3);
+const xIcon = svg('<path d="M6 6l12 12M18 6 6 18"/>', 18, 2.4);
+const searchIc = svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 18);
 
-const INTENTS = [
-  {k:'startup', t:'Build a startup', s:'Seed grants, prototype money and credits', ic:'<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15 6 12c1-4 4.5-8 12-9-1 7.5-5 11-9 12Z"/><circle cx="14.5" cy="9.5" r="1.6"/>'},
-  {k:'student', t:'Study or research', s:'Scholarships and fellowships', ic:'<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'},
-  {k:'farmer', t:'Grow a farm or small business', s:'Subsidies and cheaper loans', ic:'<path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7Z"/><path d="M12 14c0-4 3-6 8-6 0 4-3 6-8 6Z"/>'},
-  {k:'ngo', t:'Run a nonprofit', s:'Grants for social work', ic:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>'},
+/* ---------- reference data ---------- */
+const WHO = [
+  {k:'startup', t:'A startup', s:'Seed grants, prototype money, credits, accelerators', ic:'<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15 6 12c1-4 4.5-8 12-9-1 7.5-5 11-9 12Z"/><circle cx="14.5" cy="9.5" r="1.6"/>'},
+  {k:'student', t:'Study or research', s:'Scholarships, fellowships, student challenges', ic:'<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'},
+  {k:'farmer', t:'A farm or small business', s:'Subsidies, cheaper loans, MSME schemes', ic:'<path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7Z"/><path d="M12 14c0-4 3-6 8-6 0 4-3 6-8 6Z"/>'},
+  {k:'ngo', t:'A nonprofit', s:'Grants and fellowships for social work', ic:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>'},
   {k:'all', t:'Not sure yet', s:'Show me everything', ic:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'},
 ];
-const PHRASE = { startup:'startups', student:'students and researchers', farmer:'farms and small businesses', ngo:'nonprofits', all:'everyone' };
-const WHERE_PHRASE = { India:'in India', Global:'abroad', All:'in India and abroad' };
+const WHO_LINE = { startup:'Startup', student:'Student or researcher', farmer:'Farm or small business', ngo:'Nonprofit', all:'Open to everything' };
+const WHERE = [
+  {k:'India', t:'In India', s:'Central and state schemes, Indian programmes', ic:'<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/>'},
+  {k:'Global', t:'Abroad', s:'International grants, accelerators and visas', ic:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'},
+  {k:'All', t:'Both', s:'Everything, India first', ic:'<path d="M4 7h16M4 12h16M4 17h16"/>'},
+];
+const WHERE_LINE = { India:'India only', Global:'abroad only', All:'India and abroad' };
 const STAGE_SHORT = { idea:'Idea', proto:'Prototype', mvp:'MVP', revenue:'Revenue', scale:'Scaling' };
+const KIND = { grant:'Grants & prizes', subsidy:'Subsidies & tax', credits:'Credits', loan:'Loans & guarantees', equity:'Equity', support:'Programmes & accelerators', visa:'Founder visas' };
+const KIND_ONE = { grant:'Grant', subsidy:'Subsidy', credits:'Credits', loan:'Loan', equity:'Equity', support:'Programme', visa:'Visa' };
+const KIND_OF_TYPE = { Grant:'grant', Prize:'grant', Fellowship:'grant', Scholarship:'grant', Subsidy:'subsidy', 'Income support':'subsidy', 'Loan support':'loan', Credits:'credits' };
+const OI = { yes:'Open to Indian founders', relocate:'Must relocate', partner:'Needs a local partner', partly:'Partly open', no:'Local companies only' };
+const FLAG = { women:'Women-led', 'equity-groups':'SC/ST founders', veterans:'Ex-servicemen', 'students-only':'Students', ne:'North-East', 'for-incubators':'For incubators' };
+const MY_FLAGS = [['women','Woman founder or women-led'],['equity-groups','SC or ST founder'],['veterans','Ex-serviceman'],['students-only','Currently a student']];
+const NE = ['Arunachal Pradesh','Assam','Manipur','Meghalaya','Mizoram','Nagaland','Sikkim','Tripura'];
+const PERSONAL = ['women','equity-groups','veterans','students-only'];
+
+/* ---------- one list of everything ---------- */
+const PR = PROGS.map(r => ({id:r[0], list:r[1], sec:r[2], name:r[3], by:r[4], type:r[5], support:r[6], who:r[7], oi:r[8], oiText:r[9], state:r[10], doms:r[11].split(','), aud:r[12].split(','), flags:r[13] ? r[13].split(',') : [], kind:r[14], gid:r[15], url:r[16], lt:r[17]}));
+const grantHay = g => [g.name,g.provider,g.summary,g.where,g.type,g.amount,g.sector,...g.tags,...g.aud.map(a=>AUD[a])].join(' ');
+const progHay = p => [p.name, p.by, p.type, p.support, p.who, p.state, PSECS[p.list][p.sec], KIND[p.kind]].join(' ');
+const ITEMS = [
+  ...GRANTS.map(g => ({ uid:'g:'+g.id, src:'g', g, name:g.name, by:g.provider, region:g.region==='India'?'in':'gl', kind:KIND_OF_TYPE[g.type]||'grant',
+    aud:g.aud, doms:(GD[g.id]&&GD[g.id].length)?GD[g.id]:['*'], flags:[], state:'', oi:'yes', checked:true, hay:grantHay(g).toLowerCase(),
+    stageText:g.summary+' '+g.amountNote+' '+g.name })),
+  ...PR.filter(p => !p.gid || !GRANTS.some(g=>g.id===p.gid)).map(p => ({ uid:'p:'+p.id, src:'p', p, name:p.name, by:p.by, region:p.list, kind:p.kind,
+    aud:p.aud, doms:p.doms, flags:p.flags, state:p.state, oi:p.list==='gl' ? (p.oi||'yes') : 'yes', checked:false, hay:progHay(p).toLowerCase(),
+    stageText:p.name+' '+p.support+' '+p.who })),
+];
+const BY = Object.fromEntries(ITEMS.map(i => [i.uid, i]));
+const progFor = gid => PR.find(p => p.gid===gid);
+
+/* ---------- user state ---------- */
+const blankData = () => ({ prefs:{ who:null, sectors:[], stage:'proto', state:'', where:'All', kinds:[], flags:[] }, track:{}, ans:{}, docs:{}, onboarded:false });
+let U = blankData();
+const SES = { api:false, mode:'none', user:null, sync:'ok' };
+function normal(d){
+  const b = blankData(); d = d && typeof d==='object' ? d : {};
+  const out = { ...b, ...d, prefs:{ ...b.prefs, ...(d.prefs||{}) } };
+  ['sectors','kinds','flags'].forEach(k => { if (!Array.isArray(out.prefs[k])) out.prefs[k] = []; });
+  out.track = Object.fromEntries(Object.entries(out.track||{}).filter(([k]) => BY[k]));
+  return out;
+}
+const LKEY = 'hog3';
+const readLocal = () => { try { return JSON.parse(localStorage.getItem(LKEY)||'null'); } catch(e) { return null; } };
+const writeLocal = v => { try { v ? localStorage.setItem(LKEY, JSON.stringify(v)) : localStorage.removeItem(LKEY); } catch(e) {} };
+function legacy(){ // data saved by the older version of the site
+  try {
+    const a = JSON.parse(localStorage.getItem('hog2')||'null'), t = JSON.parse(localStorage.getItem('hog-track')||'{}')||{};
+    if (!a && !Object.keys(t).length) return null;
+    const d = blankData();
+    if (a){ d.prefs.who = a.intent || null; d.prefs.sectors = a.sectors||[]; d.prefs.stage = a.stage||'proto'; d.prefs.state = a.state||''; d.prefs.where = a.where||'All'; }
+    Object.entries(t).forEach(([id,v]) => { if (BY['g:'+id]) d.track['g:'+id] = {stage:v.stage||'interested', at:Date.now()}; });
+    d.ans = JSON.parse(localStorage.getItem('hog-elig')||'{}')||{}; d.docs = JSON.parse(localStorage.getItem('hog-docs')||'{}')||{};
+    return d;
+  } catch(e) { return null; }
+}
+let saveT = null;
+function save(){
+  if (SES.mode==='guest') { writeLocal({guest:true, data:U}); return; }
+  if (SES.mode!=='user') return;
+  setSync('busy'); clearTimeout(saveT);
+  saveT = setTimeout(async () => {
+    const r = await api('me', {method:'PUT', body:{data:U}});
+    if (r.ok) setSync('ok'); else if (r.status===401) { toast('You were logged out. Log in again to keep saving.'); logoutLocal(); } else { setSync('bad'); saveT = setTimeout(save, 5000); }
+  }, 600);
+}
+function setSync(s){ SES.sync = s; const el = $('#sync'); if (el) { el.className = 'sync ' + (s==='ok'?'':s); el.lastChild.textContent = s==='ok' ? 'All changes saved' : s==='busy' ? 'Saving…' : 'Couldn’t save, retrying'; } }
+async function api(path, o={}){
+  try {
+    const r = await fetch('/api/'+path, { method:o.method||'GET', headers:o.body?{'content-type':'application/json'}:{}, body:o.body?JSON.stringify(o.body):undefined, credentials:'same-origin' });
+    let j = {}; try { j = await r.json(); } catch(e) {}
+    return { ok:r.ok, status:r.status, j };
+  } catch(e) { return { ok:false, status:0, j:{ error:'No connection. Check your internet and try again.' } }; }
+}
 
 /* ---------- matching ---------- */
-function pseudo(){
-  if (A.intent!=='startup' || !A.sectors.length) return null;
-  return { name:'', domains:A.sectors, stage:A.stage, state:A.state, flags:[], entity:'pvt', amount:'m', money:['loans','equity'], abroad:A.where!=='India' };
+const P = () => U.prefs;
+const textHit = (it, q) => { const w = (q||'').toLowerCase().split(/\s+/).filter(Boolean); return !w.length || w.every(x => it.hay.includes(x)); };
+function fitOf(it, ignoreKinds){
+  const p = P(); if (!p.who) return {s:0, tier:'', why:[]};
+  const flags = p.who==='student' ? [...new Set([...p.flags,'students-only'])] : p.flags;
+  if (p.who!=='all' && !it.aud.includes(p.who)) return null;
+  if (p.where==='India' && it.region!=='in') return null;
+  if (p.where==='Global' && it.region!=='gl') return null;
+  if (!ignoreKinds && p.kinds.length && !p.kinds.includes(it.kind)) return null;
+  if (it.flags.includes('for-incubators')) return null;
+  for (const f of PERSONAL) if (it.flags.includes(f) && !flags.includes(f)) return null;
+  if (it.flags.includes('ne') && !NE.includes(p.state)) return null;
+  if (it.state && it.state!==p.state) return null;
+  if (it.oi==='no') return null;
+  if (it.src==='g' && it.g.type==='Income support' && p.who!=='farmer') return null;
+  const why = []; let s = 0;
+  if (p.who==='startup' && p.sectors.length){
+    const hit = it.doms.filter(d => p.sectors.includes(d));
+    if (hit.length){ s += 30 + 6*(hit.length-1); why.push('Built for ' + hit.map(d=>DOMAINS[d]).join(' and ')); }
+    else if (it.doms.includes('*')) { s += 16; why.push('Open to any sector'); }
+    else return null;
+  } else s += 20;
+  s += ({grant:12, credits:6, subsidy:6, support:3, equity:EARLY.includes(p.stage)?2:8, loan:0, visa:-4})[it.kind] || 0;
+  if (p.who==='startup'){
+    const early = EARLY.includes(p.stage), t = it.stageText.toLowerCase();
+    if (early ? /seed|idea|prototyp|poc|proof|pre-seed|ignition|early|pre-incub/.test(t) : /scale|growth|series|venture debt|expan|revenue|market/.test(t)) { s += 10; why.push(`Aimed at the ${STAGE_SHORT[p.stage].toLowerCase()} stage`); }
+  }
+  if (it.state){ s += 10; why.push('Only for ' + it.state); }
+  it.flags.filter(f => PERSONAL.includes(f) && f!=='students-only').forEach(f => { s += 8; why.push('Reserved for ' + FLAG[f].toLowerCase()); });
+  if (it.checked){ s += 6; why.push('Checked against the official page'); }
+  if (it.src==='g' && it.g.status==='open') { s += 6; why.push('Open now'); }
+  if (it.oi==='relocate') { s -= 8; why.push('You’d need to relocate'); }
+  if (it.oi==='partner' || it.oi==='partly') s -= 4;
+  return { s, tier: s>=50 ? 'Strong fit' : s>=38 ? 'Good fit' : '', why };
 }
-function scoreG(g){ const p = pseudo(); if (!p) return null; const keep = PROFILE; PROFILE = p; const m = scoreItem({kind:'grant', g, domains:GD[g.id]||[]}); PROFILE = keep; return m; }
-const inWhere = g => A.where==='All' || g.region===A.where;
-const forIntent = g => !A.intent || A.intent==='all' || g.aud.includes(A.intent);
-const isOpen = g => g.status==='open' || g.status==='rolling';
-const baseList = skipType => GRANTS.filter(g => inWhere(g) && forIntent(g) && (!A.openOnly || isOpen(g)) && (skipType || !A.types.size || A.types.has(g.type)) && textHit(grantHay(g)));
-const soonKey = g => { const d = daysLeft(g); if (g.status==='open') return d===null ? 400 : d; if (g.status==='rolling') return 500; return 900 + (d||0); };
-function results(){
-  const list = baseList(false).map(g => ({g, m:scoreG(g)}));
-  const by = {
-    fit: (a,b) => ((b.m?b.m.s:-1) - (a.m?a.m.s:-1)) || (soonKey(a.g) - soonKey(b.g)) || (b.g.inr - a.g.inr),
-    soon: (a,b) => soonKey(a.g) - soonKey(b.g) || (b.g.inr - a.g.inr),
-    big: (a,b) => (b.g.inr - a.g.inr) || (soonKey(a.g) - soonKey(b.g)) };
-  return list.sort(by[A.sort] || by.fit);
-}
+let FIT = new Map();
+function recompute(){ FIT = new Map(ITEMS.map(it => [it.uid, fitOf(it)])); }
+const mine = (region, q) => ITEMS.filter(it => FIT.get(it.uid) && (!region || it.region===region) && textHit(it, q))
+  .sort((a,b) => FIT.get(b.uid).s - FIT.get(a.uid).s || (b.checked - a.checked) || (a.region===b.region ? 0 : a.region==='in' ? -1 : 1));
+const countMine = region => ITEMS.reduce((n,it) => n + (FIT.get(it.uid) && it.region===region ? 1 : 0), 0);
+
+/* ---------- grant helpers ---------- */
 const statusOf = g => { const d = daysLeft(g);
   if (g.status==='open' && d!==null && d<=30) return {c:'st-soon', l: d<=0 ? 'Closes today' : `Closes in ${plural(d,'day')}`};
   if (g.status==='open') return {c:'st-open', l:'Open now'};
   if (g.status==='rolling') return {c:'st-roll', l:'Apply any time'};
   return {c:'st-later', l:'Opens later'}; };
-const saveBtn = g => { const on = !!TRACK[g.id]; return `<button class="save" data-save="${g.id}" aria-pressed="${on}" aria-label="${on?'Remove':'Save'} ${esc(g.name)}">${bm}</button>`; };
+const soonList = pool => { const dated = pool.filter(it => it.src==='g' && it.g.status==='open' && daysLeft(it.g)!==null && daysLeft(it.g)>=0).sort((a,b)=>daysLeft(a.g)-daysLeft(b.g));
+  const roll = pool.filter(it => it.src==='g' && it.g.status==='rolling').sort((a,b)=>b.g.inr-a.g.inr); return [...dated, ...roll]; };
+function linkFor(it, asBtn){
+  const p = it.p, cls = asBtn ? 'btn btn-ink' : 'lnk', label = t => `${t} ${ext}<span class="sr"> for ${esc(p.name)}</span>`;
+  if (p.lt==='p') return `<a class="${cls}" href="${esc(p.url)}" target="_blank" rel="noopener">${label('Programme page')}</a>`;
+  if (p.lt==='o') return `<a class="${cls}" href="${esc(p.url)}" target="_blank" rel="noopener">${label('Official site')}</a>`;
+  if (p.lt==='d') return `<a class="${cls}" href="https://www.google.com/search?q=${encodeURIComponent('"'+p.name.replace(/\s*\(.*?\)/g,'')+'" site:'+p.url)}" target="_blank" rel="noopener">${label('Find it on '+esc(p.url))}</a>`;
+  return `<a class="${asBtn?'btn btn-line':'lnk dim'}" href="https://www.google.com/search?q=${encodeURIComponent(p.name+' '+(p.by||'')+' official')}" target="_blank" rel="noopener">${label('Search for the official page')}</a>`;
+}
+const whoText = w => /^[A-Z][a-z]/.test(w) ? w.charAt(0).toLowerCase()+w.slice(1) : w;
 
-/* ---------- render: finder ---------- */
-function renderFinder(){
-  const count = k => GRANTS.filter(g => inWhere(g) && (k==='all' || g.aud.includes(k))).length;
-  $('#intents').innerHTML = INTENTS.map(o => `<button class="intent" data-intent="${o.k}" aria-pressed="${A.intent===o.k}">
-      <span class="tick" aria-hidden="true">${check}</span>
-      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${o.ic}</svg></span>
-      <span><b>${esc(o.t)}</b><br><small>${esc(o.s)}</small></span></button>`).join('');
-  $('#startupQ').hidden = A.intent!=='startup';
-  $('#sectors').innerHTML = Object.entries(DOMAINS).map(([k,v]) => `<button class="chip" data-sector="${k}" aria-pressed="${A.sectors.includes(k)}">${esc(v)}</button>`).join('');
-  $('#stage').innerHTML = Object.entries(STAGE_SHORT).map(([k,v]) => `<button data-stage="${k}" aria-pressed="${A.stage===k}">${v}</button>`).join('');
-  $('#state').innerHTML = `<option value="">Any state</option>` + STATES.filter(s=>s!=='Outside India').map(s => `<option ${s===A.state?'selected':''}>${esc(s)}</option>`).join('');
-  $$('#where button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w===A.where));
-  $('#n1').classList.toggle('done', !!A.intent); $('#n2').classList.toggle('done', !!A.intent);
-  $('#lede').textContent = `${GRANTS.length} checked grants and ${(PR.length + INST.length).toLocaleString('en-IN')} more programmes and funders from India and abroad. Answer two quick questions and we’ll sort them for you.`;
-}
-
-/* ---------- render: results ---------- */
-function render(){
-  renderFinder();
-  const R = results();
-  const who = A.intent ? PHRASE[A.intent] : 'everyone';
-  $('#resTitle').innerHTML = R.length ? `<span class="n tnum">${R.length}</span> ${R.length===1?'grant':'grants'} for ${esc(who)} ${esc(WHERE_PHRASE[A.where])}` : `No checked grants match`;
-  const p = pseudo();
-  $('#resSub').textContent = p ? `Ranked for ${A.sectors.map(k=>DOMAINS[k]).join(' and ')} at the ${STAGE_SHORT[A.stage].toLowerCase()} stage. Tap any grant to check if you qualify.`
-    : A.intent==='startup' ? 'Pick your sector above and we’ll rank these by fit.' : 'Checked against official sources. Tap any grant to check if you qualify.';
-  $('#sort').value = A.sort;
-  // filters
-  const base = baseList(true);
-  const types = TYPES.filter(t => base.some(g=>g.type===t) || A.types.has(t));
-  $('#filters').innerHTML = `<button class="toggle" id="openOnly" aria-pressed="${A.openOnly}"><i aria-hidden="true"></i>Open now</button>` +
-    (types.length > 1 ? types.map(t => `<button class="chip" data-type="${esc(t)}" aria-pressed="${A.types.has(t)}">${esc(FUND[t].plural)} <span class="c">${base.filter(g=>g.type===t).length}</span></button>`).join('') : '');
-  // list
-  const shown = R.slice(0, A.shown);
-  $('#list').innerHTML = shown.map(({g,m}, i) => { const st = statusOf(g); const good = m && m.tier!=='Worth a look';
-    return `<li class="item" data-open="${g.id}" style="animation-delay:${Math.min(i,8)*25}ms">
-      <div class="c1"><button class="nm" data-open="${g.id}">${esc(g.name)}</button>${good?`<span class="fit">${esc(m.tier)}</span>`:''}
-        <div class="by">${esc(g.provider)}</div>
-        <div class="who">${person}<span>${esc(g.elig[0])}</span></div></div>
-      <div class="c2 amt">${esc(g.amount)}<small>${esc(g.type)}</small></div>
-      <div class="c3"><span class="st ${st.c}">${st.l}</span><span class="when">${esc(g.short)}</span></div>
-      <div class="c4">${saveBtn(g)}</div></li>`; }).join('');
-  const left = R.length - shown.length;
-  $('#moreBtn').hidden = left <= 0; $('#moreBtn').textContent = `Show ${Math.min(left, 6)} more`;
-  $('#empty').innerHTML = R.length ? '' : emptyHtml();
-  renderAlso(); renderRail();
-  $('#savedN').textContent = Object.keys(TRACK).length; $('#savedN').classList.toggle('z', !Object.keys(TRACK).length);
-  $('#searchF').classList.toggle('has', !!S.q);
-  wire(); keepA();
-}
-function emptyHtml(){
-  const opts = [];
-  const tryCount = fn => { const keep = {...A, types:new Set(A.types)}, kq = S.q; fn(); const n = baseList(false).length; Object.assign(A, keep); S.q = kq; return n; };
-  if (S.q) opts.push(['q', `Clear “${S.q}”`, tryCount(()=>{ S.q=''; })]);
-  if (A.types.size) opts.push(['types', 'Show every kind of money', tryCount(()=>{ A.types = new Set(); })]);
-  if (A.openOnly) opts.push(['open', 'Include ones that open later', tryCount(()=>{ A.openOnly = false; })]);
-  if (A.where!=='All') opts.push(['where', 'Look in India and abroad', tryCount(()=>{ A.where = 'All'; })]);
-  if (A.intent && A.intent!=='all') opts.push(['intent', 'Show every kind of applicant', tryCount(()=>{ A.intent = 'all'; })]);
-  const ok = opts.filter(o=>o[2]>0);
-  return `<div class="empty"><h3>Nothing matches yet</h3><p>${ok.length ? 'Try one of these. The number shows how many you’d see.' : 'Try a broader word, like a sector or a state.'}</p>
-    <div class="chips">${ok.map(o=>`<button class="chip" data-fix="${o[0]}">${esc(o[1])} <span class="c">${o[2]}</span></button>`).join('')}</div></div>`;
-}
-function renderRail(){
-  const pool = GRANTS.filter(g => inWhere(g) && forIntent(g));
-  const dated = pool.filter(g => g.status==='open' && daysLeft(g)!==null && daysLeft(g)>=0).sort((a,b)=>daysLeft(a)-daysLeft(b));
-  const roll = pool.filter(g => g.status==='rolling').sort((a,b)=>b.inr-a.inr);
-  const rows = [...dated, ...roll].slice(0,4);
-  $('#soon').innerHTML = rows.length ? rows.map(g => { const d = daysLeft(g);
-    return `<li><button data-open="${g.id}"><span class="d tnum ${d!==null&&d<=14?'hot':''}">${d!==null?d:'Any'}<small>${d!==null?(d===1?'day left':'days left'):'time'}</small></span><span><span class="t block">${esc(g.name)}</span><span class="s">${esc(g.amount)}</span></span></button></li>`; }).join('')
-    : `<li class="s" style="color:var(--muted);font-size:.9rem">Nothing with a date right now.</li>`;
-  const ids = Object.keys(TRACK);
-  $('#savedCard').innerHTML = ids.length
-    ? `<h3>Saved <span style="color:var(--muted);font-weight:500">${ids.length}</span></h3><ul class="soon">${GRANTS.filter(g=>TRACK[g.id]).slice(0,3).map(g=>`<li><button data-open="${g.id}" style="grid-template-columns:minmax(0,1fr)"><span><span class="t block">${esc(g.name)}</span><span class="s">${esc(WSTAGES.find(w=>w[0]===TRACK[g.id].stage)[1])}</span></span></button></li>`).join('')}</ul><button class="btn btn-line" style="margin-top:.8rem;width:100%" data-saved>Open saved</button>`
-    : `<h3>Saved</h3><p class="trust" style="margin:0">Tap the bookmark on any grant to keep it here and track it from first look to award.</p>`;
+/* ---------- row ---------- */
+function row(it){
+  const m = FIT.get(it.uid), on = !!U.track[it.uid];
+  const badge = m && m.tier ? `<span class="fit ${m.tier==='Strong fit'?'strong':''}">${m.tier}</span>` : '';
+  const tags = [], p = it.p;
+  if (it.checked) tags.push(`<span class="ok">Checked</span>`);
+  tags.push(`<span>${it.region==='in' ? 'India' : 'Abroad'}</span>`);
+  if (it.state) tags.push(`<span>${esc(it.state)}</span>`);
+  if (it.src==='p' && it.region==='gl') tags.push(`<span class="oi-${p.oi||'yes'}">${esc(p.oiText && !/^Yes$/.test(p.oiText) ? p.oiText : OI[p.oi||'yes'])}</span>`);
+  it.flags.filter(f => FLAG[f] && f!=='for-incubators').forEach(f => tags.push(`<span>${esc(FLAG[f])}</span>`));
+  let right, sub;
+  if (it.src==='g'){ const g = it.g, st = statusOf(g); sub = g.summary;
+    right = `<div class="amt">${esc(g.amount)}<small>${esc(g.type)}</small></div><span class="st ${st.c}">${st.l}</span>`; }
+  else { sub = p.support; right = `<div class="amt" style="font-size:1rem">${esc(KIND_ONE[it.kind])}<small>${esc(p.type)}</small></div>`; }
+  return `<li class="op" data-open="${it.uid}">
+    <div class="m"><button class="nm" data-open="${it.uid}">${esc(it.name)}</button>${badge}<p class="by">${esc(it.by)}</p><p class="sp">${esc(sub)}</p><div class="tg">${tags.join('')}</div></div>
+    <div class="r">${right}</div>
+    <button class="save" data-save="${it.uid}" aria-pressed="${on}" aria-label="${on?'Remove':'Save'} ${esc(it.name)}">${bm}</button></li>`;
 }
 
-/* ---------- sheet ---------- */
+/* ---------- preference controls (shared by setup and profile) ---------- */
+const cardBtn = (o, attr, on) => `<button class="intent" ${attr} aria-pressed="${on}"><span class="ic">${svg(o.ic,22,1.8)}</span><span><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span></button>`;
+const C = {
+  who: () => `<div class="intents">${WHO.map(o => cardBtn(o, `data-pref="who" data-v="${o.k}"`, P().who===o.k)).join('')}</div>`,
+  sectors: () => `<div class="chips">${Object.entries(DOMAINS).map(([k,v]) => `<button class="chip" data-pref="sectors" data-v="${k}" aria-pressed="${P().sectors.includes(k)}">${esc(v)}</button>`).join('')}</div>`,
+  stage: () => `<div class="seg" role="group" aria-label="Stage">${Object.entries(STAGE_SHORT).map(([k,v]) => `<button data-pref="stage" data-v="${k}" aria-pressed="${P().stage===k}">${v}</button>`).join('')}</div>`,
+  state: id => `<label class="sr" for="${id}">State</label><select class="sel" id="${id}" data-pref="state"><option value="">Not in India, or skip</option>${STATES.filter(s=>s!=='Outside India').map(s => `<option ${s===P().state?'selected':''}>${esc(s)}</option>`).join('')}</select>`,
+  where: () => `<div class="intents where">${WHERE.map(o => cardBtn(o, `data-pref="where" data-v="${o.k}"`, P().where===o.k)).join('')}</div>`,
+  kinds: () => { const n = k => ITEMS.filter(it => it.kind===k && fitOf(it, true)).length;
+    return `<div class="chips"><button class="chip" data-pref="kinds" data-v="" aria-pressed="${!P().kinds.length}">Any kind</button>${Object.entries(KIND).map(([k,v]) => `<button class="chip" data-pref="kinds" data-v="${k}" aria-pressed="${P().kinds.includes(k)}">${esc(v)} <span class="c">${n(k)}</span></button>`).join('')}</div>`; },
+  flags: () => `<div class="chips">${MY_FLAGS.map(([k,v]) => `<button class="chip" data-pref="flags" data-v="${k}" aria-pressed="${P().flags.includes(k)}">${esc(v)}</button>`).join('')}</div>`,
+};
+function setPref(k, v){
+  const p = P();
+  if (k==='who' || k==='stage' || k==='where' || k==='state') p[k] = v;
+  if (k==='sectors') p.sectors = p.sectors.includes(v) ? p.sectors.filter(x=>x!==v) : [...p.sectors, v].slice(-2);
+  if (k==='kinds') p.kinds = !v ? [] : p.kinds.includes(v) ? p.kinds.filter(x=>x!==v) : [...p.kinds, v];
+  if (k==='flags') p.flags = p.flags.includes(v) ? p.flags.filter(x=>x!==v) : [...p.flags, v];
+  recompute(); save();
+}
+
+/* ---------- screens ---------- */
+function show(id){ ['#v-boot','#v-land','#v-onb','#v-app'].forEach(s => $(s).hidden = s!==id); }
+function keepFocus(fn){
+  const a = document.activeElement, id = a && a.id, pos = a && a.selectionStart;
+  fn();
+  if (id){ const el = document.getElementById(id); if (el && el!==a){ el.focus({preventScroll:true}); try { if (pos!=null) el.setSelectionRange(pos,pos); } catch(e) {} } }
+}
+
+/* landing */
+const L = { tab:'signup', err:'', busy:false };
+function renderLand(){
+  const peek = ['sisfs','big','thiel'].map(id => GRANTS.find(g=>g.id===id)).filter(Boolean);
+  const total = ITEMS.length + INST.length;
+  $('#v-land').innerHTML = `<div class="land-l">
+      <a class="logo" href="#" aria-label="House of Grants"><i aria-hidden="true">H</i>House of Grants</a>
+      <h1>Funding that fits you, in India and abroad.</h1>
+      <p class="lede">${total.toLocaleString('en-IN')} grants, schemes, accelerators and funders in one place. Tell us about yourself once and we rank them for you, then keep your shortlist and deadlines together.</p>
+      <ol class="how">
+        <li><span><b>Make an account</b><span>Your preferences and saved grants follow you to any device.</span></span></li>
+        <li><span><b>Answer four questions</b><span>Who you are, your sector and stage, where you want funding, what kind of money.</span></span></li>
+        <li><span><b>Work through your matches</b><span>India and abroad, ranked by fit. Save, check eligibility and track each one to the award.</span></span></li>
+      </ol>
+      <div class="peek" aria-label="Examples from the list">${peek.map(g => `<div><span><b>${esc(g.name)}</b><small>${esc(g.provider)}</small></span><em>${esc(g.amount.replace(/^Up to /,''))}</em></div>`).join('')}</div>
+    </div>
+    <div class="auth">
+      <div class="seg" role="tablist" aria-label="Account"><button role="tab" data-ltab="signup" aria-pressed="${L.tab==='signup'}" aria-selected="${L.tab==='signup'}">Sign up</button><button role="tab" data-ltab="login" aria-pressed="${L.tab==='login'}" aria-selected="${L.tab==='login'}">Log in</button></div>
+      <h2>${L.tab==='signup' ? 'Create your account' : 'Welcome back'}</h2>
+      <p class="sub">${L.tab==='signup' ? 'Free. Takes a minute, then four quick questions.' : 'Log in to see your matches and saved grants.'}</p>
+      ${SES.api ? `<form id="authF" novalidate>
+        ${L.tab==='signup' ? `<div class="field"><label for="aName">Your name</label><input class="inp" id="aName" autocomplete="name" maxlength="60" placeholder="Andy"></div>` : ''}
+        <div class="field"><label for="aEmail">Email</label><input class="inp" id="aEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="aPw">Password</label><div class="pw"><input class="inp" id="aPw" type="password" autocomplete="${L.tab==='signup'?'new-password':'current-password'}" required minlength="8" placeholder="${L.tab==='signup'?'At least 8 characters':''}" style="padding-right:4.5rem"><button type="button" id="pwT">Show</button></div></div>
+        ${L.err ? `<p class="err" role="alert">${esc(L.err)}</p>` : ''}
+        <button class="btn btn-ink" type="submit" ${L.busy?'disabled':''}>${L.busy ? 'One moment…' : L.tab==='signup' ? 'Create account' : 'Log in'}</button>
+      </form>` : `<p class="note">Accounts work on the live site, house-of-grants.vercel.app. Here you can look around as a guest; your choices stay in this browser.</p>`}
+      <div class="alt">Just looking? <button class="lnk" data-guest>Continue without an account</button></div>
+    </div>`;
+  const f = $('#authF'); if (!f) return;
+  f.onsubmit = async e => { e.preventDefault(); if (L.busy) return;
+    const email = $('#aEmail').value.trim(), password = $('#aPw').value, name = $('#aName') ? $('#aName').value.trim() : '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { L.err = 'Enter a valid email address.'; return keepFocus(renderLand); }
+    if (password.length < 8) { L.err = L.tab==='signup' ? 'Use a password of at least 8 characters.' : 'Enter your password.'; return keepFocus(renderLand); }
+    L.busy = true; L.err = ''; renderLand(); $('#aEmail').value = email; $('#aPw').value = password; if ($('#aName')) $('#aName').value = name;
+    const r = await api(L.tab, {method:'POST', body:{name, email, password}});
+    L.busy = false;
+    if (!r.ok){ L.err = r.j.error || 'Something went wrong. Try again.'; renderLand(); $('#aEmail').value = email; if ($('#aName')) $('#aName').value = name; $('#aPw').focus(); return; }
+    signedIn(r.j.user, L.tab==='signup');
+  };
+  $('#pwT').onclick = () => { const i = $('#aPw'); i.type = i.type==='password' ? 'text' : 'password'; $('#pwT').textContent = i.type==='password' ? 'Show' : 'Hide'; };
+}
+
+/* onboarding */
+const O = { step:0 };
+const STEPS = [
+  { t:'What are you looking for funding for?', h:'This decides which lists we search. You can change it any time.', body:() => C.who(), ok:() => !!P().who },
+  { t:'Tell us a little more', h:'We use this to rank by fit and to hide schemes you can’t apply for.', body:() => `
+      ${P().who==='startup' ? `<div class="blk"><p>Your sector <small>(up to two)</small></p>${C.sectors()}</div><div class="blk"><p>Stage</p>${C.stage()}</div>` : ''}
+      <div class="blk"><p>Where you’re based <small>(unlocks state schemes)</small></p>${C.state('oState')}</div>
+      <div class="blk"><p>Any of these true for you? <small>(optional, unlocks reserved schemes)</small></p>${C.flags()}</div>`, ok:() => P().who!=='startup' || P().sectors.length>0, need:'Pick at least one sector.' },
+  { t:'Where do you want funding from?', h:'International programmes say whether Indian founders can apply. We hide the ones that are local-only.', body:() => C.where(), ok:() => true },
+  { t:'What kind of money?', h:'Leave it on “Any kind” to see everything. Numbers show how many match so far.', body:() => C.kinds(), ok:() => true },
+];
+function renderOnb(){
+  const st = STEPS[O.step], n = mine().length, last = O.step===STEPS.length-1;
+  $('#v-onb').innerHTML = `<div class="onb-top"><span class="logo"><i aria-hidden="true">H</i>House of Grants</span>${SES.mode==='user' ? `<span style="color:var(--muted);font-size:.92rem">${esc(SES.user.email)}</span>` : `<button class="lnk dim" data-go="land">Sign up instead</button>`}</div>
+    <div class="prog" aria-hidden="true">${STEPS.map((_,i) => `<i class="${i<=O.step?'on':''}"></i>`).join('')}</div>
+    <section class="onb-c" aria-labelledby="onbH"><p class="k">Step ${O.step+1} of ${STEPS.length}</p><h1 id="onbH">${esc(st.t)}</h1><p class="h">${esc(st.h)}</p>${st.body()}</section>
+    <div class="onb-foot">
+      <span>${O.step ? `<button class="btn btn-line" data-onb="back">Back</button>` : ''}</span>
+      <span class="live" aria-live="polite">${P().who ? `<b class="tnum">${n.toLocaleString('en-IN')}</b> match so far` : ''}</span>
+      <button class="btn ${last?'btn-gold':'btn-ink'}" data-onb="next" ${st.ok()?'':'disabled'}>${last ? 'Show my matches' : 'Continue'}</button>
+    </div>`;
+  if (!st.ok() && st.need) $('.onb-foot .live').innerHTML = esc(st.need);
+}
+
+/* app shell */
+const VIEWS = [
+  ['home','For you','<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>'],
+  ['india','India','<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/>'],
+  ['abroad','Abroad','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'],
+  ['saved','Saved','<path d="M6 3h12v18l-6-4-6 4z"/>'],
+  ['profile','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'],
+];
+const R = { view:'home', q:'' };
+function go(v){ if (location.hash !== '#/'+v) location.hash = '#/'+v; else route(); }
+function route(){
+  const h = location.hash;
+  const gm = h.match(/^#g\/([\w-]+)/); if (gm && BY['g:'+gm[1]]) { if ($('#v-app').hidden) return; R.view = R.view || 'home'; renderApp(); return openItem('g:'+gm[1]); }
+  const m = h.match(/^#\/(\w+)/); const v = m ? m[1] : 'home';
+  R.view = VIEWS.some(x => x[0]===v) || v==='search' ? v : 'home';
+  if ($('#v-app').hidden) return;
+  renderApp(); $('#view').focus({preventScroll:true}); scrollTo(0,0);
+}
+function renderApp(){
+  const counts = { india:countMine('in'), abroad:countMine('gl'), saved:Object.keys(U.track).length };
+  const navItem = ([k,l,ic], cls) => `<a href="#/${k}" ${R.view===k?'aria-current="page"':''}>${svg(ic,cls?20:18)}<span>${l}</span>${!cls && counts[k]!=null ? `<span class="c tnum">${counts[k].toLocaleString('en-IN')}</span>` : ''}</a>`;
+  $('#nav').innerHTML = VIEWS.map(v => navItem(v)).join('');
+  $('#tabbar').innerHTML = VIEWS.map(v => navItem(v, true)).join('');
+  const nm = SES.mode==='user' ? (SES.user.name || SES.user.email.split('@')[0]) : 'Guest';
+  $('#me').innerHTML = SES.mode==='user'
+    ? `<b>${esc(nm)}</b><span>${esc(SES.user.email)}</span><div class="sync" id="sync"><i></i><span></span></div>`
+    : `<b>Guest</b><span>Saved in this browser only</span>${SES.api ? `<button class="btn btn-ink btn-sm" style="margin-top:.7rem;width:100%" data-go="signup">Create account</button>` : ''}`;
+  if (SES.mode==='user') setSync(SES.sync);
+  $('#topR').innerHTML = SES.mode==='user' ? '' : (SES.api ? `<button class="btn btn-ink btn-sm" data-go="signup">Sign up</button>` : '');
+  $('#tsF').classList.toggle('has', !!R.q);
+  keepFocus(() => { $('#view').innerHTML = ({home:vHome, india:()=>vBrowse('in'), abroad:()=>vBrowse('gl'), saved:vSaved, profile:vProfile, search:vSearch})[R.view](); });
+  document.title = (R.view==='home' ? '' : (VIEWS.find(v=>v[0]===R.view)||['','Search'])[1] + ' · ') + 'House of Grants';
+}
+const firstName = () => SES.mode==='user' ? ((SES.user.name||'').split(' ')[0] || '') : '';
+function prefLine(){
+  const p = P(); if (!p.who) return 'Answer a few questions so we can rank funding for you.';
+  const bits = [WHO_LINE[p.who]];
+  if (p.who==='startup' && p.sectors.length) bits[0] += ' in ' + p.sectors.map(k=>DOMAINS[k]).join(' and ') + ', ' + STAGE_SHORT[p.stage].toLowerCase() + ' stage';
+  if (p.state) bits.push('based in ' + p.state);
+  bits.push('looking ' + (p.where==='All' ? 'in India and abroad' : p.where==='India' ? 'in India' : 'abroad'));
+  if (p.kinds.length) bits.push(p.kinds.map(k=>KIND[k].toLowerCase()).join(', ') + ' only');
+  return bits.join(', ') + '.';
+}
+
+/* views */
+function vHome(){
+  const all = mine(), ni = countMine('in'), ng = countMine('gl'), saved = Object.keys(U.track).length;
+  const soon = soonList(all.filter(it => it.src==='g')), soon30 = soon.filter(it => it.g.status==='open' && daysLeft(it.g)<=30).length;
+  const top = all.slice(0, 8);
+  const hi = firstName();
+  const tile = (href, n, l, hot) => `<a class="tile ${hot?'hot':''}" href="#/${href}"><b class="tnum">${n.toLocaleString('en-IN')}</b><span>${l}</span></a>`;
+  const stages = WSTAGES.map(([k,l]) => [k, l, Object.values(U.track).filter(t=>t.stage===k).length]).filter(s => s[2]);
+  return `<div class="vh"><div><h1>${hi ? `Hi ${esc(hi)}, here’s your shortlist` : 'Your matches'}</h1><p>${esc(prefLine())} <a class="lnk" href="#/profile">Edit</a></p></div></div>
+    <div class="tiles">
+      ${tile('india', ni, P().where==='Global' ? 'In India (not in your search)' : 'Matches in India')}
+      ${tile('abroad', ng, P().where==='India' ? 'Abroad (not in your search)' : 'Matches abroad')}
+      ${tile('home" data-scroll="soon', soon30, 'Closing in 30 days', soon30>0)}
+      ${tile('saved', saved, 'Saved to work on')}
+    </div>
+    <div class="cols"><section aria-labelledby="topH">
+      <div class="h2"><h2 id="topH">Best matches</h2>${all.length > 8 ? `<span><a class="lnk" href="#/${P().where==='Global'?'abroad':'india'}">See all</a></span>` : ''}</div>
+      ${top.length ? `<ol class="list">${top.map(row).join('')}</ol>
+        <p style="color:var(--muted);font-size:.92rem;margin:1rem 0 0">${plural(all.length,'programme')} match you in total. ${ni && P().where!=='Global' ? `<a class="lnk" href="#/india">${plural(ni,'match','matches')} in India</a>` : ''} ${ng && P().where!=='India' ? `<a class="lnk" href="#/abroad" style="margin-left:.6rem">${plural(ng,'match','matches')} abroad</a>` : ''}</p>`
+        : `<div class="empty"><h3>Nothing matches these preferences</h3><p>Widen them a little, for example look abroad too or allow any kind of money.</p><a class="btn btn-ink" href="#/profile">Edit preferences</a></div>`}
+    </section>
+    <aside class="rail" aria-label="At a glance">
+      <div class="card" id="soon"><h3>Deadlines</h3><ul class="soon">${soon.slice(0,4).map(it => { const d = daysLeft(it.g); const dated = it.g.status==='open' && d!==null;
+        return `<li><button data-open="${it.uid}"><span class="d tnum ${dated&&d<=14?'hot':''}">${dated?d:'Any'}<small>${dated?(d===1?'day left':'days left'):'time'}</small></span><span><span class="t">${esc(it.name)}</span><span class="s">${esc(it.g.amount)}</span></span></button></li>`; }).join('') || '<li class="s" style="color:var(--muted);font-size:.9rem">No dated deadlines in your matches right now.</li>'}</ul></div>
+      <div class="card"><h3>Your applications</h3>${stages.length ? `<div class="pipe">${stages.map(([k,l,n]) => `<a href="#/saved"><span>${esc(l)}</span><b class="tnum">${n}</b><span class="bar"><i style="width:${Math.max(8, n/saved*100)}%"></i></span></a>`).join('')}</div>`
+        : `<p class="trust" style="margin:0">Tap the bookmark on anything to save it, then move it from “Interested” to “Awarded” as you go.</p>`}</div>
+      <div class="card trust">Items marked <b>Checked</b> were verified against the official page on ${esc(CHECKED)}. The rest come from the December 2026 India and international lists and link to an official page or portal. Confirm amounts and dates before you apply.</div>
+    </aside></div>`;
+}
+
+const B = { in:{scope:'mine', q:'', kind:'', state:'', limit:20, open:new Set(), more:new Set()}, gl:{scope:'mine', q:'', kind:'', oi:'open', limit:20, open:new Set(), more:new Set()} };
+function vBrowse(reg){
+  const b = B[reg], isIn = reg==='in';
+  const allR = ITEMS.filter(it => it.region===reg), mineR = allR.filter(it => FIT.get(it.uid));
+  if (!P().who && b.scope==='mine') b.scope = 'all';
+  let pool = b.scope==='mine' ? mine(reg, b.q) : allR.filter(it => textHit(it, b.q));
+  if (b.scope==='all' && isIn && b.state) pool = pool.filter(it => !it.state || it.state===b.state);
+  if (b.scope==='all' && !isIn && b.oi==='open') pool = pool.filter(it => it.oi!=='no');
+  const kinds = Object.keys(KIND).map(k => [k, pool.filter(it => it.kind===k).length]).filter(k => k[1] || b.kind===k);
+  if (b.kind) pool = pool.filter(it => it.kind===b.kind);
+  const scopes = [['mine','Your matches', mineR.length], ['all','Everything', allR.length]]; if (!isIn) scopes.push(['funders','Global funders', INST.length]);
+  const head = `<div class="vh"><div><h1>${isIn ? 'India' : 'Abroad'}</h1><p>${isIn ? 'Central and state schemes, DST and BIRAC grants, incubator seed funds, bank schemes and more.' : 'International grants, prizes, accelerators, credits and founder visas, plus the big global funders.'} ${P().who ? `${plural(mineR.length,'programme')} of ${allR.length.toLocaleString('en-IN')} fit your preferences.` : ''}</p></div></div>`;
+  const scopeBar = `<div class="seg" role="group" aria-label="Show">${scopes.map(([k,l,n]) => `<button data-bscope="${reg}:${k}" aria-pressed="${b.scope===k}">${l}<span class="c tnum">${n.toLocaleString('en-IN')}</span></button>`).join('')}</div>`;
+  if (b.scope==='funders'){
+    const groups = Object.keys(INST_CATS).map(c => [INST_CATS[c], INST.filter(x => x[0]===c && (!b.q || x.join(' ').toLowerCase().includes(b.q.toLowerCase()))), INST_NOTE[c]]).filter(g => g[1].length);
+    return head + `<div class="tools"><div class="row">${scopeBar}</div><div class="row">${bSearch(reg)}</div></div>
+      <p class="count">Development banks, foundations and impact funds that back larger projects, usually through partners rather than open calls.</p>
+      ${groups.map(([t, xs, note]) => grp(reg, t, xs.map(x => `<li><div><p class="pn">${esc(x[1])}</p><p class="k">${esc(x[2])}</p><p class="sp">${esc(x[3])}</p></div>${x[5]==='s' ? `<a class="lnk dim" href="https://www.google.com/search?q=${encodeURIComponent(x[1]+' official')}" target="_blank" rel="noopener">Search ${ext}</a>` : `<a class="lnk" href="${esc(/^https?:/.test(x[4])?x[4]:'https://'+x[4])}" target="_blank" rel="noopener">Official site ${ext}</a>`}</li>`), note, 'fl')).join('')}`;
+  }
+  const tools = `<div class="tools"><div class="row">${scopeBar}${bSearch(reg)}</div>
+    <div class="row"><div class="chips"><button class="chip" data-bkind="${reg}:" aria-pressed="${!b.kind}">All kinds</button>${kinds.map(([k,n]) => `<button class="chip" data-bkind="${reg}:${k}" aria-pressed="${b.kind===k}">${esc(KIND[k])} <span class="c">${n}</span></button>`).join('')}</div>
+    ${b.scope==='all' && isIn ? `<label class="sr" for="bState">State</label><select class="sel ssel" id="bState" data-bstate="in" style="height:40px"><option value="">Every state</option>${STATES.filter(s=>s!=='Outside India').map(s=>`<option ${s===b.state?'selected':''}>${esc(s)}</option>`).join('')}</select>` : ''}
+    ${b.scope==='all' && !isIn ? `<label class="sr" for="bOi">Who can apply</label><select class="sel ssel" id="bOi" data-boi="gl" style="height:40px"><option value="open" ${b.oi==='open'?'selected':''}>Open to Indian founders, incl. by relocating</option><option value="all" ${b.oi==='all'?'selected':''}>Show local-only schemes too</option></select>` : ''}</div></div>`;
+  if (!pool.length) return head + tools + `<div class="empty"><h3>Nothing here</h3><p>${b.q ? `No results for “${esc(b.q)}”. Try a broader word, like a sector or a state.` : b.scope==='mine' ? 'Your preferences rule these out. Switch to Everything, or widen your preferences.' : 'Try another kind.'}</p>${b.scope==='mine' ? `<button class="btn btn-ink" data-bscope="${reg}:all">Show everything</button>` : ''}</div>`;
+  if (b.scope==='mine'){
+    const shown = pool.slice(0, b.limit);
+    return head + tools + `<p class="count">${plural(pool.length,'match','matches')}, best fit first.</p><ol class="list">${shown.map(row).join('')}</ol>${pool.length > b.limit ? `<button class="more" data-bmore="${reg}">Show ${Math.min(20, pool.length-b.limit)} more</button>` : ''}`;
+  }
+  const by = {}; pool.forEach(it => { const k = it.src==='g' ? '_' : it.p.sec; (by[k] = by[k] || []).push(it); });
+  const keys = Object.keys(by).sort((a,c) => a==='_' ? -1 : c==='_' ? 1 : a.localeCompare(c));
+  const auto = !!b.q || !!b.kind || !!b.state || keys.length<=2;
+  return head + tools + `<p class="count">${plural(pool.length,'programme')} in ${plural(keys.length,'group')}.${auto ? '' : ' Open a group to see it.'}</p>` +
+    keys.map((k, i) => grp(reg, k==='_' ? 'Checked grants' : PSECS[reg][k], by[k].map(row), null, 'list', auto || i===0)).join('');
+}
+const bSearch = reg => `<form class="search" data-bform="${reg}" role="search">${searchIc}<label class="sr" for="bq-${reg}">Search</label><input id="bq-${reg}" type="search" data-bq="${reg}" value="${esc(B[reg].q)}" placeholder="${reg==='in' ? 'Search: drone, women, Kerala, BIRAC…' : 'Search: Germany, visa, climate, AWS…'}" autocomplete="off"></form>`;
+function grp(reg, title, items, note, cls, openDefault){
+  const b = B[reg], key = b.scope+':'+title, open = b.open.has(key) ? true : b.open.has('!'+key) ? false : !!openDefault, all = b.more.has(key);
+  return `<div class="grp ${open?'open':''}"><button data-grp="${reg}|${esc(key)}" aria-expanded="${open}"><span>${esc(title)}<span class="c">${items.length}</span></span>${chev}</button>
+    ${open ? `${note ? `<p class="gnote">${esc(note)}</p>` : ''}<ol class="${cls}">${(all ? items : items.slice(0, 12)).join('')}</ol>${items.length > 12 && !all ? `<button class="more" data-gmore="${reg}|${esc(key)}">Show all ${items.length}</button>` : ''}` : ''}</div>`;
+}
+
+function vSearch(){
+  const q = R.q, hits = ITEMS.filter(it => textHit(it, q));
+  const m = hits.filter(it => FIT.get(it.uid)).sort((a,b) => FIT.get(b.uid).s - FIT.get(a.uid).s), rest = hits.filter(it => !FIT.get(it.uid));
+  const lim = R.lim || 20, list = [...m, ...rest];
+  return `<div class="vh"><div><h1>${q ? `Results for “${esc(q)}”` : 'Search'}</h1><p>${q ? `${plural(hits.length,'result')} across India and abroad. ${m.length ? `${m.length} fit your preferences and come first.` : 'None fit your preferences, so check the rules on each.'}` : 'Search every grant, scheme and programme by name, sector, state, country or funder.'}</p></div></div>
+    ${list.length ? `<ol class="list">${list.slice(0, lim).map(row).join('')}</ol>${list.length > lim ? `<button class="more" data-smore>Show ${Math.min(20, list.length-lim)} more</button>` : ''}`
+      : q ? `<div class="empty"><h3>No results</h3><p>Try a broader word, like a sector, a state or a country.</p></div>` : ''}`;
+}
+
+function vSaved(){
+  const ids = Object.keys(U.track).filter(k => BY[k]);
+  if (!ids.length) return `<div class="vh"><div><h1>Saved</h1><p>Your working list. Save anything with the bookmark, then move it along as you apply.</p></div></div>
+    <div class="empty"><h3>Nothing saved yet</h3><p>Open your matches and tap the bookmark on the ones worth a closer look.</p><a class="btn btn-ink" href="#/home">See my matches</a></div>`;
+  const dated = ids.map(k => BY[k]).filter(it => it.src==='g' && it.g.deadline && daysLeft(it.g)>=0).sort((a,b) => daysLeft(a.g)-daysLeft(b.g));
+  const next = dated[0];
+  return `<div class="vh"><div><h1>Saved</h1><p>${plural(ids.length,'item')} on your list.${next ? ` Next deadline: <button class="lnk" data-open="${next.uid}">${esc(next.name)}</button>, in ${plural(daysLeft(next.g),'day')}.` : ''} ${SES.mode==='user' ? 'Synced to your account.' : 'Saved in this browser.'}</p></div></div>
+    <div class="stages">${WSTAGES.map(([k,l]) => { const n = ids.filter(id => U.track[id].stage===k).length; return n ? `<span class="chip" style="cursor:default">${esc(l)} <span class="c">${n}</span></span>` : ''; }).join('')}</div>
+    ${WSTAGES.map(([k,l]) => { const items = ids.filter(id => U.track[id].stage===k).map(id => BY[id]); if (!items.length) return '';
+      return `<section class="stg"><h2>${esc(l)} <span>${items.length}</span></h2><div class="list">${items.map(it => { const d = it.src==='g' ? daysLeft(it.g) : null;
+        return `<div class="sv"><div><button class="nm" data-open="${it.uid}">${esc(it.name)}</button><p class="by">${esc(it.by)}, ${esc(it.src==='g' ? it.g.amount : KIND_ONE[it.kind])}</p></div>${it.src==='g' ? `<span class="st ${statusOf(it.g).c}">${statusOf(it.g).l}</span>` : '<span></span>'}
+          <div class="acts"><label class="sr" for="s-${esc(it.uid)}">Stage</label><select class="sel ssel" id="s-${esc(it.uid)}" data-stage="${it.uid}">${WSTAGES.map(([s,sl]) => `<option value="${s}" ${U.track[it.uid].stage===s?'selected':''}>${sl}</option>`).join('')}</select>
+          ${it.src==='g' && it.g.deadline && d>=0 ? `<button class="btn btn-line btn-sm" data-ics="${it.g.id}">Add deadline reminder</button>` : ''}
+          <button class="lnk dim" data-save="${it.uid}" style="margin-left:auto">Remove</button></div></div>`; }).join('')}</div></section>`; }).join('')}`;
+}
+
+const PF = { del:false, err:'', busy:false };
+function vProfile(){
+  const p = P(), u = SES.user;
+  const prefs = `<section class="pcard" aria-labelledby="pfH"><h2 id="pfH">Your preferences</h2><p>Changes apply straight away to every list.</p>
+    <div class="pblk"><p>Funding for</p>${C.who()}</div>
+    ${p.who==='startup' ? `<div class="pblk"><p>Sector <small>(up to two)</small></p>${C.sectors()}</div><div class="pblk"><p>Stage</p>${C.stage()}</div>` : ''}
+    <div class="pblk"><p>Based in</p>${C.state('pState')}</div>
+    <div class="pblk"><p>Look for funding</p><div class="seg" role="group" aria-label="Where">${WHERE.map(o => `<button data-pref="where" data-v="${o.k}" aria-pressed="${p.where===o.k}">${o.t}</button>`).join('')}</div></div>
+    <div class="pblk"><p>Kind of money</p>${C.kinds()}</div>
+    <div class="pblk"><p>Also true for you <small>(unlocks reserved schemes)</small></p>${C.flags()}</div></section>`;
+  const acct = SES.mode==='user' ? `<section class="pcard"><h2>Account</h2>
+      <dl class="kv"><div><dt>Name</dt><dd>${esc(u.name || '—')}</dd></div><div><dt>Email</dt><dd>${esc(u.email)}</dd></div><div><dt>Member since</dt><dd>${new Date(u.created).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</dd></div></dl>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem"><button class="btn btn-line btn-sm" data-logout>Log out</button></div>
+      <div style="margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line2)">${PF.del
+        ? `<p style="margin:0 0 .7rem;font-weight:600">Delete your account and everything saved in it? This can’t be undone.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-danger btn-sm" data-delacct="yes">Yes, delete my account</button><button class="btn btn-line btn-sm" data-delacct="no">Keep it</button></div>${PF.err ? `<p class="err" style="margin-top:.6rem">${esc(PF.err)}</p>` : ''}`
+        : `<button class="lnk dim" data-delacct="ask">Delete account</button>`}</div></section>`
+    : `<section class="pcard"><h2>You’re browsing as a guest</h2><p>Your preferences and saved grants live in this browser only.</p>
+      ${SES.api ? `<button class="btn btn-ink" style="width:100%;margin-top:.6rem" data-go="signup">Create an account to keep them</button><button class="btn btn-line" style="width:100%;margin-top:.5rem" data-go="login">Log in</button>` : `<p class="note">Accounts work on the live site, house-of-grants.vercel.app.</p>`}
+      <button class="lnk dim" style="margin-top:1rem" data-reset>Clear my choices and start over</button></section>`;
+  return `<div class="vh"><div><h1>Profile</h1><p>${esc(prefLine())}</p></div></div><div class="pcols">${prefs}<div class="rail" style="top:90px">${acct}</div></div>`;
+}
+
+/* ---------- detail sheets ---------- */
 let lastFocus = null;
 function openSheet(html, label){
   lastFocus = lastFocus || document.activeElement;
   const sh = $('#sheet'); sh.innerHTML = html; sh.scrollTop = 0; sh.setAttribute('aria-label', label || '');
   sh.classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow = 'hidden';
-  sh.querySelectorAll('[data-x]').forEach(b => b.onclick = closeSheet);
   const f = sh.querySelector('[data-x]'); if (f) f.focus({preventScroll:true});
 }
 function closeSheet(){
+  if (!$('#sheet').classList.contains('on')) return;
   $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.style.overflow = '';
-  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
-  if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); lastFocus = null;
+  if (/^#g\//.test(location.hash)) try { history.replaceState(null, '', '#/'+R.view); } catch(e) {}
+  if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({preventScroll:true}); lastFocus = null;
 }
-const topBar = (title) => `<div class="sh-top"><span class="disp" style="font-weight:700;font-size:1.05rem">${esc(title)}</span><button class="x-btn" data-x aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
+const topBar = t => `<div class="sh-top"><span class="disp" style="font-weight:700;font-size:1.05rem">${esc(t)}</span><button class="x-btn" data-x aria-label="Close">${xIcon}</button></div>`;
+const whyBlock = it => { const m = FIT.get(it.uid); if (!P().who) return '';
+  if (!m) return `<section class="sec"><h3>Why it’s not in your matches</h3><p class="h" style="margin:0">Your preferences rule it out (who it’s for, where, the kind of money, or a reserved group). Check the rules on the official page if you think it fits.</p></section>`;
+  return m.why.length ? `<section class="sec"><h3>Why it’s on your list</h3><ul class="why">${m.why.map(w => `<li>${check}${esc(w)}</li>`).join('')}</ul></section>` : ''; };
+const saveFoot = uid => { const tr = U.track[uid];
+  return tr ? `<label class="sr" for="dStage">Stage</label><select class="sel ssel" id="dStage" data-stage="${uid}" style="height:46px">${WSTAGES.map(([k,l])=>`<option value="${k}" ${tr.stage===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn btn-line" data-save="${uid}">Remove</button>`
+    : `<button class="btn btn-line" data-save="${uid}">${bm} Save</button>`; };
+function openItem(uid){ const it = BY[uid]; if (!it) return; it.src==='g' ? openGrant(it) : openProg(it); }
+function refreshSheet(uid){ const sh = $('#sheet'), top = sh.scrollTop; openItem(uid); sh.scrollTop = top; }
 
-function openGrant(id){
-  const g = GRANTS.find(x=>x.id===id); if (!g) return;
-  const st = statusOf(g), F = FUND[g.type], ans = ANS[id] || {}, m = scoreG(g);
+function openGrant(it){
+  const g = it.g, id = g.id, st = statusOf(g), F = FUND[g.type], ans = U.ans[id] || {}, m = FIT.get(it.uid);
   const yes = g.elig.filter((_,i)=>ans[i]==='y').length, no = g.elig.filter((_,i)=>ans[i]==='n').length, left = g.elig.length - yes - no;
-  const verdict = no ? `<div class="verdict n">You answered no to ${plural(no,'rule')}. This one probably isn’t for you, see similar ones below.</div>`
+  const verdict = no ? `<div class="verdict n">You answered no to ${plural(no,'rule')}. This one probably isn’t for you; see similar ones below.</div>`
     : !left ? `<div class="verdict y">${check} You meet every rule we know of. Next: gather the documents and apply.</div>`
     : `<div class="verdict">${yes ? `${yes} of ${g.elig.length} done.` : ''} Answer ${plural(left,'more question')} to see if you qualify.</div>`;
-  const aud = g.aud.includes(A.intent) ? A.intent : g.aud[0];
+  const aud = g.aud.includes(P().who) ? P().who : g.aud[0];
   const docs = aud==='startup' && g.region!=='India' ? ['Company registration documents','Pitch deck or project proposal','Budget and how you’ll use the money','Founder CVs'] : DOCS[aud];
-  const dck = DCHK[id] || [];
+  const dck = U.docs[id] || [];
   const sim = GRANTS.filter(x => x.id!==id && x.aud.some(a=>g.aud.includes(a)) && (x.sector===g.sector || x.type===g.type)).sort((a,b)=>(b.sector===g.sector)-(a.sector===g.sector) || (a.region===g.region?-1:1)).slice(0,3);
   let host = ''; try { host = new URL(g.url).hostname.replace(/^www\./,''); } catch(e) {}
-  const tr = TRACK[id];
+  const where = SES.mode==='user' ? 'Saved to your account.' : 'Saved in this browser.';
   openSheet(`${topBar(g.provider)}
     <div class="sh-body">
-      <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center"><span class="st ${st.c}">${st.l}</span><span class="chk">${check}Checked ${CHECKED}</span>${m && m.tier!=='Worth a look'?`<span class="fit" style="margin:0">${esc(m.tier)}</span>`:''}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center"><span class="st ${st.c}">${st.l}</span><span class="chk">${check}Checked ${esc(CHECKED)}</span>${m && m.tier ? `<span class="fit ${m.tier==='Strong fit'?'strong':''}" style="margin:0">${m.tier}</span>` : ''}</div>
       <h2 class="d-title" id="shTitle">${esc(g.name)}</h2>
       <p style="color:var(--ink2);font-size:1.05rem;margin:.4rem 0 0">${esc(g.summary)}</p>
       <div class="d-amt"><b>${esc(g.amount)}</b><span>${esc(g.amountNote)}</span></div>
@@ -950,51 +1296,47 @@ function openGrant(id){
         <div class="fact"><dt>Pay it back?</dt><dd>${F.repay==='No' ? 'No' : esc(F.repay)}${F.equity==='No' ? ', no equity taken' : ''}</dd></div>
         <div class="fact"><dt>Where</dt><dd>${esc(g.where)}</dd></div>
       </dl>
-      <section class="sec"><h3>Do you qualify?</h3><p class="h">Answer each rule from the official page. Your answers stay on this device.</p>
-        <div class="qz">${g.elig.map((e,i)=>`<div class="qrow ${ans[i]||''}"><span>${esc(e)}</span><span class="yn"><button data-q="${i}" data-v="y" aria-pressed="${ans[i]==='y'}">Yes</button><button data-q="${i}" data-v="n" aria-pressed="${ans[i]==='n'}">No</button></span></div>`).join('')}</div>
+      ${whyBlock(it)}
+      <section class="sec"><h3>Do you qualify?</h3><p class="h">Answer each rule from the official page. ${where}</p>
+        <div class="qz">${g.elig.map((e,i)=>`<div class="qrow ${ans[i]||''}"><span>${esc(e)}</span><span class="yn"><button data-q="${id}|${i}" data-v="y" aria-pressed="${ans[i]==='y'}">Yes</button><button data-q="${id}|${i}" data-v="n" aria-pressed="${ans[i]==='n'}">No</button></span></div>`).join('')}</div>
         ${verdict}</section>
       <section class="sec"><h3>What you’ll need</h3><p class="h">A typical list. Tick things off as you collect them; the official page has the exact one.</p>
-        <ul class="docs">${docs.map((d,i)=>`<li><label><input type="checkbox" data-doc="${i}" ${dck.includes(i)?'checked':''}><span>${esc(d)}</span></label></li>`).join('')}</ul></section>
+        <ul class="docs">${docs.map((d,i)=>`<li><label><input type="checkbox" data-doc="${id}|${i}" ${dck.includes(i)?'checked':''}><span>${esc(d)}</span></label></li>`).join('')}</ul></section>
       <section class="sec"><h3>How to apply</h3><ol class="steps">${g.how.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>
         <p class="src" style="margin-top:1rem">Source: <a class="lnk" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(host)} ${ext}</a></p></section>
-      ${sim.length ? `<section class="sec"><h3>Similar funding</h3><div class="sim">${sim.map(x=>`<button data-open="${x.id}"><span><b style="font-weight:600">${esc(x.name)}</b><br><span style="color:var(--muted);font-size:.88rem">${esc(x.provider)}</span></span><span class="disp" style="font-weight:700">${esc(x.amount)}</span></button>`).join('')}</div></section>` : ''}
+      ${sim.length ? `<section class="sec"><h3>Similar funding</h3><div class="sim">${sim.map(x=>`<button data-open="g:${x.id}"><span><b style="font-weight:600">${esc(x.name)}</b><br><span style="color:var(--muted);font-size:.88rem">${esc(x.provider)}</span></span><span class="disp" style="font-weight:700">${esc(x.amount)}</span></button>`).join('')}</div></section>` : ''}
     </div>
-    <div class="sh-foot"><a class="btn btn-ink" href="${esc(g.url)}" target="_blank" rel="noopener">Apply on the official site ${ext}</a>
-      ${tr ? `<label class="sr" for="dStage">Stage</label><select class="sel ssel" id="dStage" style="height:46px">${WSTAGES.map(([k,l])=>`<option value="${k}" ${tr.stage===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn btn-line" data-save="${id}">Remove</button>`
-           : `<button class="btn btn-line" data-save="${id}">${bm} Save</button>`}</div>`, g.name);
-  const sh = $('#sheet');
-  sh.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const a = ANS[id] = ANS[id] || {}; a[b.dataset.q] = a[b.dataset.q]===b.dataset.v ? undefined : b.dataset.v;
-    const all = g.elig.every((_,i)=>a[i]==='y'); if (all){ if (!TRACK[id]) TRACK[id] = {stage:'eligible'}; else if (TRACK[id].stage==='interested') TRACK[id].stage = 'eligible'; }
-    persist(); const top = sh.scrollTop; openGrant(id); sh.scrollTop = top; render(); });
-  sh.querySelectorAll('[data-doc]').forEach(c => c.onchange = () => { const s = new Set(DCHK[id]||[]); c.checked ? s.add(+c.dataset.doc) : s.delete(+c.dataset.doc); DCHK[id] = [...s]; persist(); });
-  sh.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { openGrant(b.dataset.open); sh.scrollTop = 0; });
-  sh.querySelectorAll('[data-save]').forEach(b => b.onclick = () => { toggleSave(id); const top = sh.scrollTop; openGrant(id); sh.scrollTop = top; });
-  const ds = $('#dStage'); if (ds) ds.onchange = () => { TRACK[id].stage = ds.value; persist(); render(); };
+    <div class="sh-foot"><a class="btn btn-ink" href="${esc(g.url)}" target="_blank" rel="noopener">Apply on the official site ${ext}</a>${saveFoot(it.uid)}</div>`, g.name);
   try { history.replaceState(null, '', '#g/'+id); } catch(e) {}
 }
-function toggleSave(id){ if (TRACK[id]) delete TRACK[id]; else TRACK[id] = {stage:'interested'}; persist(); render(); }
+function openProg(it){
+  const p = it.p, m = FIT.get(it.uid);
+  const whereTxt = p.list==='in' ? (p.state || 'All of India') : (p.oiText && !/^Yes$/.test(p.oiText) ? p.oiText : OI[p.oi||'yes']);
+  const same = ITEMS.filter(x => x.uid!==it.uid && x.src==='p' && x.region===it.region && x.p.sec===p.sec && FIT.get(x.uid)).sort((a,b) => FIT.get(b.uid).s - FIT.get(a.uid).s).slice(0,3);
+  openSheet(`${topBar(p.by)}
+    <div class="sh-body">
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center"><span class="st st-roll">${esc(KIND[it.kind])}</span>${m && m.tier ? `<span class="fit ${m.tier==='Strong fit'?'strong':''}" style="margin:0">${m.tier}</span>` : ''}</div>
+      <h2 class="d-title" id="shTitle">${esc(p.name)}</h2>
+      <p style="color:var(--muted);margin:.2rem 0 0">${esc(PSECS[p.list][p.sec])}</p>
+      <div class="d-amt long"><b>${esc(p.support)}</b></div>
+      <dl class="facts">
+        <div class="fact"><dt>Type</dt><dd>${esc(p.type)}</dd></div>
+        <div class="fact"><dt>${p.list==='in' ? 'Where' : 'Indian founders'}</dt><dd>${esc(whereTxt)}</dd></div>
+        <div class="fact"><dt>Run by</dt><dd>${esc(p.by)}</dd></div>
+      </dl>
+      <section class="sec"><h3>Who it’s for</h3><p style="margin:0">${esc(p.who.charAt(0).toUpperCase()+p.who.slice(1))}.</p>
+        ${it.flags.filter(f=>FLAG[f]).length ? `<div class="tg" style="margin-top:.7rem">${it.flags.filter(f=>FLAG[f]).map(f=>`<span>${esc(FLAG[f])}</span>`).join('')}</div>` : ''}</section>
+      ${whyBlock(it)}
+      <section class="sec"><h3>Before you apply</h3><p class="h" style="margin:0">This comes from the December 2026 ${p.list==='in' ? 'India' : 'international'} programme list and hasn’t been checked line by line like the grants marked Checked. Amounts, dates and rules change, so read the official page first. Government schemes never charge a fee to apply.</p></section>
+      ${same.length ? `<section class="sec"><h3>More like this for you</h3><div class="sim">${same.map(x => `<button data-open="${x.uid}"><span><b style="font-weight:600">${esc(x.name)}</b><br><span style="color:var(--muted);font-size:.88rem">${esc(x.by)}</span></span><span style="color:var(--muted);font-size:.88rem">${esc(KIND_ONE[x.kind])}</span></button>`).join('')}</div></section>` : ''}
+    </div>
+    <div class="sh-foot">${linkFor(it, true)}${saveFoot(it.uid)}</div>`, p.name);
+}
 
-/* ---------- saved ---------- */
-function openSaved(){
-  const items = GRANTS.filter(g=>TRACK[g.id]);
-  const dated = items.filter(g => g.deadline && daysLeft(g)>=0);
-  openSheet(`${topBar('Saved')}<div class="sh-body">
-    <h2 class="d-title" id="shTitle" style="margin-top:0">Your saved grants</h2>
-    <p style="color:var(--muted);margin:.3rem 0 1.4rem">Move each one along as you go. Saved on this device.</p>
-    ${items.length ? `<div class="svd">${items.map(g => { const d = daysLeft(g), st = statusOf(g); return `<div class="it">
-        <div><button class="disp" style="font-weight:600;font-size:1.08rem;text-align:left" data-open="${g.id}">${esc(g.name)}</button><div style="color:var(--muted);font-size:.88rem">${esc(g.amount)}</div></div>
-        <span class="st ${st.c}">${st.l}</span>
-        <div class="acts"><label class="sr" for="s-${g.id}">Stage</label><select class="sel ssel" id="s-${g.id}" data-stage="${g.id}">${WSTAGES.map(([k,l])=>`<option value="${k}" ${TRACK[g.id].stage===k?'selected':''}>${l}</option>`).join('')}</select>
-          ${g.deadline && d>=0 ? `<button class="btn btn-line" style="height:36px;font-size:.85rem" data-ics="${g.id}">Add deadline reminder</button>` : ''}
-          <button class="lnk dim" data-save="${g.id}" style="margin-left:auto">Remove</button></div></div>`; }).join('')}</div>
-      ${dated.length ? `<p style="color:var(--muted);font-size:.88rem;margin-top:1rem">Reminders download as a calendar file that nudges you 30, 15, 7 and 3 days before the deadline.</p>` : ''}`
-    : `<div class="empty"><h3>Nothing saved yet</h3><p>Tap the bookmark on any grant to keep it here.</p><button class="btn btn-ink" data-x>Find grants</button></div>`}
-  </div>`, 'Saved');
-  const sh = $('#sheet');
-  sh.querySelectorAll('[data-stage]').forEach(s => s.onchange = () => { TRACK[s.dataset.stage].stage = s.value; persist(); render(); });
-  sh.querySelectorAll('[data-save]').forEach(b => b.onclick = () => { toggleSave(b.dataset.save); openSaved(); });
-  sh.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openGrant(b.dataset.open));
-  sh.querySelectorAll('[data-ics]').forEach(b => b.onclick = () => ics(b.dataset.ics));
+function toggleSave(uid){
+  if (U.track[uid]) { delete U.track[uid]; toast('Removed from Saved'); }
+  else { U.track[uid] = {stage:'interested', at:Date.now()}; toast('Saved. Find it under Saved.'); }
+  save();
 }
 function ics(id){
   const g = GRANTS.find(x=>x.id===id); if (!g || !g.deadline) return;
@@ -1005,150 +1347,107 @@ function ics(id){
   const body = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//House of Grants//EN','BEGIN:VEVENT',`UID:${g.id}-${d}@houseofgrants`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${d2}`,`SUMMARY:Deadline: ${g.name}`,`DESCRIPTION:${g.amount}. ${g.url}`,`URL:${g.url}`,al(30),al(15),al(7),al(3),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body],{type:'text/calendar'})); a.download = g.id+'-deadline.ics'; document.body.appendChild(a); a.click(); a.remove();
 }
+let toastT; function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200); }
 
-/* ---------- programmes (India + international lists, Dec 2026) ---------- */
-const PR = PROGS.map(r => ({id:r[0], list:r[1], sec:r[2], name:r[3], by:r[4], type:r[5], support:r[6], who:r[7], oi:r[8], oiText:r[9], state:r[10], doms:r[11].split(','), aud:r[12].split(','), flags:r[13] ? r[13].split(',') : [], kind:r[14], gid:r[15], url:r[16], lt:r[17]}));
-const KIND = { grant:'Grants & prizes', equity:'Equity', loan:'Loans & guarantees', subsidy:'Subsidies & tax', credits:'Credits', support:'Support & programmes', visa:'Founder visas' };
-const OI = { yes:'Open to Indian founders', relocate:'Must relocate', partner:'Needs a local partner', partly:'Partly open', no:'Local companies only' };
-const FLAG = { women:'Women-led', 'equity-groups':'SC/ST and other groups', veterans:'Ex-servicemen', 'students-only':'Students', ne:'North-East', 'for-incubators':'For incubators' };
-const NE = ['Arunachal Pradesh','Assam','Manipur','Meghalaya','Mizoram','Nagaland','Sikkim','Tripura'];
-const RESTRICT = ['women','equity-groups','veterans','students-only','for-incubators'];
-const progHay = p => [p.name, p.by, p.type, p.support, p.who, p.state, PSECS[p.list][p.sec], KIND[p.kind]].join(' ');
-const inList = p => p.list==='gl' ? A.where!=='India' : A.where!=='Global';
-function scoreP(p){
-  const pr = pseudo(); if (!pr) return null;
-  if (!p.aud.includes('startup') || p.flags.some(f => RESTRICT.includes(f))) return null;
-  if (p.flags.includes('ne') && !NE.includes(A.state)) return null;
-  if (p.state && p.state!==A.state) return null;
-  if (!inList(p) || p.oi==='no') return null;
-  let s = 0; const hit = p.doms.filter(d => pr.domains.includes(d)).length;
-  if (hit) s += 26 + 10*(hit-1); else if (p.doms.includes('*')) s += 12; else return null;
-  s += ({grant:14, credits:5, equity:EARLY.includes(A.stage)?2:8, loan:-2, subsidy:3, support:0, visa:-6})[p.kind] || 0;
-  const t = (p.name+' '+p.support+' '+p.who).toLowerCase();
-  if (EARLY.includes(A.stage) ? /seed|idea|prototyp|poc|proof|pre-seed|ignition|early|pre-incub/.test(t) : /scale|growth|series|venture debt|expan|revenue|market/.test(t)) s += 10;
-  if (p.state && p.state===A.state) s += 8;
-  if (p.oi==='relocate') s -= 8; if (p.oi==='partner' || p.oi==='partly') s -= 4;
-  if (p.gid) s += 4;
-  return { s, tier: s>=48 ? 'Strong fit' : s>=36 ? 'Good fit' : 'Worth a look' };
+/* ---------- session flow ---------- */
+function enterApp(){ recompute(); show('#v-app'); route(); }
+function startOnb(){ O.step = 0; recompute(); show('#v-onb'); renderOnb(); scrollTo(0,0); }
+function signedIn(user, fresh){
+  SES.mode = 'user'; SES.user = user; SES.sync = 'ok';
+  const server = normal(user.data), local = readLocal(), guest = local && local.guest ? normal(local.data) : null;
+  if (guest && (!server.onboarded || fresh)) {          // carry over what they did as a guest
+    U = normal({ ...guest, track:{ ...server.track, ...guest.track }, ans:{ ...server.ans, ...guest.ans }, docs:{ ...server.docs, ...guest.docs } });
+    writeLocal(null); save();
+  } else U = server;
+  if (guest) writeLocal(null);
+  U.onboarded ? enterApp() : startOnb();
 }
-function relevantProgs(){
-  if (pseudo()) return PR.filter(p => textHit(progHay(p))).map(p => ({p, m:scoreP(p)})).filter(x => x.m).sort((a,b) => b.m.s - a.m.s);
-  const k = A.intent && A.intent!=='all' ? A.intent : null;
-  const rank = {grant:0, credits:1, subsidy:2, loan:3, equity:4, support:5, visa:6};
-  return PR.filter(p => inList(p) && p.oi!=='no' && (!k || p.aud.includes(k)) && (!A.state || !p.state || p.state===A.state) && textHit(progHay(p)))
-    .map(p => ({p, m:null})).sort((a,b) => (rank[a.p.kind]-rank[b.p.kind]) || (a.p.list===b.p.list ? 0 : a.p.list==='in' ? -1 : 1));
+function enterGuest(){
+  SES.mode = 'guest'; const l = readLocal();
+  U = l && l.guest ? normal(l.data) : normal(legacy());
+  save();
+  U.onboarded ? enterApp() : startOnb();
 }
-function linkFor(url, t, name, ag){
-  if (t==='p') return `<a class="lnk" href="${esc(url)}" target="_blank" rel="noopener">Programme page ${ext}<span class="sr"> for ${esc(name)}</span></a>`;
-  if (t==='o') return `<a class="lnk" href="${esc(url)}" target="_blank" rel="noopener">Official site ${ext}<span class="sr"> for ${esc(name)}</span></a>`;
-  if (t==='d') return `<a class="lnk" href="https://www.google.com/search?q=${encodeURIComponent('"'+name.replace(/\s*\(.*?\)/g,'')+'" site:'+url)}" target="_blank" rel="noopener">Find on ${esc(url)} ${ext}<span class="sr"> for ${esc(name)}</span></a>`;
-  return `<a class="lnk dim" href="https://www.google.com/search?q=${encodeURIComponent(name+' '+(ag||'')+' official')}" target="_blank" rel="noopener">Search for it<span class="sr"> ${esc(name)}</span></a>`;
-}
-const progTags = (p, m) => [ m && m.tier!=='Worth a look' ? `<span class="fit" style="margin:0">${esc(m.tier)}</span>` : '',
-  `<span>${esc(p.type)}</span>`, p.state ? `<span>${esc(p.state)}</span>` : '',
-  p.list==='gl' ? `<span class="oi-${p.oi}">${esc(p.oiText && !/^Yes$/.test(p.oiText) ? p.oiText : OI[p.oi])}</span>` : '',
-  ...p.flags.filter(f => FLAG[f]).map(f => `<span>${esc(FLAG[f])}</span>`)].join('');
-const progLi = (p, m) => `<li><div><p class="pn">${esc(p.name)}${p.gid ? `<span class="chk" style="margin-left:.5rem">${check}Checked</span>` : ''}</p>
-  <p class="k">${esc(p.by)}</p><p class="sp">${esc(p.support)}. <span style="color:var(--faint)">For ${esc(/^[A-Z][a-z]/.test(p.who) ? p.who.charAt(0).toLowerCase()+p.who.slice(1) : p.who)}.</span></p>
-  <div class="tg">${progTags(p, m)}</div></div>
-  <div class="ln">${p.gid ? `<button class="lnk" data-open="${p.gid}">See details</button>` : linkFor(p.url, p.lt, p.name, p.by)}</div></li>`;
-
-function renderAlso(){
-  const list = relevantProgs(); const n = list.length; const el = $('#also');
-  if (!n){ el.hidden = true; return; }
-  el.hidden = false;
-  const who = A.intent && A.intent!=='all' ? PHRASE[A.intent] : 'you';
-  const title = pseudo() ? `${n} more programmes for your startup` : `${n} more programmes for ${who}`;
-  el.innerHTML = `<div class="also-h"><div><h3>${esc(title)}</h3><p>From the India and international lists, compiled December 2026. Grants, seed funds, state schemes, accelerators and more. Not checked one by one, so confirm on the official site.</p></div><button class="btn btn-gold" id="alsoBtn">Browse all ${n}</button></div>
-    <ul class="also-l">${list.slice(0,3).map(({p,m}) => `<li><div><p class="pn">${esc(p.name)}${m && m.tier!=='Worth a look' ? `<span class="fit">${esc(m.tier)}</span>` : ''}</p><p class="k">${esc(p.by)}${p.state ? `, ${esc(p.state)}` : ''}</p><p class="sp">${esc(p.support)}</p></div>${p.gid ? `<button class="lnk" data-open="${p.gid}">See details</button>` : linkFor(p.url, p.lt, p.name, p.by)}</li>`).join('')}</ul>`;
+function logoutLocal(){ SES.mode = 'none'; SES.user = null; U = blankData(); L.tab = 'login'; L.err = ''; closeSheet(); show('#v-land'); renderLand(); history.replaceState(null, '', location.pathname); }
+async function boot(){
+  try {
+    const r = await fetch('/api/me', { credentials:'same-origin', headers:{accept:'application/json'} });
+    if ((r.headers.get('content-type')||'').includes('application/json')) {
+      SES.api = true;
+      if (r.ok) { const j = await r.json(); if (j.user) return signedIn(j.user); }
+    }
+  } catch(e) {}
+  const l = readLocal();
+  if (l && l.guest) return enterGuest();
+  show('#v-land'); renderLand();
 }
 
-/* ---------- directory drawer ---------- */
-const D = { tab:'match', q:'', kind:'', state:'', oi:'open', open:new Set(), more:new Set() };
-function openDir(tab){
-  if (tab) { D.tab = tab; D.kind = ''; D.more.clear(); D.open.clear(); }
-  const keepQ = S.q; S.q = D.q;
-  const rel = relevantProgs();
-  const TABS = [ ['match', pseudo() ? 'For your startup' : 'Matches for you', rel.length],
-    ['in', 'India', PR.filter(p=>p.list==='in').length], ['gl', 'International', PR.filter(p=>p.list==='gl').length], ['funders', 'Global funders', INST.length] ];
-  if (!TABS.some(t => t[0]===D.tab)) D.tab = 'in';
-  let pool = [], groups = [];
-  if (D.tab==='funders'){
-    groups = Object.keys(INST_CATS).map(c => [INST_CATS[c], INST.filter(x=>x[0]===c && textHit(x.join(' '))).map(x => `<li><div><p class="pn">${esc(x[1])}</p><p class="k">${esc(x[2])}</p><p class="sp">${esc(x[3])}</p></div><div class="ln">${linkFor(x[4],x[5],x[1],'')}</div></li>`), INST_NOTE[c]]);
-  } else {
-    pool = D.tab==='match' ? rel : PR.filter(p => p.list===D.tab && textHit(progHay(p))).map(p => ({p, m:null}));
-    if (D.tab==='in' && D.state) pool = pool.filter(({p}) => !p.state || p.state===D.state);
-    if (D.tab==='gl' && D.oi==='open') pool = pool.filter(({p}) => p.oi!=='no');
-    const kinds = Object.keys(KIND).map(k => [k, pool.filter(x=>x.p.kind===k).length]).filter(k => k[1]);
-    D.kinds = kinds;
-    if (D.kind) pool = pool.filter(({p}) => p.kind===D.kind);
-    if (D.tab==='match') groups = [['Ranked for you', pool.map(({p,m}) => progLi(p,m))]];
-    else { const by = {}; pool.forEach(x => (by[x.p.sec] = by[x.p.sec] || []).push(x));
-      groups = Object.keys(by).sort((a,b) => (D.tab==='in' && D.state && a==='V') ? -1 : (D.tab==='in' && D.state && b==='V') ? 1 : a.localeCompare(b)).map(k => [PSECS[D.tab][k], by[k].map(({p,m}) => progLi(p,m))]); }
+/* ---------- events (one listener for everything) ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button, a, [data-open]'); if (!t) return;
+  const d = t.dataset;
+  if (d.x !== undefined) return closeSheet();
+  if (d.ltab) { L.tab = d.ltab; L.err = ''; renderLand(); const f = $('#aName') || $('#aEmail'); if (f) f.focus(); return; }
+  if (d.guest !== undefined) return enterGuest();
+  if (d.go) {
+    if (d.go==='signup' || d.go==='login' || d.go==='land') { L.tab = d.go==='land' ? 'signup' : d.go; L.err = ''; closeSheet(); show('#v-land'); renderLand(); scrollTo(0,0); const f = $('#aName') || $('#aEmail'); if (f) f.focus(); return; }
   }
-  groups = groups.filter(g => g[1].length);
-  const total = groups.reduce((n,g)=>n+g[1].length, 0);
-  const autoOpen = !!D.q || groups.length<=2 || D.tab==='match' || !!D.kind || !!D.state;
-  const LIM = 12;
-  const filt = D.tab==='funders' ? '' : `<div class="dfil">
-      <div class="chips"><button class="chip" data-dkind="" aria-pressed="${!D.kind}">All kinds</button>${(D.kinds||[]).map(([k,n]) => `<button class="chip" data-dkind="${k}" aria-pressed="${D.kind===k}">${esc(KIND[k])} <span class="c">${n}</span></button>`).join('')}</div>
-      ${D.tab==='in' ? `<label class="sr" for="dState">State</label><select class="sel ssel" id="dState" style="height:40px"><option value="">Every state</option>${STATES.filter(s=>s!=='Outside India').map(s=>`<option ${s===D.state?'selected':''}>${esc(s)}</option>`).join('')}</select>` : ''}
-      ${D.tab==='gl' ? `<label class="sr" for="dOi">Who can apply</label><select class="sel ssel" id="dOi" style="height:40px"><option value="open" ${D.oi==='open'?'selected':''}>Open to Indian founders, incl. by relocating</option><option value="all" ${D.oi==='all'?'selected':''}>Show local-only schemes too</option></select>` : ''}
-    </div>`;
-  openSheet(`${topBar('All programmes')}<div class="sh-body">
-    <h2 class="d-title" id="shTitle" style="margin-top:0">More programmes</h2>
-    <p style="color:var(--muted);margin:.3rem 0 1.2rem">${PR.length + INST.length} grants, schemes, accelerators and funders beyond the checked list, from India and abroad. Each links to its official page or portal, but they aren’t checked one by one.</p>
-    <div class="tabs" role="tablist">${TABS.map(([k,l,n]) => `<button class="chip" role="tab" data-dtab="${k}" aria-pressed="${D.tab===k}" aria-selected="${D.tab===k}">${esc(l)} <span class="c">${n}</span></button>`).join('')}</div>
-    <form class="search dsearch" id="dForm" role="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--faint)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="dq">Search programmes</label><input id="dq" type="search" value="${esc(D.q)}" placeholder="Search: drone, women, Kerala, visa, Germany…" autocomplete="off"></form>
-    ${filt}
-    <p style="color:var(--muted);font-size:.88rem;margin:.9rem 0 0">${plural(total,'programme')}${groups.length>1 ? ` in ${plural(groups.length,'group')}${autoOpen ? '' : '. Tap one to open it.'}` : ''}</p>
-    ${groups.map(([t, items, note], i) => { const key = D.tab+':'+t; const open = autoOpen || D.open.has(key) || (i===0 && !D.open.size); const all = D.more.has(key);
-      return `<div class="grp ${open?'open':''}"><button data-grp="${esc(key)}" aria-expanded="${open}"><span>${esc(t)}<span class="c">${items.length}</span></span>${chev}</button>${note && open ? `<p style="color:var(--muted);font-size:.85rem;margin:.5rem .2rem 0">${esc(note)}</p>` : ''}<ul>${(all ? items : items.slice(0, LIM)).join('')}</ul>${items.length > LIM && open && !all ? `<button class="more" data-gmore="${esc(key)}" style="margin:.4rem 0 0">Show all ${items.length}</button>` : ''}</div>`; }).join('')
-      || `<div class="empty" style="margin-top:1rem"><h3>No matches</h3><p>Try another word, kind or tab.</p></div>`}
-  </div>`, 'All programmes');
-  S.q = keepQ;
-  const sh = $('#sheet');
-  sh.querySelectorAll('[data-dtab]').forEach(b => b.onclick = () => { D.state = D.tab==='in' ? D.state : ''; openDir(b.dataset.dtab); });
-  sh.querySelectorAll('[data-dkind]').forEach(b => b.onclick = () => { D.kind = b.dataset.dkind; openDir(); });
-  sh.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { const k = b.dataset.grp; D.open.has(k) ? D.open.delete(k) : D.open.add(k); const top = sh.scrollTop; openDir(); sh.scrollTop = top; });
-  sh.querySelectorAll('[data-gmore]').forEach(b => b.onclick = () => { D.more.add(b.dataset.gmore); const top = sh.scrollTop; openDir(); sh.scrollTop = top; });
-  sh.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openGrant(b.dataset.open));
-  const ds = $('#dState'); if (ds) ds.onchange = () => { D.state = ds.value; openDir(); };
-  const doi = $('#dOi'); if (doi) doi.onchange = () => { D.oi = doi.value; openDir(); };
-  let t; $('#dq').oninput = e => { clearTimeout(t); t = setTimeout(() => { D.q = e.target.value.trim(); const pos = e.target.selectionStart; openDir(); const i = $('#dq'); i.focus(); i.setSelectionRange(pos,pos); }, 200); };
-  $('#dForm').onsubmit = e => e.preventDefault();
-}
-
-/* ---------- wiring ---------- */
-function wire(){
-  $$('[data-intent]').forEach(b => b.onclick = () => { const k = b.dataset.intent; A.intent = A.intent===k ? null : k; A.shown = 6; A.types = new Set(); render();
-    if (A.intent && A.intent!=='startup') setTimeout(()=> $('#results').scrollIntoView({behavior: reduce()?'auto':'smooth', block:'start'}), 120); });
-  $$('[data-sector]').forEach(b => b.onclick = () => { const k = b.dataset.sector; if (A.sectors.includes(k)) A.sectors = A.sectors.filter(x=>x!==k); else { A.sectors = [...A.sectors, k].slice(-2); } A.sort = 'fit'; render(); });
-  $$('[data-stage]:not(select)').forEach(b => b.onclick = () => { A.stage = b.dataset.stage; render(); });
-  $$('[data-type]').forEach(b => b.onclick = () => { const t = b.dataset.type; A.types.has(t) ? A.types.delete(t) : A.types.add(t); A.shown = 6; render(); });
-  $$('[data-open]').forEach(el => el.onclick = e => { if (e.target.closest('[data-save]')) return; e.stopPropagation(); openGrant(el.dataset.open); });
-  $$('#list [data-save], #savedCard [data-save]').forEach(b => b.onclick = e => { e.stopPropagation(); toggleSave(b.dataset.save); });
-  $$('[data-fix]').forEach(b => b.onclick = () => { const f = b.dataset.fix; if (f==='q'){ S.q=''; $('#q').value=''; } if (f==='types') A.types = new Set(); if (f==='open') A.openOnly = false; if (f==='where') A.where = 'All'; if (f==='intent') A.intent = 'all'; render(); });
-  $$('[data-saved]').forEach(b => b.onclick = openSaved);
-  const oo = $('#openOnly'); if (oo) oo.onclick = () => { A.openOnly = !A.openOnly; A.shown = 6; render(); };
-  const ab = $('#alsoBtn'); if (ab) ab.onclick = () => { D.q = S.q; D.state = A.state; openDir('match'); };
-  $$('#also [data-open]').forEach(b => b.onclick = e => { e.stopPropagation(); openGrant(b.dataset.open); });
-}
-$$('#where button').forEach(b => b.onclick = () => { A.where = b.dataset.w; A.shown = 6; render(); });
-$('#state').onchange = e => { A.state = e.target.value; render(); };
-$('#sort').onchange = e => { A.sort = e.target.value; render(); };
-$('#moreBtn').onclick = () => { A.shown += 6; render(); };
-let qt; $('#q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); A.shown = 6; render(); }, 160); };
-$('#searchF').onsubmit = e => { e.preventDefault(); S.q = $('#q').value.trim(); render(); $('#results').scrollIntoView({behavior: reduce()?'auto':'smooth'}); };
-$('#qx').onclick = () => { $('#q').value=''; S.q=''; render(); $('#q').focus(); };
-$('#savedBtn').onclick = openSaved;
-$('#dirBtn').onclick = () => { D.q=''; D.state = A.state; openDir(A.intent ? 'match' : 'in'); };
+  if (d.pref) {
+    if (t.tagName==='SELECT') return;
+    setPref(d.pref, d.v);
+    if (!$('#v-onb').hidden) renderOnb(); else renderApp();
+    return;
+  }
+  if (d.onb) {
+    if (d.onb==='back') { O.step = Math.max(0, O.step-1); renderOnb(); scrollTo(0,0); return; }
+    if (!STEPS[O.step].ok()) return;
+    if (O.step < STEPS.length-1) { O.step++; renderOnb(); scrollTo(0,0); return; }
+    U.onboarded = true; save(); location.hash = '#/home'; enterApp(); return;
+  }
+  if (d.save) { e.stopPropagation(); toggleSave(d.save); if ($('#sheet').classList.contains('on') && $('#sheet').contains(t)) refreshSheet(d.save); renderApp(); return; }
+  if (d.q) { const [id, i] = d.q.split('|'); const a = U.ans[id] = U.ans[id] || {}; a[i] = a[i]===d.v ? undefined : d.v;
+    const g = GRANTS.find(x=>x.id===id), uid = 'g:'+id;
+    if (g.elig.every((_,k)=>a[k]==='y')) { if (!U.track[uid]) U.track[uid] = {stage:'eligible', at:Date.now()}; else if (U.track[uid].stage==='interested') U.track[uid].stage = 'eligible'; }
+    save(); refreshSheet(uid); renderApp(); return; }
+  if (d.ics) return ics(d.ics);
+  if (d.bscope) { const [reg, s] = d.bscope.split(':'); B[reg].scope = s; B[reg].kind = ''; B[reg].limit = 20; return renderApp(); }
+  if (d.bkind !== undefined) { const [reg, k] = d.bkind.split(':'); B[reg].kind = k; B[reg].limit = 20; return renderApp(); }
+  if (d.bmore) { B[d.bmore].limit += 20; return renderApp(); }
+  if (d.smore !== undefined) { R.lim = (R.lim||20) + 20; return renderApp(); }
+  if (d.grp) { const [reg, key] = d.grp.split('|'), b = B[reg], open = t.getAttribute('aria-expanded')==='true';
+    b.open.delete(key); b.open.delete('!'+key); b.open.add(open ? '!'+key : key); return renderApp(); }
+  if (d.gmore) { const [reg, key] = d.gmore.split('|'); B[reg].more.add(key); return renderApp(); }
+  if (d.logout !== undefined) { await api('logout', {method:'POST'}); toast('Logged out'); return logoutLocal(); }
+  if (d.delacct) {
+    if (d.delacct==='ask') { PF.del = true; PF.err = ''; return renderApp(); }
+    if (d.delacct==='no') { PF.del = false; return renderApp(); }
+    const r = await api('me', {method:'DELETE'}); if (!r.ok) { PF.err = r.j.error || 'Couldn’t delete. Try again.'; return renderApp(); }
+    PF.del = false; toast('Account deleted'); return logoutLocal();
+  }
+  if (d.reset !== undefined) { writeLocal(null); U = blankData(); SES.mode = 'guest'; save(); return startOnb(); }
+  if (d.scroll) { e.preventDefault(); const el = document.getElementById(d.scroll); if (el) el.scrollIntoView({behavior:reduce()?'auto':'smooth', block:'start'}); return; }
+  if (d.open) { e.preventDefault(); if (!$('#sheet').classList.contains('on')) lastFocus = t; return openItem(d.open); }
+});
+document.addEventListener('change', e => {
+  const t = e.target, d = t.dataset;
+  if (d.pref==='state') { setPref('state', t.value); if (!$('#v-onb').hidden) renderOnb(); else renderApp(); return; }
+  if (d.stage) { if (U.track[d.stage]) { U.track[d.stage].stage = t.value; save(); toast('Moved to “' + WSTAGES.find(w=>w[0]===t.value)[1] + '”'); renderApp(); } return; }
+  if (d.doc) { const [id, i] = d.doc.split('|'); const s = new Set(U.docs[id]||[]); t.checked ? s.add(+i) : s.delete(+i); U.docs[id] = [...s]; save(); return; }
+  if (d.bstate) { B.in.state = t.value; return renderApp(); }
+  if (d.boi) { B.gl.oi = t.value; return renderApp(); }
+});
+let bqT; document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.bq) { clearTimeout(bqT); bqT = setTimeout(() => { const b = B[t.dataset.bq]; b.q = t.value.trim(); b.limit = 20; renderApp(); }, 180); }
+  if (t.id==='tq') { clearTimeout(bqT); bqT = setTimeout(() => { R.q = t.value.trim(); R.lim = 20; if (R.q && R.view!=='search') { history.replaceState(null,'','#/search'); R.view = 'search'; } renderApp(); }, 200); }
+});
+document.addEventListener('submit', e => { if (e.target.matches('[data-bform], #tsF')) { e.preventDefault(); if (e.target.id==='tsF') { R.q = $('#tq').value.trim(); go('search'); } } });
+$('#tqx').onclick = () => { $('#tq').value = ''; R.q = ''; if (R.view==='search') go('home'); else renderApp(); };
 $('#scrim').onclick = closeSheet;
-document.addEventListener('keydown', e => { if (e.key==='Escape' && $('#sheet').classList.contains('on')) closeSheet(); });
-addEventListener('scroll', () => $('#bar').classList.toggle('lined', scrollY > 8), {passive:true});
-render();
-const hm = location.hash.match(/^#g\/([\w-]+)/); if (hm) openGrant(hm[1]);
-addEventListener('hashchange', () => { const h = location.hash.match(/^#g\/([\w-]+)/); if (h && !$('#sheet').classList.contains('on')) openGrant(h[1]); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeSheet(); });
+addEventListener('scroll', () => { const t = $('#top'); if (t) t.classList.toggle('lined', scrollY > 8); }, {passive:true});
+addEventListener('hashchange', route);
+boot();
 
 }
 </script>
