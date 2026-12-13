@@ -263,6 +263,25 @@ input,select{font:inherit}
 .kv dt{font-size:.8rem;font-weight:600;color:var(--muted)}
 .kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 
+.stp{margin-top:.2rem}
+.stp .bars{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.stp .bars i{height:7px;border-radius:9px;background:var(--line)}
+.stp .bars i.on{background:var(--gold)}.stp .bars i.won{background:var(--ok)}.stp .bars i.no{background:var(--hot)}
+.stp p{margin:.45rem 0 0;font-size:.86rem;font-weight:600;color:var(--ink2)}
+.stp p span{font-weight:500;color:var(--muted);margin-left:.4rem}
+.stp .labs{list-style:none;margin:.35rem 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:.72rem;color:var(--faint)}
+.stp .labs li.on{color:var(--ink2);font-weight:600}
+.astats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:1rem}
+.astats div{padding:.8rem .9rem;border-radius:14px;background:var(--paper)}
+.astats b{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.6rem;line-height:1.05}
+.astats span{font-size:.84rem;color:var(--muted);font-weight:500}
+.astats .won b{color:var(--ok)}
+.apps{display:grid;gap:.6rem;margin-top:1rem}
+.app-it{padding:1rem 1.1rem;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.app-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:start;margin-bottom:.7rem}
+.app-it .nm{font-family:'Bricolage Grotesque';font-weight:600;font-size:1.05rem;text-align:left;line-height:1.25}
+.app-it .by{color:var(--muted);font-size:.86rem;margin:.1rem 0 0}
+@media (max-width:700px){.astats{grid-template-columns:repeat(2,minmax(0,1fr))}.app-h{grid-template-columns:minmax(0,1fr)}.stp .labs{display:none}}
 /* sheet */
 .scrim{position:fixed;inset:0;background:rgba(21,23,28,.38);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:60}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -1092,8 +1111,8 @@ const VIEWS = [
   ['home','For you','<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>'],
   ['india','India','<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/>'],
   ['abroad','Abroad','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'],
-  ['saved','Saved','<path d="M6 3h12v18l-6-4-6 4z"/>'],
-  ['profile','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'],
+  ['saved','My list','<path d="M6 3h12v18l-6-4-6 4z"/>'],
+  ['profile','Account','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'],
 ];
 const R = { view:'home', q:'' };
 function go(v){ if (location.hash !== '#/'+v) location.hash = '#/'+v; else route(); }
@@ -1155,7 +1174,7 @@ function vHome(){
     <aside class="rail" aria-label="At a glance">
       <div class="card" id="soon"><h3>Deadlines</h3><ul class="soon">${soon.slice(0,4).map(it => { const d = daysLeft(it.g); const dated = it.g.status==='open' && d!==null;
         return `<li><button data-open="${it.uid}"><span class="d tnum ${dated&&d<=14?'hot':''}">${dated?d:'Any'}<small>${dated?(d===1?'day left':'days left'):'time'}</small></span><span><span class="t">${esc(it.name)}</span><span class="s">${esc(it.g.amount)}</span></span></button></li>`; }).join('') || '<li class="s" style="color:var(--muted);font-size:.9rem">No dated deadlines in your matches right now.</li>'}</ul></div>
-      <div class="card"><h3>Your applications</h3>${stages.length ? `<div class="pipe">${stages.map(([k,l,n]) => `<a href="#/saved"><span>${esc(l)}</span><b class="tnum">${n}</b><span class="bar"><i style="width:${Math.max(8, n/saved*100)}%"></i></span></a>`).join('')}</div>`
+      <div class="card"><h3>Your applications</h3>${stages.length ? `<div class="pipe">${stages.map(([k,l,n]) => `<a href="#/${APPLIED.includes(k)?'profile':'saved'}"><span>${esc(l)}</span><b class="tnum">${n}</b><span class="bar"><i style="width:${Math.max(8, n/saved*100)}%"></i></span></a>`).join('')}</div>`
         : `<p class="trust" style="margin:0">Tap the bookmark on anything to save it, then move it from “Interested” to “Awarded” as you go.</p>`}</div>
       <div class="card trust">Items marked <b>Checked</b> were verified against the official page on ${esc(CHECKED)}. The rest come from the December 2026 India and international lists and link to an official page or portal. Confirm amounts and dates before you apply.</div>
     </aside></div>`;
@@ -1222,7 +1241,7 @@ function vSaved(){
     ${WSTAGES.map(([k,l]) => { const items = ids.filter(id => U.track[id].stage===k).map(id => BY[id]); if (!items.length) return '';
       return `<section class="stg"><h2>${esc(l)} <span>${items.length}</span></h2><div class="list">${items.map(it => { const d = it.src==='g' ? daysLeft(it.g) : null;
         return `<div class="sv"><div><button class="nm" data-open="${it.uid}">${esc(it.name)}</button><p class="by">${esc(it.by)}, ${esc(it.src==='g' ? it.g.amount : KIND_ONE[it.kind])}</p></div>${it.src==='g' ? `<span class="st ${statusOf(it.g).c}">${statusOf(it.g).l}</span>` : '<span></span>'}
-          <div class="acts"><label class="sr" for="s-${esc(it.uid)}">Stage</label><select class="sel ssel" id="s-${esc(it.uid)}" data-stage="${it.uid}">${WSTAGES.map(([s,sl]) => `<option value="${s}" ${U.track[it.uid].stage===s?'selected':''}>${sl}</option>`).join('')}</select>
+          <div style="grid-column:1/-1">${stepper(it.uid, true)}</div><div class="acts"><label class="sr" for="s-${esc(it.uid)}">Stage</label><select class="sel ssel" id="s-${esc(it.uid)}" data-stage="${it.uid}">${WSTAGES.map(([s,sl]) => `<option value="${s}" ${U.track[it.uid].stage===s?'selected':''}>${sl}</option>`).join('')}</select>
           ${it.src==='g' && it.g.deadline && d>=0 ? `<button class="btn btn-line btn-sm" data-ics="${it.g.id}">Add deadline reminder</button>` : ''}
           <button class="lnk dim" data-save="${it.uid}" style="margin-left:auto">Remove</button></div></div>`; }).join('')}</div></section>`; }).join('')}`;
 }
@@ -1246,7 +1265,7 @@ function vProfile(){
     : `<section class="pcard"><h2>You’re browsing as a guest</h2><p>Your preferences and saved grants live in this browser only.</p>
       ${SES.api ? `<button class="btn btn-ink" style="width:100%;margin-top:.6rem" data-go="signup">Create an account to keep them</button><button class="btn btn-line" style="width:100%;margin-top:.5rem" data-go="login">Log in</button>` : `<p class="note">Accounts work on the live site, house-of-grants.vercel.app.</p>`}
       <button class="lnk dim" style="margin-top:1rem" data-reset>Clear my choices and start over</button></section>`;
-  return `<div class="vh"><div><h1>Profile</h1><p>${esc(prefLine())}</p></div></div><div class="pcols">${prefs}<div class="rail" style="top:90px">${acct}</div></div>`;
+  return `<div class="vh"><div><h1>${SES.mode==='user' ? esc(SES.user.name || 'Your account') : 'Profile'}</h1><p>${esc(prefLine())}</p></div></div><div class="pcols"><div style="display:grid;gap:1.4rem">${appsBlock()}${prefs}</div><div class="rail" style="top:90px">${acct}</div></div>`;
 }
 
 /* ---------- detail sheets ---------- */
@@ -1268,7 +1287,8 @@ const whyBlock = it => { const m = FIT.get(it.uid); if (!P().who) return '';
   if (!m) return `<section class="sec"><h3>Why it’s not in your matches</h3><p class="h" style="margin:0">Your preferences rule it out (who it’s for, where, the kind of money, or a reserved group). Check the rules on the official page if you think it fits.</p></section>`;
   return m.why.length ? `<section class="sec"><h3>Why it’s on your list</h3><ul class="why">${m.why.map(w => `<li>${check}${esc(w)}</li>`).join('')}</ul></section>` : ''; };
 const saveFoot = uid => { const tr = U.track[uid];
-  return tr ? `<label class="sr" for="dStage">Stage</label><select class="sel ssel" id="dStage" data-stage="${uid}" style="height:46px">${WSTAGES.map(([k,l])=>`<option value="${k}" ${tr.stage===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn btn-line" data-save="${uid}">Remove</button>`
+  const pre = tr && FLOW.indexOf(tr.stage) > -1 && FLOW.indexOf(tr.stage) < 3;
+  return tr ? `${pre ? `<button class="btn btn-gold" data-applied="${uid}">I’ve applied</button>` : ''}<label class="sr" for="dStage">Stage</label><select class="sel ssel" id="dStage" data-stage="${uid}" style="height:46px">${WSTAGES.map(([k,l])=>`<option value="${k}" ${tr.stage===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn btn-line" data-save="${uid}">Remove</button>`
     : `<button class="btn btn-line" data-save="${uid}">${bm} Save</button>`; };
 function openItem(uid){ const it = BY[uid]; if (!it) return; it.src==='g' ? openGrant(it) : openProg(it); }
 function refreshSheet(uid){ const sh = $('#sheet'), top = sh.scrollTop; openItem(uid); sh.scrollTop = top; }
@@ -1296,6 +1316,7 @@ function openGrant(it){
         <div class="fact"><dt>Pay it back?</dt><dd>${F.repay==='No' ? 'No' : esc(F.repay)}${F.equity==='No' ? ', no equity taken' : ''}</dd></div>
         <div class="fact"><dt>Where</dt><dd>${esc(g.where)}</dd></div>
       </dl>
+      ${U.track[it.uid] ? `<section class="sec"><h3>Your progress</h3>${stepper(it.uid)}</section>` : ''}
       ${whyBlock(it)}
       <section class="sec"><h3>Do you qualify?</h3><p class="h">Answer each rule from the official page. ${where}</p>
         <div class="qz">${g.elig.map((e,i)=>`<div class="qrow ${ans[i]||''}"><span>${esc(e)}</span><span class="yn"><button data-q="${id}|${i}" data-v="y" aria-pressed="${ans[i]==='y'}">Yes</button><button data-q="${id}|${i}" data-v="n" aria-pressed="${ans[i]==='n'}">No</button></span></div>`).join('')}</div>
@@ -1326,6 +1347,7 @@ function openProg(it){
       </dl>
       <section class="sec"><h3>Who it’s for</h3><p style="margin:0">${esc(p.who.charAt(0).toUpperCase()+p.who.slice(1))}.</p>
         ${it.flags.filter(f=>FLAG[f]).length ? `<div class="tg" style="margin-top:.7rem">${it.flags.filter(f=>FLAG[f]).map(f=>`<span>${esc(FLAG[f])}</span>`).join('')}</div>` : ''}</section>
+      ${U.track[it.uid] ? `<section class="sec"><h3>Your progress</h3>${stepper(it.uid)}</section>` : ''}
       ${whyBlock(it)}
       <section class="sec"><h3>Before you apply</h3><p class="h" style="margin:0">This comes from the December 2026 ${p.list==='in' ? 'India' : 'international'} programme list and hasn’t been checked line by line like the grants marked Checked. Amounts, dates and rules change, so read the official page first. Government schemes never charge a fee to apply.</p></section>
       ${same.length ? `<section class="sec"><h3>More like this for you</h3><div class="sim">${same.map(x => `<button data-open="${x.uid}"><span><b style="font-weight:600">${esc(x.name)}</b><br><span style="color:var(--muted);font-size:.88rem">${esc(x.by)}</span></span><span style="color:var(--muted);font-size:.88rem">${esc(KIND_ONE[x.kind])}</span></button>`).join('')}</div></section>` : ''}
@@ -1335,7 +1357,7 @@ function openProg(it){
 
 function toggleSave(uid){
   if (U.track[uid]) { delete U.track[uid]; toast('Removed from Saved'); }
-  else { U.track[uid] = {stage:'interested', at:Date.now()}; toast('Saved. Find it under Saved.'); }
+  else { U.track[uid] = {stage:'interested', at:Date.now(), hist:{interested:Date.now()}}; toast('Saved. Find it under Saved.'); }
   save();
 }
 function ics(id){
@@ -1346,6 +1368,41 @@ function ics(id){
   const al = n => `BEGIN:VALARM\r\nTRIGGER:-P${n}D\r\nACTION:DISPLAY\r\nDESCRIPTION:${g.name} closes in ${n} days\r\nEND:VALARM`;
   const body = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//House of Grants//EN','BEGIN:VEVENT',`UID:${g.id}-${d}@houseofgrants`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${d2}`,`SUMMARY:Deadline: ${g.name}`,`DESCRIPTION:${g.amount}. ${g.url}`,`URL:${g.url}`,al(30),al(15),al(7),al(3),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body],{type:'text/calendar'})); a.download = g.id+'-deadline.ics'; document.body.appendChild(a); a.click(); a.remove();
+}
+/* ---------- application progress ---------- */
+const FLOW = ['interested','eligible','preparing','submitted','shortlisted','awarded'];
+const APPLIED = ['submitted','shortlisted','awarded','rejected'];
+const stageName = k => (WSTAGES.find(w=>w[0]===k)||['',k])[1];
+const fmtD = t => new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+function setStage(uid, st){ const tr = U.track[uid]; if (!tr) return; tr.stage = st; tr.hist = tr.hist || {}; tr.hist[st] = Date.now(); save(); }
+function stepper(uid, compact){
+  const tr = U.track[uid], rej = tr.stage==='rejected', hist = tr.hist || {};
+  const reached = rej ? Math.max(3, ...FLOW.map((k,i)=>hist[k]?i:-1)) : FLOW.indexOf(tr.stage);
+  const bars = FLOW.map((k,i) => `<i class="${i<=reached ? (rej && i===reached ? 'no' : tr.stage==='awarded' ? 'won' : 'on') : ''}" title="${esc(stageName(k))}"></i>`).join('');
+  const when = hist[tr.stage] || tr.at;
+  const line = rej ? `Not selected${when ? ', ' + fmtD(when) : ''}` : `Step ${reached+1} of ${FLOW.length}: ${stageName(tr.stage)}${when ? ', ' + fmtD(when) : ''}`;
+  const applied = hist.submitted ? `Applied ${fmtD(hist.submitted)}` : '';
+  return `<div class="stp"><div class="bars" role="img" aria-label="${esc(line)}">${bars}</div><p>${esc(line)}${applied && tr.stage!=='submitted' ? ` <span>${esc(applied)}</span>` : ''}</p>
+    ${compact ? '' : `<ol class="labs" aria-hidden="true">${FLOW.map((k,i) => `<li class="${i<=reached?'on':''}">${esc(stageName(k).replace('Eligibility checked','Eligible'))}</li>`).join('')}</ol>`}</div>`;
+}
+function appsBlock(){
+  const ids = Object.keys(U.track).filter(k => BY[k]);
+  const n = st => ids.filter(id => st.includes(U.track[id].stage)).length;
+  const applied = ids.filter(id => APPLIED.includes(U.track[id].stage)).sort((a,b) => FLOW.indexOf(U.track[b].stage) - FLOW.indexOf(U.track[a].stage));
+  const working = ids.filter(id => ['eligible','preparing'].includes(U.track[id].stage));
+  const card = id => { const it = BY[id], tr = U.track[id];
+    return `<div class="app-it"><div class="app-h"><div><button class="nm" data-open="${id}">${esc(it.name)}</button><p class="by">${esc(it.by)}, ${esc(it.src==='g' ? it.g.amount : KIND_ONE[it.kind])}</p></div>
+      <label class="sr" for="ap-${esc(id)}">Stage</label><select class="sel ssel" id="ap-${esc(id)}" data-stage="${id}">${WSTAGES.map(([s,l]) => `<option value="${s}" ${tr.stage===s?'selected':''}>${l}</option>`).join('')}</select></div>${stepper(id)}</div>`; };
+  return `<section class="pcard" aria-labelledby="apH"><h2 id="apH">Your applications</h2><p>Where each grant you’ve applied for stands. Change the stage as you hear back; we record the date of every step.</p>
+    <div class="astats">
+      <div><b class="tnum">${n(APPLIED)}</b><span>Applied</span></div>
+      <div><b class="tnum">${n(['shortlisted'])}</b><span>Shortlisted</span></div>
+      <div class="won"><b class="tnum">${n(['awarded'])}</b><span>Awarded</span></div>
+      <div><b class="tnum">${n(['eligible','preparing'])}</b><span>Preparing</span></div>
+    </div>
+    ${applied.length ? `<div class="apps">${applied.map(card).join('')}</div>`
+      : `<div class="empty" style="margin-top:1rem"><h3>No applications yet</h3><p>${working.length ? `You’re preparing ${plural(working.length,'application')}. When you send one, set it to “Submitted”.` : 'Save a grant, check you qualify, then mark it “Submitted” once you apply. It will show up here with its progress.'}</p><a class="btn btn-ink btn-sm" href="#/${ids.length ? 'saved' : 'home'}">${ids.length ? 'Go to your list' : 'Find grants'}</a></div>`}
+    ${applied.length && working.length ? `<p style="margin:1rem 0 0;color:var(--muted);font-size:.92rem">Also preparing: ${working.map(id => `<button class="lnk" data-open="${id}">${esc(BY[id].name)}</button>`).join(', ')}</p>` : ''}</section>`;
 }
 let toastT; function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200); }
 
@@ -1407,8 +1464,9 @@ document.addEventListener('click', async e => {
   if (d.save) { e.stopPropagation(); toggleSave(d.save); if ($('#sheet').classList.contains('on') && $('#sheet').contains(t)) refreshSheet(d.save); renderApp(); return; }
   if (d.q) { const [id, i] = d.q.split('|'); const a = U.ans[id] = U.ans[id] || {}; a[i] = a[i]===d.v ? undefined : d.v;
     const g = GRANTS.find(x=>x.id===id), uid = 'g:'+id;
-    if (g.elig.every((_,k)=>a[k]==='y')) { if (!U.track[uid]) U.track[uid] = {stage:'eligible', at:Date.now()}; else if (U.track[uid].stage==='interested') U.track[uid].stage = 'eligible'; }
+    if (g.elig.every((_,k)=>a[k]==='y')) { if (!U.track[uid]) U.track[uid] = {stage:'eligible', at:Date.now()}; else if (U.track[uid].stage==='interested') setStage(uid, 'eligible'); }
     save(); refreshSheet(uid); renderApp(); return; }
+  if (d.applied) { setStage(d.applied, 'submitted'); toast('Marked as applied. Track it under Account.'); refreshSheet(d.applied); renderApp(); return; }
   if (d.ics) return ics(d.ics);
   if (d.bscope) { const [reg, s] = d.bscope.split(':'); B[reg].scope = s; B[reg].kind = ''; B[reg].limit = 20; return renderApp(); }
   if (d.bkind !== undefined) { const [reg, k] = d.bkind.split(':'); B[reg].kind = k; B[reg].limit = 20; return renderApp(); }
@@ -1431,7 +1489,7 @@ document.addEventListener('click', async e => {
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset;
   if (d.pref==='state') { setPref('state', t.value); if (!$('#v-onb').hidden) renderOnb(); else renderApp(); return; }
-  if (d.stage) { if (U.track[d.stage]) { U.track[d.stage].stage = t.value; save(); toast('Moved to “' + WSTAGES.find(w=>w[0]===t.value)[1] + '”'); renderApp(); } return; }
+  if (d.stage) { if (U.track[d.stage]) { setStage(d.stage, t.value); toast('Moved to “' + WSTAGES.find(w=>w[0]===t.value)[1] + '”'); renderApp(); } return; }
   if (d.doc) { const [id, i] = d.doc.split('|'); const s = new Set(U.docs[id]||[]); t.checked ? s.add(+i) : s.delete(+i); U.docs[id] = [...s]; save(); return; }
   if (d.bstate) { B.in.state = t.value; return renderApp(); }
   if (d.boi) { B.gl.oi = t.value; return renderApp(); }
